@@ -8,7 +8,7 @@ const roles=payload=>Array.isArray(payload.roles)?payload.roles:[];
 const scopes=payload=>typeof payload.scope==='string'?payload.scope.split(' '):[];
 const requireAdmin=payload=>roles(payload).includes('domislink:services:admin')&&scopes(payload).includes('services:write');
 const requireReader=payload=>requireAdmin(payload)||scopes(payload).includes('services:read');
-async function authenticate(request,env){const header=request.headers.get('authorization')||'';if(!header.startsWith('Bearer '))return null;const token=header.slice(7);if(!env.SSO_ISSUER||!env.SSO_JWKS_URL||!env.REGISTRY_AUDIENCE)return null;try{const {payload}=await jwtVerify(token,createRemoteJWKSet(new URL(env.SSO_JWKS_URL)),{issuer:env.SSO_ISSUER,audience:env.REGISTRY_AUDIENCE,algorithms:['RS256','ES256']});return typeof payload.sub==='string'&&payload.sub?payload:null}catch{return null}}
+async function authenticate(request,env){const header=request.headers.get('authorization')||'';if(!header.startsWith('Bearer '))return null;const token=header.slice(7);if(!env.SSO_ISSUER||!env.SSO_JWKS_URL||!env.REGISTRY_AUDIENCE)return null;try{const {payload}=await jwtVerify(token,createRemoteJWKSet(new URL(env.SSO_JWKS_URL)),{issuer:env.SSO_ISSUER,audience:env.REGISTRY_AUDIENCE,algorithms:['RS256'],requiredClaims:['sub','exp']});return typeof payload.sub==='string'&&payload.sub&&payload.aud===env.REGISTRY_AUDIENCE?payload:null}catch{return null}}
 function audit(db, actor, action, target, detail) {
   return db.prepare('INSERT INTO audit_events (id,actor_sub,action,target_id,detail) VALUES (?,?,?,?,?)')
     .bind(crypto.randomUUID(), actor, action, target, JSON.stringify(detail));
