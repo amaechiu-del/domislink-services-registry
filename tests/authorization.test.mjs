@@ -49,6 +49,14 @@ test('registry enforces the token audience, read scope and administrator permiss
   assert.equal((await request(await issue({ scope: 'services:read' }, 'another-app'))).status, 401);
   assert.equal((await request(await issue({ scope: 'openid' }))).status, 403);
 
+  const noExpiry = await new SignJWT({scope:'services:read'}).setProtectedHeader({alg:'RS256',kid:jwk.kid}).setIssuer(env.SSO_ISSUER).setAudience(env.REGISTRY_AUDIENCE).setSubject('test-user').sign(privateKey);
+  assert.equal((await request(noExpiry)).status,401);
+  const expired = await new SignJWT({scope:'services:read'}).setProtectedHeader({alg:'RS256',kid:jwk.kid}).setIssuer(env.SSO_ISSUER).setAudience(env.REGISTRY_AUDIENCE).setSubject('test-user').setExpirationTime('1 second ago').sign(privateKey);
+  assert.equal((await request(expired)).status,401);
+  assert.equal((await request(await issue({scope:'services:read'},[env.REGISTRY_AUDIENCE,'other']))).status,401);
+  assert.equal((await request(await issue({scope:'services:read',roles:['domislink:services:admin']}),'POST')).status,403);
+  assert.equal(batches.length,0);
+
   const reader = await issue({ scope: 'services:read' });
   assert.equal((await request(reader)).status, 200);
   assert.equal((await request(reader, 'POST')).status, 403);
