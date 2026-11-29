@@ -1,0 +1,42 @@
+name: Import verified Registry lock
+on:
+  push:
+    branches: [feature/e04-registry-lockfile]
+    paths: ['.github/workflows/import-reviewed-registry-lock.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download exact verified artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46233539144 --name registry-reviewed-lock-candidate --dir "$RUNNER_TEMP/registry-lock"
+          cd "$RUNNER_TEMP/registry-lock"
+          echo 'f2b7eb3c579069713b9e9e622c9b0d07e0333add9f71e0e3293a6b40b438e5fe  package-lock.json' | sha256sum -c -
+          cp package-lock.json "$GITHUB_WORKSPACE/package-lock.json"
+      - name: Validate lock structure
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync("package.json")),l=JSON.parse(fs.readFileSync("package-lock.json")); assert.equal(l.lockfileVersion,3); for(const k of ["dependencies","devDependencies"])assert.deepEqual(l.packages[""][k]||{},p[k]||{}); for(const [name,v] of Object.entries(l.packages)){if(!name)continue; assert.ok(v.integrity && v.resolved?.startsWith("https://registry.npmjs.org/"),name);}'
+          npm ci --no-audit --no-fund
+          npm test
+        env:
+          CLOUDFLARE_API_TOKEN: ''
+          CLOUDFLARE_ACCOUNT_ID: ''
+          WRANGLER_SEND_METRICS: 'false'
+      - name: Commit verified lock only
+        run: |
+          test "$GITHUB_REF" = refs/heads/feature/e04-registry-lockfile
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- package-lock.json
+          git diff --cached --quiet && exit 0
+          git commit -m "build: pin verified Registry dependency lockfile"
+          git push origin HEAD:refs/heads/feature/e04-registry-lockfile
