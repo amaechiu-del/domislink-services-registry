@@ -10,5 +10,6 @@ $result=& node (Join-Path $PSScriptRoot 'd1-inventory-cli.mjs') --account-scan $
 if ($LASTEXITCODE -ne 0) { throw 'Read-only scan failed' }
 $parsed=($result -join "`n") | ConvertFrom-Json
 if ($parsed.executionAuthorized -ne $false -or $parsed.accountCoverageComplete -ne $false) { throw 'Unexpected readiness state' }
-[IO.File]::WriteAllText($target,($result -join "`n"),[Text.UTF8Encoding]::new($false))
+$stream=[IO.File]::Open($target,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+try { $bytes=[Text.UTF8Encoding]::new($false).GetBytes(($result -join "`n")); $stream.Write($bytes,0,$bytes.Length) } finally { $stream.Dispose() }
 Write-Output 'Private scan saved locally; no infrastructure changes authorized.'
