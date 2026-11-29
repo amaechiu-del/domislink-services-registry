@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {extendedDiscovery} from '../scripts/d1-extended-discovery.mjs';
+import {snapshot,compareHistory,forecast} from '../scripts/d1-history.mjs';
+const account='a'.repeat(32),uuid='00000000-0000-0000-0000-000000000001';
+test('Pages and named environments are GET only and filter secrets',async()=>{const r=await extendedDiscovery({account,token:'fixture',environments:[{service:'app',environment:'staging'}],fetcher:async(u,o)=>{assert.equal(o.method,'GET');assert.equal(o.redirect,'error');return Response.json(u.includes('/pages/')?{success:true,result:[{name:'app',deployment_configs:{production:{d1_databases:{DB:{id:uuid}},env_vars:{SECRET:'hidden'}},preview:{}}}],result_info:{page:1,total_pages:1}}:{success:true,result:{bindings:[{type:'d1',name:'DB',id:uuid}]}})}});assert.equal(r.bindings.length,2);assert.equal(r.accountCoverageComplete,false);assert.ok(!JSON.stringify(r).includes('hidden'))});
+test('invalid environment fails closed',async()=>assert.rejects(()=>extendedDiscovery({account,token:'fixture',environments:[{service:'../bad',environment:'staging'}],fetcher:async()=>Response.json({success:true,result:[],result_info:{page:1,total_pages:1}})})));
+const snap=(observedAt,databases=[])=>snapshot({account,observedAt,databases,bindings:[],source:'cloudflare-api'});
+test('history detects additions without authorization',()=>{const r=compareHistory(snap(1),snap(2,[{uuid,name:'db',secret:'hidden'}]));assert.equal(r.alert,true);assert.equal(r.executionAuthorized,false);assert.ok(!JSON.stringify(r).includes('hidden'))});
+test('unchanged inventory has no alert',()=>assert.equal(compareHistory(snap(1),snap(2)).alert,false));
+test('tampering rejected',()=>{const s=snap(2);s.databases.push({uuid,name:'db'});assert.throws(()=>compareHistory(snap(1),s))});
+test('history rollback rejected',()=>assert.throws(()=>compareHistory(snap(2),snap(1))));
+test('forecast flags exceeded capacity',()=>{const r=forecast({count:12,limit:10,planned:2,monthlyGrowth:1});assert.equal(r.projected,15);assert.equal(r.remaining,-5);assert.equal(r.alert,true);assert.equal(r.executionAuthorized,false)});
+test('invalid forecast rejects',()=>assert.throws(()=>forecast({count:-1,limit:10,planned:2,monthlyGrowth:0})));
