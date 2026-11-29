@@ -5,8 +5,15 @@ import {readWorkerBindings,compareBindings} from './d1-worker-bindings.mjs';
 import {discoverScripts,driftReport} from './d1-account-discovery.mjs';
 import {extendedDiscovery} from './d1-extended-discovery.mjs';
 import {snapshot,forecast} from './d1-history.mjs';
+import {readiness,redact} from './d1-readiness.mjs';
 import {report} from './d1-governance-report.mjs';
 export async function run(args,env,fetcher=fetch){
+ if(args[0]==='--review-snapshot'){
+ if(args.length!==4)throw Error('Expected scan, evidence and independently administered trust files');
+ const load=p=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''));
+ const scan=load(args[1]),bundle=load(args[2]),trust=load(args[3]);
+ return redact(scan,readiness(scan,bundle,trust));
+ }
  if(args.length!==2||!['--read-only','--account-scan'].includes(args[0]))throw Error('Usage: --read-only <local worker selection JSON>');
  const account=env.CLOUDFLARE_ACCOUNT_ID,token=env.CLOUDFLARE_API_TOKEN;
  const selection=JSON.parse(readFileSync(args[1],'utf8'));
