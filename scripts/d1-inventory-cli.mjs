@@ -3,6 +3,8 @@ import {pathToFileURL} from 'node:url';
 import {readInventory} from './d1-inventory-readonly.mjs';
 import {readWorkerBindings,compareBindings} from './d1-worker-bindings.mjs';
 import {discoverScripts,driftReport} from './d1-account-discovery.mjs';
+import {extendedDiscovery} from './d1-extended-discovery.mjs';
+import {snapshot,forecast} from './d1-history.mjs';
 import {report} from './d1-governance-report.mjs';
 export async function run(args,env,fetcher=fetch){
  if(args.length!==2||!['--read-only','--account-scan'].includes(args[0]))throw Error('Usage: --read-only <local worker selection JSON>');
@@ -13,7 +15,9 @@ export async function run(args,env,fetcher=fetch){
  const inventory=await readInventory({account,token,fetcher});
  if(args[0]==='--account-scan'){
  const discovery=await discoverScripts({account,token,fetcher});
- return driftReport({inventory,discovery,expected:selection.expectedBindings??[]});
+ const extended=await extendedDiscovery({account,token,environments:selection.environments??[],fetcher});
+ const combined=[...discovery.bindings,...extended.bindings.map(b=>({...b,worker:b.kind+':'+b.name+':'+b.environment,uuid:b.uuid.toLowerCase()}))];
+ return {...driftReport({inventory,discovery:{...discovery,bindings:combined,limitations:[...discovery.limitations,...extended.limitations]},expected:selection.expectedBindings??[]}),extendedIssues:extended.issues,snapshot:snapshot({account,observedAt:inventory.observedAt,databases:inventory.databases,bindings:combined,source:'cloudflare-api'}),quotaForecast:selection.forecast?forecast({...selection.forecast,count:inventory.databases.length}):null};
  }
  const observed=await readWorkerBindings({account,token,workers:selection.workers,fetcher});
  return {...report({inventory,manifest,bindings:observed.bindings,quotaEvidence:selection.quotaEvidence}),bindingCoverage:observed.coverage,missingBindings:observed.missing,bindingReview:compareBindings(inventory,manifest,observed)};
