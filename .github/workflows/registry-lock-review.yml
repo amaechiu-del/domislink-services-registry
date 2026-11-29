@@ -1,0 +1,27 @@
+name: Registry dependency lock review
+on:
+  push:
+    branches: [feature/e04-registry-lockfile]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+        env:
+          CLOUDFLARE_API_TOKEN: ''
+          CLOUDFLARE_ACCOUNT_ID: ''
+          WRANGLER_SEND_METRICS: 'false'
+      - run: sha256sum package-lock.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registry-reviewed-lock-candidate
+          path: package-lock.json
