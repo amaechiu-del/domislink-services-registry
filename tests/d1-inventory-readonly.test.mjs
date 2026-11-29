@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readInventory} from '../scripts/d1-inventory-readonly.mjs';
+import {report} from '../scripts/d1-governance-report.mjs';
+const account='a'.repeat(32),token='fixture',now=1000000;
+test('authenticated GET pagination does not return token',async()=>{let calls=0;const r=await readInventory({account,token,clock:()=>now,fetcher:async(url,opts)=>{calls++;assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');assert.equal(opts.headers.Authorization,'Bearer fixture');assert.ok(url.startsWith('https://api.cloudflare.com/'));return Response.json({success:true,result:[{uuid:String(calls),name:'db'}],result_info:{page:calls,total_pages:2}})}});assert.equal(calls,2);assert.equal(r.databases.length,2);assert.ok(!JSON.stringify(r).includes(token))});
+test('HTTP failure rejects',async()=>assert.rejects(()=>readInventory({account,token,fetcher:async()=>new Response(null,{status:403})})));
+test('missing pagination rejects',async()=>assert.rejects(()=>readInventory({account,token,fetcher:async()=>Response.json({success:true,result:[]})})));
+test('quota evidence cannot authorize execution',()=>{const p={inventory:{account,observedAt:now,complete:true,databases:[]},manifest:{applications:[]},bindings:[],quotaEvidence:{account,observedAt:now,source:'operator-dashboard',reference:'fixture',quota:{plan:'free',verified:true,databaseLimit:10,storageHeadroomVerified:true,operationHeadroomVerified:true}}};const r=report(p,now);assert.equal(r.executionAuthorized,false);assert.equal(r.capacityReview,'blocked');assert.equal(r.quotaEvidence,'operator-asserted-fresh');p.quotaEvidence.account='other';assert.equal(report(p,now).quotaEvidence,'missing-or-invalid');p.quotaEvidence.account=account;p.quotaEvidence.observedAt=0;assert.equal(report(p,now).quotaEvidence,'missing-or-invalid')});
