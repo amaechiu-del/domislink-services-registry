@@ -1,0 +1,111 @@
+{
+  "mode": "expected-only",
+  "applications": [
+    {
+      "owner": "onelink",
+      "database": "domislink-onelink-staging-db",
+      "classification": "identity",
+      "dependencies": [
+        "sso",
+        "services-registry"
+      ]
+    },
+    {
+      "owner": "services-registry",
+      "database": "domislink-services-registry-staging-db",
+      "classification": "authorization",
+      "dependencies": [
+        "sso"
+      ]
+    },
+    {
+      "owner": "sso",
+      "database": "domislink-sso-registry-staging-db",
+      "classification": "identity",
+      "dependencies": []
+    },
+    {
+      "owner": "pay",
+      "database": "domislink-pay-db",
+      "classification": "payment",
+      "dependencies": [
+        "sso"
+      ]
+    },
+    {
+      "owner": "church",
+      "database": "domislink-church-db",
+      "classification": "personal",
+      "dependencies": [
+        "sso",
+        "pay"
+      ]
+    },
+    {
+      "owner": "rapid-build",
+      "database": "domislink-rapid-build-staging-db",
+      "classification": "unknown",
+      "dependencies": []
+    },
+    {
+      "owner": "sso",
+      "database": "domislink-sso-confidential-staging-db",
+      "classification": "identity",
+      "dependencies": []
+    },
+    {
+      "owner": "adstudio",
+      "database": "domislink-adstudio-staging-db",
+      "classification": "unknown",
+      "dependencies": [
+        "sso"
+      ]
+    },
+    {
+      "owner": "sellnow",
+      "database": "domislink-sellnow-staging-db",
+      "classification": "merchant",
+      "dependencies": [
+        "sso",
+        "pay"
+      ]
+    },
+    {
+      "owner": "whatsapp-agent",
+      "database": "domislink-whatsapp-agent-db",
+      "classification": "personal",
+      "dependencies": [
+        "sso"
+      ]
+    },
+    {
+      "owner": "church",
+      "database": "domislink-church-onelink-staging",
+      "classification": "identity",
+      "dependencies": [
+        "sso"
+      ]
+    },
+    {
+      "owner": "ai-auth-poc",
+      "database": "domislink-ai-auth-poc",
+      "classification": "identity",
+      "dependencies": []
+    },
+    {
+      "owner": "ai-business",
+      "database": "domislink-ai-business-db-staging",
+      "classification": "merchant",
+      "dependencies": [
+        "sso",
+        "pay"
+      ]
+    },
+    {
+      "owner": "keepwalking",
+      "database": "keepwalking-db",
+      "classification": "unknown",
+      "dependencies": []
+    }
+  ]
+}

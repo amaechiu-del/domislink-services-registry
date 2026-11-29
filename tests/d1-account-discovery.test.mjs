@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {discoverScripts,driftReport} from '../scripts/d1-account-discovery.mjs';
+const account='a'.repeat(32),uuid='00000000-0000-0000-0000-000000000001';
+const fixture={account,token:'fixture'};
+const response=(result,result_info)=>Response.json({success:true,result,result_info});
+test('paginated scripts and settings use GET only',async()=>{const r=await discoverScripts({...fixture,fetcher:async(u,o)=>{assert.equal(o.method,'GET');assert.equal(o.redirect,'error');return u.includes('page=1&')?response([{id:'first'}],{page:1,total_pages:2}):u.includes('page=2&')?response([{id:'second'}],{page:2,total_pages:2}):response({bindings:[{type:'d1',name:'DB',id:uuid},{type:'secret_text',text:'hidden'}]})}});assert.equal(r.bindings.length,2);assert.equal(r.scriptCoverageComplete,true);assert.equal(r.accountCoverageComplete,false);assert.ok(!JSON.stringify(r).includes('hidden'))});
+test('unpaginated response never asserts complete coverage',async()=>{const r=await discoverScripts({...fixture,fetcher:async()=>response([])});assert.equal(r.scriptCoverageComplete,false)});
+test('unreadable settings block coverage',async()=>{const r=await discoverScripts({...fixture,fetcher:async u=>u.includes('?')?response([{id:'first'}],{page:1,total_pages:1}):new Response(null,{status:403})});assert.deepEqual(r.unreadable,['first']);assert.equal(r.scriptCoverageComplete,false)});
+test('duplicate scripts reject',async()=>assert.rejects(()=>discoverScripts({...fixture,fetcher:async()=>response([{id:'first'},{id:'first'}])})));
+test('unreferenced never means unused',()=>{const r=driftReport({inventory:{account,databases:[{uuid,name:'db'}]},discovery:{account,bindings:[],scriptCoverageComplete:true}});assert.equal(r.unreferenced[0].deletionAuthorized,false);assert.deepEqual(r.unusedConfirmed,[]);assert.equal(r.executionAuthorized,false)});
+test('missing and unknown bindings produce drift',()=>{const r=driftReport({inventory:{account,databases:[{uuid,name:'db'}]},discovery:{account,bindings:[{worker:'other',binding:'DB',uuid}]},expected:[{worker:'first',binding:'DB',database:'db'}]});assert.equal(r.drift.length,2)});
+test('foreign account rejected',()=>assert.throws(()=>driftReport({inventory:{account},discovery:{account:'other'}})));

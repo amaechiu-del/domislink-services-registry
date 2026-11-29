@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readWorkerBindings,compareBindings} from '../scripts/d1-worker-bindings.mjs';
+import {run} from '../scripts/d1-inventory-cli.mjs';
+const uuid='00000000-0000-0000-0000-000000000001';
+const p={account:'a'.repeat(32),token:'fixture',workers:[{worker:'fixture',owner:'app'}]};
+test('GET settings returns only D1 metadata',async()=>{const r=await readWorkerBindings({...p,fetcher:async(url,o)=>{assert.equal(o.method,'GET');assert.equal(o.redirect,'error');return Response.json({success:true,result:{bindings:[{type:'secret_text',name:'SECRET',text:'hidden'},{type:'d1',name:'DB',id:uuid}]}})}});assert.equal(r.bindings.length,1);assert.ok(!JSON.stringify(r).includes('hidden'));assert.equal(r.coverage,'selected-workers-only');assert.equal(compareBindings({databases:[{uuid,name:'db'}]},{applications:[{owner:'app',database:'db'}]},r)[0].status,'expected-name-match')});
+test('unknown database requires review',()=>assert.equal(compareBindings({databases:[]},{applications:[]},{bindings:[{uuid,owner:'app'}]})[0].status,'review-required'));
+test('missing worker fails closed',async()=>assert.rejects(()=>readWorkerBindings({...p,fetcher:async()=>new Response(null,{status:404})})));
+test('invalid worker name cannot issue request',async()=>assert.rejects(()=>readWorkerBindings({...p,workers:[{worker:'../bad',owner:'app'}],fetcher:async()=>assert.fail('unexpected request')})));
+test('CLI refuses execution mode',async()=>assert.rejects(()=>run(['--execute','fixture'],{},async()=>assert.fail('unexpected request'))));
