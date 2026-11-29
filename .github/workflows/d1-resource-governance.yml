@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/d1-*.mjs'
+      - 'scripts/Invoke-D1ReadOnlyAcceptance.ps1'
       - 'scripts/d1-ownership-manifest.json'
       - 'tests/d1-*.test.mjs'
       - '.github/workflows/d1-resource-governance.yml'
@@ -18,4 +19,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/d1-resource-governance.test.mjs tests/d1-inventory-readonly.test.mjs tests/d1-worker-bindings.test.mjs tests/d1-account-discovery.test.mjs tests/d1-extended-history.test.mjs tests/d1-operational.test.mjs
+      - run: node --test tests/d1-resource-governance.test.mjs tests/d1-inventory-readonly.test.mjs tests/d1-worker-bindings.test.mjs tests/d1-account-discovery.test.mjs tests/d1-extended-history.test.mjs tests/d1-operational.test.mjs tests/d1-readiness.test.mjs
