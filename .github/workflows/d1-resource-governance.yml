@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/d1-*.mjs'
       - 'scripts/*D1ReadOnlyAcceptance.ps1'
+      - 'scripts/Test-D1PrivateExport.ps1'
       - 'scripts/d1-ownership-manifest.json'
       - 'tests/d1-*.test.mjs'
       - '.github/workflows/d1-resource-governance.yml'
@@ -24,3 +25,7 @@ jobs:
       - name: PowerShell guard
         shell: pwsh
         run: ./scripts/Test-D1ReadOnlyAcceptance.ps1
+
+      - name: Private export behavior
+        shell: pwsh
+        run: ./scripts/Test-D1PrivateExport.ps1
