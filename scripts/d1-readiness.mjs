@@ -5,6 +5,7 @@ export function readiness(scan,bundle,trust,now=Date.now()){
  if(!s||s.authenticated!==false)throw Error('Missing snapshot');
  const {digest,authenticated,...body}=s;
  if(createHash('sha256').update(JSON.stringify(body)).digest('hex')!==digest)throw Error('Snapshot integrity mismatch');
+ if(!Number.isSafeInteger(s.observedAt)||s.observedAt>now||now-s.observedAt>900000)throw Error('Stale snapshot');
  let ownership='not-reviewed';
  if(bundle){
  const verified=verifyOwnership({evidence:bundle.evidence,signatures:bundle.signatures,trust,account:s.account,snapshotDigest:digest,now});
@@ -15,5 +16,5 @@ export function readiness(scan,bundle,trust,now=Date.now()){
  return {mode:'review-only',executionAuthorized:false,ready:false,ownership,accountCoverageComplete:false,quotaVerified:false,blockers:['Independent provider quota verification','Complete consumer coverage','Separate execution approval']};
 }
 export function redact(scan,gate){
- return {mode:'redacted-health',executionAuthorized:false,ready:false,databaseCount:scan.snapshot.databases.length,bindingCount:scan.snapshot.bindings.length,driftCount:scan.drift.length,unreferencedCount:scan.unreferenced.length,ownership:gate.ownership,accountCoverageComplete:false,quotaVerified:false};
+ return {mode:'redacted-health',executionAuthorized:false,ready:false,databaseCount:scan.snapshot.databases.length,bindingCount:scan.snapshot.bindings.length,reportIntegrity:'snapshot-only',ownership:gate.ownership,accountCoverageComplete:false,quotaVerified:false};
 }
