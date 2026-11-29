@@ -1,0 +1,45 @@
+{
+  "mode": "expected-only",
+  "applications": [
+    {
+      "owner": "onelink",
+      "database": "domislink-onelink-staging-db",
+      "classification": "identity",
+      "dependencies": [
+        "sso",
+        "services-registry"
+      ]
+    },
+    {
+      "owner": "services-registry",
+      "database": "domislink-services-registry-staging-db",
+      "classification": "authorization",
+      "dependencies": [
+        "sso"
+      ]
+    },
+    {
+      "owner": "sso",
+      "database": "domislink-sso-registry-staging-db",
+      "classification": "identity",
+      "dependencies": []
+    },
+    {
+      "owner": "pay",
+      "database": "domislink-pay-db",
+      "classification": "payment",
+      "dependencies": [
+        "sso"
+      ]
+    },
+    {
+      "owner": "church",
+      "database": "domislink-church-db",
+      "classification": "personal",
+      "dependencies": [
+        "sso",
+        "pay"
+      ]
+    }
+  ]
+}
