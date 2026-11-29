@@ -18,4 +18,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/d1-resource-governance.test.mjs tests/d1-inventory-readonly.test.mjs tests/d1-worker-bindings.test.mjs
+      - run: node --test tests/d1-resource-governance.test.mjs tests/d1-inventory-readonly.test.mjs tests/d1-worker-bindings.test.mjs tests/d1-account-discovery.test.mjs
