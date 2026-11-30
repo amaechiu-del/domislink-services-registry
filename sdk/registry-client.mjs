@@ -20,7 +20,7 @@ export function createRegistryClient({ origin, accessToken, fetchImpl = fetch })
     const response = await fetchImpl(url, {
       headers: { authorization: `Bearer ${accessToken}`, accept: 'application/json' },
       cache: 'no-store',
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(10_000)
     });
     if (!response.ok) {

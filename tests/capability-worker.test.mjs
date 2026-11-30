@@ -74,6 +74,13 @@ test('Registry Worker discovers capabilities with signed roles and local D1 inve
     origin: registryOrigin, accessToken: reader, fetchImpl: (url, options) => worker.dispatchFetch(url.href, options)
   });
   assert.equal((await client.listServices()).services.length, 3);
+  const redirectedClient = createRegistryClient({
+    origin: registryOrigin, accessToken: reader, fetchImpl: async (url, options) => {
+      assert.equal(options.redirect, 'manual');
+      return Response.redirect('https://different.example/');
+    }
+  });
+  await assert.rejects(redirectedClient.listCapabilities(), { status: 302 });
   assert.deepEqual(await client.listCapabilities(), {
     schemaVersion: 1,
     capabilities: Object.entries(CENTRES).map(([id, { name, required }]) => ({ id, name, required }))
