@@ -1,9 +1,18 @@
+import { CENTRES } from '../sdk/integrations.mjs';
+
+export const capabilities = Object.entries(CENTRES).map(([id, centre]) => ({
+  id,
+  name: centre.name,
+  required: centre.required
+}));
+
 export const lifecycles = ['planned', 'discovery', 'development', 'migration', 'ready', 'retired'];
 
 const serviceFields = 'id, name, category, lifecycle, repository, base_url, environment, owner, updated_at';
 
 export async function listServices(db, params) {
   const query = (params.get('q') ?? '').trim();
+  const capability = params.get('capability');
   const category = params.get('category');
   const lifecycle = params.get('lifecycle');
   const environment = params.get('environment');
@@ -11,6 +20,7 @@ export async function listServices(db, params) {
   const cursor = params.get('cursor');
   if (query.length > 120 || category?.length > 64 || environment?.length > 64 ||
       (lifecycle !== null && !lifecycles.includes(lifecycle)) ||
+      (capability !== null && !Object.hasOwn(CENTRES, capability)) ||
       !Number.isInteger(limit) || limit < 1 || limit > 250 || cursor?.length > 64) {
     return null;
   }
@@ -28,8 +38,13 @@ export async function listServices(db, params) {
       values.push(value);
     }
   }
+  if (capability !== null) {
+    conditions.push('EXISTS (SELECT 1 FROM service_capabilities WHERE service_id = services.id AND capability_id = ?)');
+    values.push(capability);
+  }
   if (cursor !== null) {
-    const anchor = await db.prepare('SELECT name FROM services WHERE id = ?').bind(cursor).first();
+    const filters = conditions.length ? ` AND ${conditions.join(' AND ')}` : '';
+    const anchor = await db.prepare(`SELECT name FROM services WHERE id = ?${filters}`).bind(cursor, ...values).first();
     if (!anchor) return null;
     conditions.push('(name, id) > (?, ?)');
     values.push(anchor.name, cursor);

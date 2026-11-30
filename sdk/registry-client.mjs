@@ -13,7 +13,7 @@ export function createRegistryClient({ origin, accessToken, fetchImpl = fetch })
   async function get(path, filters) {
     const url = new URL(path, base);
     if (filters) {
-      for (const key of ['q', 'category', 'lifecycle', 'environment', 'limit', 'cursor']) {
+      for (const key of ['q', 'category', 'lifecycle', 'environment', 'capability', 'limit', 'cursor']) {
         if (filters[key] != null) url.searchParams.set(key, filters[key]);
       }
     }
@@ -32,6 +32,7 @@ export function createRegistryClient({ origin, accessToken, fetchImpl = fetch })
   }
 
   return {
+    listCapabilities: () => get('/v1/capabilities'),
     listServices: filters => get('/v1/services', filters),
     getService(id) {
       if (typeof id !== 'string' || !/^[a-z][a-z0-9-]{1,63}$/.test(id)) {

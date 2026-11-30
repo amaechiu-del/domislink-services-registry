@@ -1,4 +1,4 @@
-import { getService, lifecycles, listServices } from './catalog.js';
+import { capabilities, getService, lifecycles, listServices } from './catalog.js';
 import {createRemoteJWKSet,jwtVerify} from 'jose';
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const invalid=()=>json({error:'Unauthorized'},401);
@@ -8,13 +8,17 @@ const roles=payload=>Array.isArray(payload.roles)?payload.roles:[];
 const scopes=payload=>typeof payload.scope==='string'?payload.scope.split(' '):[];
 const requireAdmin=payload=>roles(payload).includes('domislink:services:admin')&&scopes(payload).includes('services:write');
 const requireReader=payload=>requireAdmin(payload)||scopes(payload).includes('services:read');
-async function authenticate(request,env){const header=request.headers.get('authorization')||'';if(!header.startsWith('Bearer '))return null;const token=header.slice(7);if(!env.SSO_ISSUER||!env.SSO_JWKS_URL||!env.REGISTRY_AUDIENCE)return null;try{const {payload}=await jwtVerify(token,createRemoteJWKSet(new URL(env.SSO_JWKS_URL)),{issuer:env.SSO_ISSUER,audience:env.REGISTRY_AUDIENCE,algorithms:['RS256','ES256']});return typeof payload.sub==='string'&&payload.sub?payload:null}catch{return null}}
+async function authenticate(request,env){const header=request.headers.get('authorization')||'';if(!header.startsWith('Bearer '))return null;const token=header.slice(7);if(!env.SSO_ISSUER||!env.SSO_JWKS_URL||!env.REGISTRY_AUDIENCE)return null;try{const {payload}=await jwtVerify(token,createRemoteJWKSet(new URL(env.SSO_JWKS_URL)),{issuer:env.SSO_ISSUER,audience:env.REGISTRY_AUDIENCE,algorithms:['RS256','ES256'],requiredClaims:['exp','sub']});return typeof payload.sub==='string'&&payload.sub?payload:null}catch{return null}}
 function audit(db, actor, action, target, detail) {
   return db.prepare('INSERT INTO audit_events (id,actor_sub,action,target_id,detail) VALUES (?,?,?,?,?)')
     .bind(crypto.randomUUID(), actor, action, target, JSON.stringify(detail));
 }
 export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname==='/health'&&request.method==='GET')return json({ok:true,service:'domislink-central-services-registry',database:'not checked'});if(!u.pathname.startsWith('/v1/'))return json({error:'Not found'},404);if(!env.DB)return json({error:'Database not configured'},503);const actor=await authenticate(request,env);if(!actor)return invalid();if(!requireReader(actor))return json({error:'Forbidden'},403);
 try{
+if (u.pathname === '/v1/capabilities') {
+  if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
+  return json({ schemaVersion: 1, capabilities });
+}
 if (u.pathname === '/v1/services' && request.method === 'GET') {
   const catalog = await listServices(env.DB, u.searchParams);
   return catalog ? json(catalog) : json({ error: 'Invalid catalog filters or cursor' }, 400);

@@ -4,11 +4,14 @@ Independent Cloudflare Worker + D1 service in its **own GitHub repository**. Thi
 
 ## Routes
 - `GET /health`: unauthenticated process liveness, not database or provider health.
-- `GET /v1/services`: authenticated service inventory. Use `q` to search IDs, names and repositories. Combine it with exact `category`, `lifecycle` and `environment` filters. Set `limit` from 1 to 250 (default 250), then pass the returned `nextCursor` as `cursor` with the same filters. A null cursor marks the final page.
+- `GET /v1/capabilities` returns version 1 of the authenticated shared integration capability catalog. A capability definition describes integration policy. Its appearance does not indicate a service is provisioned or verified.
+- `GET /v1/services`: authenticated service inventory. Use `q` to search IDs, names and repositories. Combine it with exact `category`, `lifecycle`, `environment` and `capability` filters. Set `limit` from 1 to 250 (default 250), then pass the returned `nextCursor` as `cursor` with the same filters. A null cursor marks the final page.
 - `GET /v1/services/:id`: authenticated service metadata, direct dependencies and the latest recorded health status and timestamp. Health is null until an observation exists.
 - `POST /v1/services`: authenticated admin creation, audited.
 - `GET /v1/approvals`: authenticated admin list.
 - `POST /v1/approvals`: authenticated admin approval *request*, not grant; creates `requested` state only.
+
+Capability IDs come from the Universal Integration SDK. Migration `0002_service_capabilities.sql` adds the catalog’s per-service links. Capability filtering reads existing assignments; an unassigned capability returns an empty list. Catalog reads never write service, assignment, approval, or audit records.
 
 ## Existing SSO contract
 Verify JWT against the **existing** `https://sso.domislink.com` issuer and its published JWKS. Expected audience `domislink-central-services-registry`; reader scope `services:read`; admin requires `roles` array containing `domislink:services:admin` **and** `services:write` scope. These claims are proposed integration contracts and must be confirmed against the actual issuer before production deployment. No fallback shared admin token, no password store, no token issuance. Restrict CORS at the gateway; this Worker does not enable cross-origin browser access by default.
