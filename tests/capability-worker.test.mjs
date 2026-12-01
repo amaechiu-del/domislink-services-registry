@@ -44,7 +44,7 @@ test('Registry Worker discovers capabilities with signed roles and local D1 inve
   await applyMigration(db, '0001_initial.sql');
   await db.prepare(`INSERT INTO services (id, name, category, lifecycle, environment) VALUES
     ('portal', 'OneLink', 'identity', 'ready', 'staging'),
-    ('studio', 'Studio', 'identity', 'ready', 'staging'),
+    ('studio', 'AI Studio', 'identity', 'ready', 'staging'),
     ('billing', 'Payment', 'payments', 'ready', 'staging')`).run();
 
   const issue = ({ claims = { scope: 'services:read' }, issuerValue = issuer, aud = audience, expires = '5m' } = {}) => {
@@ -88,20 +88,22 @@ test('Registry Worker discovers capabilities with signed roles and local D1 inve
 
   await applyMigration(db, '0002_service_capabilities.sql');
   await db.prepare(`INSERT INTO service_capabilities (service_id, capability_id) VALUES
-    ('portal', 'identity'), ('studio', 'identity'), ('billing', 'payments')`).run();
+    ('portal', 'identity'), ('studio', 'identity'), ('studio', 'ai'), ('billing', 'payments')`).run();
 
   const filters = { capability: 'identity', environment: 'staging', limit: 1 };
   const page1 = await client.listServices(filters);
-  assert.deepEqual(page1.services.map(service => service.id), ['portal']);
-  assert.equal(page1.nextCursor, 'portal');
+  assert.deepEqual(page1.services.map(service => service.id), ['studio']);
+  assert.equal(page1.nextCursor, 'studio');
   const page2 = await client.listServices({ ...filters, cursor: page1.nextCursor });
-  assert.deepEqual(page2.services.map(service => service.id), ['studio']);
+  assert.deepEqual(page2.services.map(service => service.id), ['portal']);
   assert.equal(page2.nextCursor, null);
-  assert.deepEqual((await client.listServices({ capability: 'ai' })).services, []);
+  const studios = await client.listServices({ capability: 'ai', environment: 'staging' });
+  assert.deepEqual(studios.services.map(({ id, name }) => ({ id, name })), [{ id: 'studio', name: 'AI Studio' }]);
+  assert.deepEqual((await client.listServices({ capability: 'advertising' })).services, []);
   await assert.rejects(client.listServices({ ...filters, cursor: 'billing' }), { status: 400 });
   await assert.rejects(client.listServices({ capability: 'missing' }), { status: 400 });
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM services').first()).n, 3);
-  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM service_capabilities').first()).n, 3);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM service_capabilities').first()).n, 4);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM audit_events').first()).n, 0);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM integration_approvals').first()).n, 0);
 });
