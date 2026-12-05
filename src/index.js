@@ -8,12 +8,26 @@ const roles=payload=>Array.isArray(payload.roles)?payload.roles:[];
 const scopes=payload=>typeof payload.scope==='string'?payload.scope.split(' '):[];
 const requireAdmin=payload=>roles(payload).includes('domislink:services:admin')&&scopes(payload).includes('services:write');
 const requireReader=payload=>requireAdmin(payload)||scopes(payload).includes('services:read');
+const serviceName = 'domislink-central-services-registry';
+
+async function readiness(db) {
+  try {
+    const tables = ['services', 'service_dependencies', 'integration_approvals', 'health_observations', 'audit_events'];
+    const results = await db.batch(tables.map(table => db.prepare(`SELECT 1 FROM ${table} LIMIT 1`)));
+    if (results.length === tables.length && results.every(result => result.success)) {
+      return json({ ok: true, service: serviceName, database: 'ready' });
+    }
+  } catch {
+    // Driver diagnostics and binding details are kept out of the public response.
+  }
+  return json({ ok: false, service: serviceName, database: 'unavailable' }, 503);
+}
 async function authenticate(request,env){const header=request.headers.get('authorization')||'';if(!header.startsWith('Bearer '))return null;const token=header.slice(7);if(!env.SSO_ISSUER||!env.SSO_JWKS_URL||!env.REGISTRY_AUDIENCE)return null;try{const {payload}=await jwtVerify(token,createRemoteJWKSet(new URL(env.SSO_JWKS_URL)),{issuer:env.SSO_ISSUER,audience:env.REGISTRY_AUDIENCE,algorithms:['RS256'],requiredClaims:['sub','exp']});return typeof payload.sub==='string'&&payload.sub&&payload.aud===env.REGISTRY_AUDIENCE?payload:null}catch{return null}}
 function audit(db, actor, action, target, detail) {
   return db.prepare('INSERT INTO audit_events (id,actor_sub,action,target_id,detail) VALUES (?,?,?,?,?)')
     .bind(crypto.randomUUID(), actor, action, target, JSON.stringify(detail));
 }
-export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname==='/health'&&request.method==='GET')return json({ok:true,service:'domislink-central-services-registry',database:'not checked'});if(!u.pathname.startsWith('/v1/'))return json({error:'Not found'},404);if(!env.DB)return json({error:'Database not configured'},503);const actor=await authenticate(request,env);if(!actor)return invalid();if(!requireReader(actor))return json({error:'Forbidden'},403);
+export default {async fetch(request,env){const u=new URL(request.url);if(request.method==='GET'&&u.pathname==='/health')return json({ok:true,service:serviceName,database:'not checked'});if(request.method==='GET'&&u.pathname==='/ready')return readiness(env.DB);if(!u.pathname.startsWith('/v1/'))return json({error:'Not found'},404);if(!env.DB)return json({error:'Database not configured'},503);const actor=await authenticate(request,env);if(!actor)return invalid();if(!requireReader(actor))return json({error:'Forbidden'},403);
 try{
 if (u.pathname === '/v1/services' && request.method === 'GET') {
   const catalog = await listServices(env.DB, u.searchParams);
