@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {getPlatformProxy} from 'wrangler';
+import {generateKeyPair,exportJWK,SignJWT} from 'jose';
+import {createServer} from 'node:http';
+import {once} from 'node:events';
+import worker from '../src/index.js';
+test('local D1 service and audit writes are atomic',async t=>{
+ const platform=await getPlatformProxy({configPath:'wrangler.atomic-test.jsonc',persist:false,remoteBindings:false,envFiles:[]});
+ t.after(()=>platform.dispose());
+ const DB=platform.env.DB;
+ for(const sql of readFileSync(new URL('../migrations/0001_initial.sql',import.meta.url),'utf8').split(';').filter(x=>x.trim()))await DB.prepare(sql).run();
+ const {privateKey,publicKey}=await generateKeyPair('RS256');
+ const jwk={...await exportJWK(publicKey),kid:'local-test',alg:'RS256'};
+ const server=createServer((req,res)=>res.end(JSON.stringify({keys:[jwk]})));
+ server.listen(0,'127.0.0.1');t.after(()=>server.close());await once(server,'listening');
+ const env={DB,SSO_ISSUER:'https://fixture.example',SSO_JWKS_URL:'http://127.0.0.1:'+server.address().port+'/jwks',REGISTRY_AUDIENCE:'domislink-central-services-registry'};
+ const token=await new SignJWT({scope:'services:read services:write',roles:['domislink:services:admin']}).setProtectedHeader({alg:'RS256',kid:jwk.kid}).setIssuer(env.SSO_ISSUER).setAudience(env.REGISTRY_AUDIENCE).setSubject('local-admin').setExpirationTime('5m').sign(privateKey);
+ const post=id=>worker.fetch(new Request('https://fixture.example/v1/services',{method:'POST',headers:{authorization:'Bearer '+token},body:JSON.stringify({id,name:'Test',category:'test'})}),env);
+ const count=async(table)=>(await DB.prepare('SELECT count(*) AS n FROM '+table).first()).n;
+ assert.equal((await post('sample')).status,201);
+ assert.equal((await post('sample')).status,500);
+ assert.equal(await count('services'),1);assert.equal(await count('audit_events'),1);
+ await DB.prepare("CREATE TRIGGER reject_audit BEFORE INSERT ON audit_events BEGIN SELECT RAISE(ABORT,'fixture failure'); END").run();
+ assert.equal((await post('rollback')).status,500);
+ assert.equal(await count('services'),1);assert.equal(await count('audit_events'),1);
+});
