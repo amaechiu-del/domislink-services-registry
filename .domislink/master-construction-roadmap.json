@@ -1,0 +1,750 @@
+{
+  "version": 1,
+  "policy": "Execute in roadmap order; independent subtasks may run concurrently; dependency and release gates remain mandatory.",
+  "tracks": [
+    "DUIS",
+    "DEIS",
+    "DPAS",
+    "DMAS"
+  ],
+  "tasks": [
+    {
+      "id": "DUIS-001",
+      "title": "Inventory",
+      "status": "queued",
+      "sequence": 1,
+      "previous": null,
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-002",
+      "title": "Duplicate reconciliation",
+      "status": "queued",
+      "sequence": 2,
+      "previous": "DUIS-001",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-003",
+      "title": "Asset recovery",
+      "status": "queued",
+      "sequence": 3,
+      "previous": "DUIS-002",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-004",
+      "title": "Architecture",
+      "status": "queued",
+      "sequence": 4,
+      "previous": "DUIS-003",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-005",
+      "title": "Service contracts",
+      "status": "queued",
+      "sequence": 5,
+      "previous": "DUIS-004",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-006",
+      "title": "SSO",
+      "status": "queued",
+      "sequence": 6,
+      "previous": "DUIS-005",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-007",
+      "title": "OneLink",
+      "status": "queued",
+      "sequence": 7,
+      "previous": "DUIS-006",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-008",
+      "title": "Pay",
+      "status": "queued",
+      "sequence": 8,
+      "previous": "DUIS-007",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-009",
+      "title": "AI Studio",
+      "status": "queued",
+      "sequence": 9,
+      "previous": "DUIS-008",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-010",
+      "title": "Communications",
+      "status": "queued",
+      "sequence": 10,
+      "previous": "DUIS-009",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-011",
+      "title": "Education",
+      "status": "queued",
+      "sequence": 11,
+      "previous": "DUIS-010",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-012",
+      "title": "Business",
+      "status": "queued",
+      "sequence": 12,
+      "previous": "DUIS-011",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-013",
+      "title": "Commerce",
+      "status": "queued",
+      "sequence": 13,
+      "previous": "DUIS-012",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-014",
+      "title": "Aviation",
+      "status": "queued",
+      "sequence": 14,
+      "previous": "DUIS-013",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-015",
+      "title": "Cities/property",
+      "status": "queued",
+      "sequence": 15,
+      "previous": "DUIS-014",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-016",
+      "title": "Media",
+      "status": "queued",
+      "sequence": 16,
+      "previous": "DUIS-015",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-017",
+      "title": "Church",
+      "status": "queued",
+      "sequence": 17,
+      "previous": "DUIS-016",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-018",
+      "title": "Registry",
+      "status": "queued",
+      "sequence": 18,
+      "previous": "DUIS-017",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-019",
+      "title": "Legacy migration",
+      "status": "queued",
+      "sequence": 19,
+      "previous": "DUIS-018",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-020",
+      "title": "Cloudflare",
+      "status": "queued",
+      "sequence": 20,
+      "previous": "DUIS-019",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-021",
+      "title": "Security",
+      "status": "queued",
+      "sequence": 21,
+      "previous": "DUIS-020",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-022",
+      "title": "Control centre",
+      "status": "queued",
+      "sequence": 22,
+      "previous": "DUIS-021",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-023",
+      "title": "Cross-app tests",
+      "status": "queued",
+      "sequence": 23,
+      "previous": "DUIS-022",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-024",
+      "title": "Production acceptance",
+      "status": "queued",
+      "sequence": 24,
+      "previous": "DUIS-023",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-025",
+      "title": "Safe archival",
+      "status": "queued",
+      "sequence": 25,
+      "previous": "DUIS-024",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DUIS-026",
+      "title": "Continuous improvement",
+      "status": "queued",
+      "sequence": 26,
+      "previous": "DUIS-025",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-001",
+      "title": "Authority registry",
+      "status": "queued",
+      "sequence": 1,
+      "previous": null,
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-002",
+      "title": "Regional curricula",
+      "status": "queued",
+      "sequence": 2,
+      "previous": "DEIS-001",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-003",
+      "title": "JSON",
+      "status": "queued",
+      "sequence": 3,
+      "previous": "DEIS-002",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-004",
+      "title": "GraphQL",
+      "status": "queued",
+      "sequence": 4,
+      "previous": "DEIS-003",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-005",
+      "title": "Curriculum generators",
+      "status": "queued",
+      "sequence": 5,
+      "previous": "DEIS-004",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-006",
+      "title": "Course generators",
+      "status": "queued",
+      "sequence": 6,
+      "previous": "DEIS-005",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-007",
+      "title": "Lesson generators",
+      "status": "queued",
+      "sequence": 7,
+      "previous": "DEIS-006",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-008",
+      "title": "Prompts",
+      "status": "queued",
+      "sequence": 8,
+      "previous": "DEIS-007",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-009",
+      "title": "Visuals",
+      "status": "queued",
+      "sequence": 9,
+      "previous": "DEIS-008",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-010",
+      "title": "Labs",
+      "status": "queued",
+      "sequence": 10,
+      "previous": "DEIS-009",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-011",
+      "title": "Questions",
+      "status": "queued",
+      "sequence": 11,
+      "previous": "DEIS-010",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-012",
+      "title": "Marking",
+      "status": "queued",
+      "sequence": 12,
+      "previous": "DEIS-011",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-013",
+      "title": "Tutor",
+      "status": "queued",
+      "sequence": 13,
+      "previous": "DEIS-012",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-014",
+      "title": "Voice",
+      "status": "queued",
+      "sequence": 14,
+      "previous": "DEIS-013",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-015",
+      "title": "Adaptive learning",
+      "status": "queued",
+      "sequence": 15,
+      "previous": "DEIS-014",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-016",
+      "title": "PWA",
+      "status": "queued",
+      "sequence": 16,
+      "previous": "DEIS-015",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-017",
+      "title": "Source verification",
+      "status": "queued",
+      "sequence": 17,
+      "previous": "DEIS-016",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-018",
+      "title": "Academic review",
+      "status": "queued",
+      "sequence": 18,
+      "previous": "DEIS-017",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-019",
+      "title": "Versioning",
+      "status": "queued",
+      "sequence": 19,
+      "previous": "DEIS-018",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-020",
+      "title": "Integration",
+      "status": "queued",
+      "sequence": 20,
+      "previous": "DEIS-019",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-021",
+      "title": "Privacy",
+      "status": "queued",
+      "sequence": 21,
+      "previous": "DEIS-020",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-022",
+      "title": "Records",
+      "status": "queued",
+      "sequence": 22,
+      "previous": "DEIS-021",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-023",
+      "title": "Multi-tenancy",
+      "status": "queued",
+      "sequence": 23,
+      "previous": "DEIS-022",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-024",
+      "title": "QA",
+      "status": "queued",
+      "sequence": 24,
+      "previous": "DEIS-023",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DEIS-025",
+      "title": "Research",
+      "status": "queued",
+      "sequence": 25,
+      "previous": "DEIS-024",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-001",
+      "title": "Inventory",
+      "status": "queued",
+      "sequence": 1,
+      "previous": null,
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-002",
+      "title": "Contracts",
+      "status": "queued",
+      "sequence": 2,
+      "previous": "DPAS-001",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-003",
+      "title": "Shell",
+      "status": "queued",
+      "sequence": 3,
+      "previous": "DPAS-002",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-004",
+      "title": "Manifest/icons",
+      "status": "queued",
+      "sequence": 4,
+      "previous": "DPAS-003",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-005",
+      "title": "Service worker",
+      "status": "queued",
+      "sequence": 5,
+      "previous": "DPAS-004",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-006",
+      "title": "Offline sync",
+      "status": "queued",
+      "sequence": 6,
+      "previous": "DPAS-005",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-007",
+      "title": "SSO/API",
+      "status": "queued",
+      "sequence": 7,
+      "previous": "DPAS-006",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-008",
+      "title": "AI generator",
+      "status": "queued",
+      "sequence": 8,
+      "previous": "DPAS-007",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-009",
+      "title": "CI",
+      "status": "queued",
+      "sequence": 9,
+      "previous": "DPAS-008",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-010",
+      "title": "Cloudflare",
+      "status": "queued",
+      "sequence": 10,
+      "previous": "DPAS-009",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-011",
+      "title": "Browser tests",
+      "status": "queued",
+      "sequence": 11,
+      "previous": "DPAS-010",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-012",
+      "title": "Course packs",
+      "status": "queued",
+      "sequence": 12,
+      "previous": "DPAS-011",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-013",
+      "title": "Business offline",
+      "status": "queued",
+      "sequence": 13,
+      "previous": "DPAS-012",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-014",
+      "title": "OneLink",
+      "status": "queued",
+      "sequence": 14,
+      "previous": "DPAS-013",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-015",
+      "title": "Security/performance",
+      "status": "queued",
+      "sequence": 15,
+      "previous": "DPAS-014",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-016",
+      "title": "Pilot",
+      "status": "queued",
+      "sequence": 16,
+      "previous": "DPAS-015",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-017",
+      "title": "Adoption",
+      "status": "queued",
+      "sequence": 17,
+      "previous": "DPAS-016",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DPAS-018",
+      "title": "Optimization",
+      "status": "queued",
+      "sequence": 18,
+      "previous": "DPAS-017",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-001",
+      "title": "Capability registry",
+      "status": "queued",
+      "sequence": 1,
+      "previous": null,
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-002",
+      "title": "Task decomposition",
+      "status": "queued",
+      "sequence": 2,
+      "previous": "DMAS-001",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-003",
+      "title": "Allocation",
+      "status": "queued",
+      "sequence": 3,
+      "previous": "DMAS-002",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-004",
+      "title": "Work packets",
+      "status": "queued",
+      "sequence": 4,
+      "previous": "DMAS-003",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-005",
+      "title": "Branches",
+      "status": "queued",
+      "sequence": 5,
+      "previous": "DMAS-004",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-006",
+      "title": "Dependencies",
+      "status": "queued",
+      "sequence": 6,
+      "previous": "DMAS-005",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-007",
+      "title": "Integration",
+      "status": "queued",
+      "sequence": 7,
+      "previous": "DMAS-006",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-008",
+      "title": "Conflict prevention",
+      "status": "queued",
+      "sequence": 8,
+      "previous": "DMAS-007",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-009",
+      "title": "Tests",
+      "status": "queued",
+      "sequence": 9,
+      "previous": "DMAS-008",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-010",
+      "title": "Cloudflare coordination",
+      "status": "queued",
+      "sequence": 10,
+      "previous": "DMAS-009",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-011",
+      "title": "Dashboard",
+      "status": "queued",
+      "sequence": 11,
+      "previous": "DMAS-010",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-012",
+      "title": "Adoption",
+      "status": "queued",
+      "sequence": 12,
+      "previous": "DMAS-011",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    },
+    {
+      "id": "DMAS-013",
+      "title": "Optimization",
+      "status": "queued",
+      "sequence": 13,
+      "previous": "DMAS-012",
+      "evidence": [],
+      "acceptance": "Inspect existing implementation; implement missing scope; verify tests and record commit; preserve production."
+    }
+  ]
+}
