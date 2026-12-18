@@ -1,0 +1,27 @@
+{
+  "standard": "DUIS",
+  "version": "1.0.0",
+  "effectiveDate": "2026-12-18",
+  "status": "owner_approved",
+  "scope": "all current and future DomisLink projects across both GitHub accounts",
+  "domain": "domislink.com",
+  "directive": "docs/DUIS_MASTER_DIRECTIVE.md",
+  "directiveCommit": "d5491ae9b4a6d149dd24142b5848aed4909ef8e9",
+  "primaryInternalStandard": true,
+  "exclusiveSourceOfTruth": false,
+  "sharedIntelligence": true,
+  "sharedInfrastructure": true,
+  "independentApplications": true,
+  "continuousDevelopment": true,
+  "avoidDuplication": true,
+  "preserveProduction": true,
+  "unauthorizedProvisioning": false,
+  "education": {
+    "standard": "DEIS",
+    "academicReviewRequired": true,
+    "officialRequirementsPrevail": true,
+    "newD1ProvisioningOnHold": true
+  },
+  "rolloutStatus": "central_record_only",
+  "adoptionVerificationRequired": true
+}
