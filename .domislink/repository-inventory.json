@@ -1,0 +1,630 @@
+{
+  "date": "2026-12-18",
+  "scope": "GitHub search results; completeness not independently verified",
+  "count": 89,
+  "repositories": [
+    {
+      "repository": "amaechiu-del/https-github.com-amaechiu-del-domislink-empire.git-",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/cms",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-new",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-onelink",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-cms",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-ai-studio",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/jss1-app",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-webhook",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/BLOCK",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/Domislink-Linkups",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-store",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-realestate",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-international",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/pwa-central",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/flight-ticket",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/keepwalking",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-analytics-",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-config-",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-aviation-academy",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-frontend",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-linkups-production-worker",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/HORIZON-ONDESKTO",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/v0-digital-products",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/waec-hub",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/DIGITAL-EMPIRE",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislinkstore",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/capable-gumption-9027fa",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-pwa",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/lovelinkup",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/LoveLinkU",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/text-to-image-template",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/next-starter-template",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/TypeRating",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-communications",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-www",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/Summit-Secretariate",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/Domislink-OS",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/SUPABASE",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/ai-automation-system",
+      "defaultBranch": "master",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-site",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-clean",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-social-",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/https-github.com-amaechiubadike-domislink-empire",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-sellnow",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/Maintenance-index-html-",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-branding",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/lesson-plans-nigeria",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/amaechiu-del-BEC-android-app",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-flights",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-whatsapp-agent",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/mnemonics-tutor",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/summit",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/empathic-voice-interface-starter",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/summit2026",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-sso",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-audit-",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/amaechiu-del-remoteserver",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/import-domislink",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/Domislink-Aviation-Academy-App",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/amaechiu-del-domislink-data",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/dabo.domislink.com",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/SUMMMIT-LAST",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/AvSafety",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-backend",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-services-registry",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/flightsim",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-store.git-",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/interactive-cockpit",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-high-school",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-pay",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/ai-business",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-church",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/vite-react",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/-domislink-realestate",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/AVIATION-SUMMIT",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/sec.domilislink.com",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/Vittual-Arena",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domisuniverse",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-adstudio",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-website",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domis-Ai_automation",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/DomisLink-Sovereign-Deploy",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-data",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/ai-business-",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "amaechiu-del/domislink-admin",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "domislinkint/mysummit",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "domislinkint/Radar-Training",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "domislinkint/https-github.com-amaechiu-del-typeRating",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    },
+    {
+      "repository": "domislinkint/lovelinkup",
+      "defaultBranch": "main",
+      "status": "discovered",
+      "sourceInspection": "pending",
+      "duplicateStatus": "unverified"
+    }
+  ]
+}
