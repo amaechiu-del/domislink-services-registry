@@ -1,0 +1,93 @@
+{
+  "status": "candidate_only",
+  "rules": [
+    "Compare source trees, history, deployment bindings, data ownership and functional parity before selecting canonical implementation",
+    "No deletion, archival, migration or production changes"
+  ],
+  "families": [
+    {
+      "family": "education",
+      "repositories": [
+        "amaechiu-del/domislink-high-school",
+        "amaechiu-del/domislink-pwa",
+        "amaechiu-del/waec-hub",
+        "amaechiu-del/jss1-app",
+        "amaechiu-del/lesson-plans-nigeria",
+        "amaechiu-del/mnemonics-tutor"
+      ],
+      "status": "inspection_required"
+    },
+    {
+      "family": "aviation",
+      "repositories": [
+        "amaechiu-del/domislink-aviation-academy",
+        "amaechiu-del/Domislink-Aviation-Academy-App",
+        "amaechiu-del/TypeRating",
+        "amaechiu-del/flightsim",
+        "amaechiu-del/interactive-cockpit",
+        "domislinkint/Radar-Training"
+      ],
+      "status": "inspection_required"
+    },
+    {
+      "family": "business",
+      "repositories": [
+        "amaechiu-del/ai-business",
+        "amaechiu-del/ai-business-",
+        "amaechiu-del/dabo.domislink.com",
+        "amaechiu-del/Domislink-OS"
+      ],
+      "status": "inspection_required"
+    },
+    {
+      "family": "commerce",
+      "repositories": [
+        "amaechiu-del/domislink-store",
+        "amaechiu-del/domislinkstore",
+        "amaechiu-del/domislink-store.git-",
+        "amaechiu-del/domislink-sellnow",
+        "amaechiu-del/v0-digital-products"
+      ],
+      "status": "inspection_required"
+    },
+    {
+      "family": "property",
+      "repositories": [
+        "amaechiu-del/domislink-realestate",
+        "amaechiu-del/-domislink-realestate"
+      ],
+      "status": "inspection_required"
+    },
+    {
+      "family": "communities",
+      "repositories": [
+        "amaechiu-del/Domislink-Linkups",
+        "amaechiu-del/lovelinkup",
+        "amaechiu-del/LoveLinkU",
+        "domislinkint/lovelinkup"
+      ],
+      "status": "inspection_required"
+    },
+    {
+      "family": "intelligence",
+      "repositories": [
+        "amaechiu-del/domislink-ai-studio",
+        "amaechiu-del/ai-automation-system",
+        "amaechiu-del/domis-Ai_automation"
+      ],
+      "status": "inspection_required"
+    },
+    {
+      "family": "events",
+      "repositories": [
+        "amaechiu-del/summit",
+        "amaechiu-del/summit2026",
+        "amaechiu-del/AVIATION-SUMMIT",
+        "amaechiu-del/Summit-Secretariate",
+        "amaechiu-del/SUMMMIT-LAST",
+        "domislinkint/mysummit"
+      ],
+      "status": "inspection_required"
+    }
+  ]
+}
