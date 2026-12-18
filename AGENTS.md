@@ -10,3 +10,6 @@ DUIS is the primary internal standard, never the exclusive source of truth. Cons
 DUIS: central governance record, service inventory and adoption tracking; do not alter SSO or approval boundaries.
 
 This adoption records governance, not functional integration or deployment acceptance.
+
+## DEIS generation policy amendment
+Owner correction: automatic draft generation by default, optional instructor review, configurable single or independent review; no mandatory two-instructor publication gate. See [DEIS generation policy](config/deis-generation-policy.json) and the corrected master directive in this candidate. Existing release approval and official-source verification remain in force.
