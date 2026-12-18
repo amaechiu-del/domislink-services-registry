@@ -1,0 +1,30 @@
+{
+  "standard": "DEIS",
+  "policyVersion": "1.1.0",
+  "automaticGeneration": true,
+  "checkIntervalHours": 24,
+  "regions": [
+    "Nigeria",
+    "West Africa",
+    "International Aviation"
+  ],
+  "regenerate": [
+    "Syllabi",
+    "Courses",
+    "Lessons",
+    "Questions",
+    "Visual aids",
+    "Mock examinations",
+    "PWAs"
+  ],
+  "officialSourceVerificationRequired": true,
+  "instructorReviewRequired": false,
+  "reviewMode": "optional",
+  "reviewModes": [
+    "optional",
+    "single",
+    "independent"
+  ],
+  "automaticPublication": false,
+  "productionApprovalRequired": true
+}
