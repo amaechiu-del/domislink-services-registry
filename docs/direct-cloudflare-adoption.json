@@ -85,7 +85,50 @@
       "repo": "amaechiu-del/domislink-pay",
       "head": "cad983e0b1b7e976500fc1d7002becbccd7a7a97",
       "lane": "existing staging pipeline reconciliation",
-      "status": "inspect existing pipeline; no replacement"
+      "status": "inspected default config targets production Pay Worker/data/routes and scheduler; no staging config or independent verified target; retain existing release gate; no uploads"
+    },
+    {
+      "repo": "amaechiu-del/domislink-ai-studio",
+      "branch": "review/studio-121-130-construction",
+      "head": "23ac4a33cd2bb2c5f2432c811d0673604805fc3f",
+      "priorHead": "e71656690215f5f36e15015df994be19f5b1b394",
+      "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
+      "lane": "existing native staging guard",
+      "status": "policy pinned; native construction CI queued; no hosted upload",
+      "ciRun": 50627804038
+    },
+    {
+      "repo": "amaechiu-del/domislink-sso",
+      "branch": "feature/registry-staging-consolidation",
+      "head": "80532c4086c2a40e09aa13a9dc7f0538d8af2a25",
+      "priorHead": "4cbfcaa3d87f7d454517ad19893bd4b242c912e1",
+      "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
+      "lane": "existing identity staging release gate",
+      "status": "governance pinned; existing recovered default config references production issuer; live token/tenant alignment and staging config approval pending"
+    },
+    {
+      "repo": "amaechiu-del/domislink-church",
+      "branch": "fix/registry-staging-deploy-guard",
+      "head": "86c2b7b69109628834527026ee42b1a084b4b348",
+      "lane": "existing identity guard",
+      "status": "branch behind main; production-target default config; reconcile current source and authorized staging before adoption",
+      "inspectionOnly": true
+    },
+    {
+      "repo": "amaechiu-del/flightsim",
+      "branch": "deploy/cloudflare-flightsim-pwa",
+      "head": "7edad580417c7effe37a6b31e0893061df36dcab",
+      "lane": "existing PWA deploy workflow",
+      "status": "old candidate branch 210 commits behind main at inspected time; production-target config; reconcile latest source before staging candidate",
+      "inspectionOnly": true
+    },
+    {
+      "repo": "amaechiu-del/domislink-store",
+      "branch": "main",
+      "head": "b1b83fa0b6c241b5b0c21bb8c2178a651a9c2615",
+      "lane": "Pages/monorepo",
+      "status": "existing source still references PocketBase and suppresses some test failures; require parity and checked CI before delivery",
+      "inspectionOnly": true
     }
   ],
   "otherServices": "Inventory before adoption; no blanket rollout",
@@ -156,5 +199,18 @@
       "status": "completed",
       "conclusion": "success"
     }
+  },
+  "evidenceValidator": {
+    "path": "scripts/validate-delivery-evidence.py",
+    "pin": "51399b5fcccff7ec51fc3685238e955836f2e700",
+    "localTests": {
+      "passed": 16,
+      "failed": 0
+    },
+    "combinedGithubContractRun": {
+      "id": 50627736167,
+      "conclusion": "success"
+    },
+    "scope": "offline structural validity only; evidence and authority must be independently verified"
   }
 }
