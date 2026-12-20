@@ -220,10 +220,16 @@
   },
   "recoveryRecord": {
     "path": "docs/duis-recovery-2026-12-20.json",
-    "state": "owner-authorized-scoped-recovery",
+    "state": "scoped-recovery-approval-denials-held",
     "reportedStudioReplacementLive": true,
     "liveAcceptanceVerified": false,
     "d1ProvisioningHold": true,
-    "otherProductionMutationAuthorized": false
+    "otherProductionMutationAuthorized": false,
+    "cloudflareMutationHold": [
+      "REC-02",
+      "REC-04"
+    ],
+    "freshCloudflareApprovalRequired": true,
+    "reportedSsoUnchanged": true
   }
 }

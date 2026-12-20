@@ -68,5 +68,45 @@ class EvidenceGate(unittest.TestCase):
         self.r["checks"] = {}
         with self.assertRaises(ValueError): delivery.validate(self.r)
 
+class RecoveryRecordConsistency(unittest.TestCase):
+    """Checks the committed incident record; not an authorization or live probe."""
+    def setUp(self):
+        import json
+        self.record = json.loads((ROOT / "docs/duis-recovery-2026-12-20.json").read_text())
+        self.operations = {o["id"]: o for o in self.record["operations"]}
+        self.adoption = json.loads((ROOT / "docs/direct-cloudflare-adoption.json").read_text())
+
+    def test_cloudflare_denials_are_holds(self):
+        boundary = self.record["approvalBoundary"]
+        self.assertTrue(boundary["cloudflareDenialsBinding"])
+        self.assertFalse(boundary["automaticRetryAllowed"])
+        self.assertFalse(boundary["alternateMutationPathAllowed"])
+        self.assertTrue(boundary["requiresFreshExplicitCloudflareApprovalForDeniedActions"])
+        self.assertEqual(set(self.adoption["recoveryRecord"]["cloudflareMutationHold"]), {"REC-02", "REC-04"})
+        for op in ("REC-02", "REC-04"):
+            self.assertEqual(self.operations[op]["reportedState"], "cloudflare-approval-declined-again-no-change")
+            self.assertEqual(self.operations[op]["hostedAcceptance"], "pending")
+
+    def test_high_school_original_contract(self):
+        school = self.operations["REC-04"]
+        self.assertEqual(school["sessionHours"], 8)
+        self.assertEqual(school["accessApplication"], "EDU Staging - High School")
+        self.assertFalse(school["followUpProposalDiscrepancy"]["accepted"])
+        self.assertFalse(school["reportedDomainAttachmentAttempted"])
+        self.assertFalse(school["d1ProvisioningAuthorized"])
+
+    def test_studio_safe_forward_recovery(self):
+        studio = self.operations["REC-01"]
+        self.assertFalse(studio["preRotationRollbackAllowed"])
+        self.assertEqual(studio["reportedBindings"]["STUDIO_SESSION_KEY"], "secret_text")
+        self.assertEqual(studio["hostedAcceptance"], "pending")
+
+    def test_preservation_and_evidence_limits(self):
+        self.assertTrue(self.record["preservation"]["d1ProvisioningHold"])
+        self.assertFalse(self.record["preservation"]["migrationsAuthorized"])
+        self.assertFalse(self.record["followUpSource"]["independentlyVerified"])
+        self.assertFalse(self.record["publicProbe"]["latestObservedRun"]["fullHostedAcceptance"])
+        self.assertFalse(self.adoption["recoveryRecord"]["liveAcceptanceVerified"])
+
 if __name__ == "__main__":
     unittest.main()
