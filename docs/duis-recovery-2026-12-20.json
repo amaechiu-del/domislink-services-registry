@@ -1,0 +1,111 @@
+{
+  "standard": "DUIS",
+  "recordDate": "2026-12-20",
+  "scope": "owner-authorized recovery operations only; separate Cloudflare action approvals still enforced",
+  "source": {
+    "type": "owner-supplied Cloudflare agent report",
+    "filename": "Pasted text(20261220-220427).txt",
+    "independentlyVerified": false
+  },
+  "preservation": {
+    "allOtherProductionServices": true,
+    "existingDatabases": true,
+    "d1ProvisioningHold": true,
+    "migrationsAuthorized": false,
+    "automaticProduction": false,
+    "newAviationWorkerAuthorized": false
+  },
+  "operations": [
+    {
+      "id": "REC-01",
+      "target": "domislink-ai-studio",
+      "ownerAuthorized": true,
+      "reportedState": "replacement-live",
+      "hostedAcceptance": "pending",
+      "reportedVersion": "1d0b7dc5-41f8-4983-afea-c61356844d97",
+      "reportedDeployment": "f9f29841-5f72-48ea-a134-0411813826da",
+      "reportedTrafficPercent": 100,
+      "reportedDeployedAt": "2026-12-20T22:01:13Z",
+      "reportedSourceEtag": "7a7285393d012e9e5fd14819e06c1cb98d022ca12144ba247dafea196b393559",
+      "preRotationRollbackAllowed": false,
+      "requiredEvidence": [
+        "live version and bindings",
+        "pre-rotation valid session rejected",
+        "fresh session accepted",
+        "source and assets recovered and compared",
+        "secure forward recovery tested"
+      ],
+      "next": "Do not rotate again merely to repeat this action. Obtain live HTTP and version evidence; if remediation is needed create a new secure version."
+    },
+    {
+      "id": "REC-02",
+      "target": "ai.business.domislink.com/api/*",
+      "ownerAuthorized": true,
+      "reportedState": "cloudflare-approval-declined-no-change",
+      "hostedAcceptance": "pending",
+      "routeId": "7439ec17087e416f98ca6ae88026db01",
+      "reportedWorker": "domislink-ai-business-api-staging",
+      "temporaryApiDisruptionAccepted": true,
+      "requiredEvidence": [
+        "exact route ownership and current configuration",
+        "approval of exact deletion in Cloudflare",
+        "post-change route and overlap inventory",
+        "Pages fallback does not expose staging data",
+        "unrelated routes preserved"
+      ],
+      "next": "Retry exact route containment through Cloudflare approval; do not reroute to PocketBase stub or promote staging database."
+    },
+    {
+      "id": "REC-03",
+      "target": "domislink-sso-gateway",
+      "ownerAuthorized": true,
+      "reportedState": "no-change-needed-for-studio-origin",
+      "hostedAcceptance": "pending",
+      "reportedVersion": "45233099-f398-4bf5-be7d-644b7e33b54e",
+      "reportedOriginBehavior": "HTTPS DomisLink subdomains accepted by fallback; explicit allowlist is not exclusive.",
+      "requiredEvidence": [
+        "Studio preflight",
+        "exact OIDC callback login",
+        "fresh session control",
+        "existing clients unchanged"
+      ],
+      "next": "Verify current behavior. Narrowing wildcard CORS across the ecosystem requires separate client inventory, staged compatibility and approval."
+    },
+    {
+      "id": "REC-04",
+      "target": "domislink-high-school-staging",
+      "ownerAuthorized": true,
+      "reportedState": "cloudflare-approval-declined-no-change",
+      "hostedAcceptance": "pending",
+      "hostname": "highschool-staging.domislink.com",
+      "accessApplication": "EDU Staging - High School",
+      "sessionHours": 8,
+      "existingCacheOnly": true,
+      "d1ProvisioningAuthorized": false,
+      "requiredEvidence": [
+        "owner-only Access allow policy active for exact hostname",
+        "Access before domain exposure",
+        "unauthenticated health login redirect",
+        "authorized health and runtime checks",
+        "verified staging CACHE and D1 hold"
+      ],
+      "next": "Retry Access app/policy first through Cloudflare approval; attach existing staging Worker custom domain only once policy is confirmed."
+    }
+  ],
+  "sourceRecovery": {
+    "status": "pending-live-capture",
+    "script": "scripts/recover-worker-source.py",
+    "reportedStudioModuleSha256": "0fd5b7068944255d521ff537a07ecb01fbd331d2ec487852405ea1ff69dd396e",
+    "reportedStudioModuleDigestIndependentlyVerified": false,
+    "ssoModuleSha256": null,
+    "publishRecoveredSourceAutomatically": false,
+    "assetsRecovery": "pending",
+    "credentialsStored": false
+  },
+  "publicProbe": {
+    "script": "scripts/probe-recovery-hosts.py",
+    "fullHostedAcceptance": false,
+    "requiresNoCredentials": true
+  },
+  "releaseDisposition": "no new application promotion; only reported Studio incident recovery live"
+}

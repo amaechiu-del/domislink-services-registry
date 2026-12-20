@@ -8,6 +8,11 @@ on:
       - 'docs/direct-cloudflare-adoption.json'
       - 'scripts/validate-delivery-evidence.py'
       - 'tests/test_delivery_evidence.py'
+      - 'scripts/recover-worker-source.py'
+      - 'tests/test_recover_worker_source.py'
+      - 'scripts/probe-recovery-hosts.py'
+      - 'tests/test_probe_recovery_hosts.py'
+      - 'docs/duis-recovery-2026-12-20.json'
   pull_request:
     paths:
       - '.github/workflows/cloudflare-worker-candidate.yml'
@@ -16,6 +21,11 @@ on:
       - 'docs/direct-cloudflare-adoption.json'
       - 'scripts/validate-delivery-evidence.py'
       - 'tests/test_delivery_evidence.py'
+      - 'scripts/recover-worker-source.py'
+      - 'tests/test_recover_worker_source.py'
+      - 'scripts/probe-recovery-hosts.py'
+      - 'tests/test_probe_recovery_hosts.py'
+      - 'docs/duis-recovery-2026-12-20.json'
 permissions:
   contents: read
 jobs:
@@ -27,3 +37,15 @@ jobs:
           persist-credentials: false
       - run: python3 tests/test_cloudflare_candidate.py
       - run: python3 tests/test_delivery_evidence.py
+      - run: python3 tests/test_recover_worker_source.py
+      - run: python3 tests/test_probe_recovery_hosts.py
+  recovery-observations:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/recovery/duis-authorized-remediation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Public HTTP observations (not release acceptance)
+        run: python3 scripts/probe-recovery-hosts.py

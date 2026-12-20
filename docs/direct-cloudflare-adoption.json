@@ -217,5 +217,13 @@
       "conclusion": "success"
     },
     "scope": "offline structural validity only; evidence and authority must be independently verified"
+  },
+  "recoveryRecord": {
+    "path": "docs/duis-recovery-2026-12-20.json",
+    "state": "owner-authorized-scoped-recovery",
+    "reportedStudioReplacementLive": true,
+    "liveAcceptanceVerified": false,
+    "d1ProvisioningHold": true,
+    "otherProductionMutationAuthorized": false
   }
 }
