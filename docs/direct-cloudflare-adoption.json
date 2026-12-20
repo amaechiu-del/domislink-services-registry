@@ -36,22 +36,34 @@
     },
     {
       "repo": "amaechiu-del/domislink-high-school",
-      "head": "59eba16da700a60d35627672705a71ea8d1c46e9",
+      "head": "62309b3d33eb430a62db6f66acbb54ea51981cd0",
       "lane": "worker candidate",
-      "status": "existing direct upload workflow hardened; staging plan passed; pinned governance reference committed after test; live upload blocked pending environment credentials/config approval and manual workflow availability; D1 held",
+      "status": "Protected staging evidence hardening implemented; full CI and credential-free dry run passed. REC-04 Cloudflare denial remains on hold, no upload or activation; D1 held.",
       "existingTarget": "domislink-high-school-staging",
       "branch": "review/deis-draft-policy",
-      "ciRun": 50625853636,
-      "testedHead": "12e6bd0bf19cf10bb2a44478f588cd220e102bca",
+      "ciRun": 50688068284,
+      "testedHead": "62309b3d33eb430a62db6f66acbb54ea51981cd0",
       "ciConclusion": "success",
       "dispatchRegistration": {
         "pr": "https://github.com/amaechiu-del/domislink-high-school/pull/3",
         "status": "draft; only manual staging upload workflow; main ref ineligible",
         "mergeRequires": "review existing production Git automation and owner approval"
       },
-      "priorHead": "ee2b903b0e8e5b6c60c371dee0d7e9df9049894e",
+      "priorHead": "59eba16da700a60d35627672705a71ea8d1c46e9",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
-      "governanceAmendmentOnly": true
+      "governanceAmendmentOnly": false,
+      "protectedStagingReadiness": {
+        "testsPassed": 248,
+        "testsFailed": 0,
+        "localFocusedTestsPassed": 33,
+        "artifactId": 17391281079,
+        "credentialFreeDryRun": "pass",
+        "exactAccessAppContractRequired": true,
+        "existingVerifiedServiceTokenRequired": true,
+        "sessionHours": 8,
+        "cloudflareMutationHold": true,
+        "hostedAcceptance": "pending"
+      }
     },
     {
       "repo": "amaechiu-del/domislink-aviation-academy",
