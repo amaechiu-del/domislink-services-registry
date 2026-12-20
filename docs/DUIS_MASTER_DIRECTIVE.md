@@ -44,3 +44,6 @@ Central intelligence; education (Virtual High School, Aviation Academy, StudyDec
 
 ## Adoption and completion
 Each repository must reference this directive in its agent instructions and machine-readable governance, with a pinned revision and documented exceptions. All relevant apps must be registered, discoverable, appropriately authenticated, interconnected, tested and documented. Functional integration does not mandate a single repository or database. This document records owner authorization of the standard, not blanket authorization for destructive changes or proof of implementation. Track adoption per repository; no claim of global rollout until verified.
+
+## Direct GitHub-to-Cloudflare delivery (owner directive 2026-12-20)
+The ecosystem adopts `docs/DUIS_DIRECT_CLOUDFLARE_DELIVERY.md`: GitHub Actions builds and tests pinned source and delivers candidate versions directly to authorized existing staging infrastructure. Cloudflare agents reconcile bindings and perform hosted acceptance; routine ZIP transfers are not a deployment mechanism. Reuse existing safe CI; use adapter-specific gates for incompatible stacks. Track implementation and hosted acceptance per repository in `docs/direct-cloudflare-adoption.json`. Production promotion, new resources and migrations remain separately authorized.
