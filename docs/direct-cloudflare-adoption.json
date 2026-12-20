@@ -13,27 +13,39 @@
       "passed": 12,
       "failed": 0
     },
-    "hostedAcceptance": "pending"
+    "hostedAcceptance": "pending",
+    "githubGuardRun": {
+      "id": 50625600118,
+      "conclusion": "success"
+    }
   },
   "adoption": [
     {
       "repo": "amaechiu-del/pwa-central",
-      "head": "0d7c53b8025f76242523efa38626b183a1a73c4c",
+      "head": "fffa0e7b6311c613841450b076a85897a382a46f",
       "lane": "shared-library",
-      "status": "existing CI; no deploy target"
+      "status": "pinned governance reference committed; existing foundation and browser CI passed",
+      "ciRuns": [
+        50625643119,
+        50625643112
+      ]
     },
     {
       "repo": "amaechiu-del/domislink-high-school",
-      "head": "7a0cacd7646a972749a31f97f9980eb22ca1fb7c",
+      "head": "12e6bd0bf19cf10bb2a44478f588cd220e102bca",
       "lane": "worker candidate",
-      "status": "runtime adapter, lockfile, verified config and environment pending",
-      "existingTarget": "domislink-high-school-staging"
+      "status": "existing Worker and direct upload workflow recovered and hardened; credential-free plan initiated; live upload not performed; academic D1 held",
+      "existingTarget": "domislink-high-school-staging",
+      "branch": "review/deis-draft-policy",
+      "ciRun": 50625853636
     },
     {
       "repo": "amaechiu-del/domislink-aviation-academy",
-      "head": "6bdc808cf71fbcd4f1b14286cdef6e140fd6025f",
+      "head": "617aed516cda26f423ebc4275a88f9396acab61c",
       "lane": "architecture reconciliation",
-      "status": "canonical repository approval and Cloudflare parity pending"
+      "status": "existing Cloudflare factory adapter recovered; offline CI enabled for construction pushes; live staged target and bindings not approved/verified",
+      "branch": "construction/academy-factory-v55",
+      "ciRun": 50625893366
     },
     {
       "repo": "amaechiu-del/ai-business",
