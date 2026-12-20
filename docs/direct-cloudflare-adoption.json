@@ -217,5 +217,23 @@
       "conclusion": "success"
     },
     "scope": "offline structural validity only; evidence and authority must be independently verified"
+  },
+  "releaseIntent": {
+    "date": "2026-12-20",
+    "ownerRequest": "Next! please release production",
+    "status": "requested; exact candidate promotion pending hosted acceptance",
+    "scope": "ecosystem release intent; no inferred resource creation or migration approval",
+    "recommendedFirstCohort": [
+      "amaechiu-del/domislink-ai-studio",
+      "amaechiu-del/ai-business",
+      "amaechiu-del/domislink-high-school"
+    ],
+    "productionChanged": false,
+    "remainingGates": [
+      "verified isolated target and credentials",
+      "exact candidate upload and staging activation",
+      "seven hosted acceptance checks",
+      "exact production candidate and rollback verification"
+    ]
   }
 }
