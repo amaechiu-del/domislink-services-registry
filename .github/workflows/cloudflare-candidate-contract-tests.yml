@@ -1,0 +1,22 @@
+name: DUIS delivery contract tests
+on:
+  push:
+    paths:
+      - '.github/workflows/cloudflare-worker-candidate.yml'
+      - '.github/workflows/cloudflare-candidate-contract-tests.yml'
+      - 'tests/test_cloudflare_candidate.py'
+  pull_request:
+    paths:
+      - '.github/workflows/cloudflare-worker-candidate.yml'
+      - '.github/workflows/cloudflare-candidate-contract-tests.yml'
+      - 'tests/test_cloudflare_candidate.py'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tests/test_cloudflare_candidate.py
