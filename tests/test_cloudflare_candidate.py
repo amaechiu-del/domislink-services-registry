@@ -74,5 +74,34 @@ class CandidateGuard(unittest.TestCase):
     def test_no_production_env(self):
         self.config["vars"]["ENVIRONMENT"] = "production"
         with self.assertRaises(SystemExit): self.invoke()
+class InfrastructureContract(unittest.TestCase):
+    def setUp(self):
+        self.register = json.loads((ROOT / "docs/direct-cloudflare-adoption.json").read_text())
+        self.contract = self.register["infrastructureContract"]
+    def test_no_implicit_release_or_provision(self):
+        self.assertFalse(self.register["automaticProduction"])
+        self.assertFalse(self.register["resourceProvisioningAuthorized"])
+        self.assertFalse(self.contract["productionPromotionAutomatic"])
+        self.assertFalse(self.contract["candidateUploadEqualsAcceptance"])
+        self.assertFalse(self.contract["liveImplementationVerified"])
+        self.assertTrue({"new-resource", "migration", "staging-activation", "production-promotion",
+                         "client-registration", "secret-change", "access-policy", "route-or-custom-domain"}.issubset(self.contract["approvalGates"]))
+    def test_source_and_privilege_separation(self):
+        self.assertEqual(self.contract["sourceDelivery"], "github-actions")
+        self.assertFalse(self.register["routineZipHandoff"])
+        self.assertFalse(self.contract["sourceArchiveRequired"])
+        self.assertEqual(self.contract["credentialPolicy"]["routineCi"], "individual-worker-editor")
+        self.assertFalse(self.contract["credentialPolicy"]["adminCredentialInCi"])
+    def test_identity_does_not_bypass_membership(self):
+        identity = self.contract["identity"]
+        for key in ("exactCallbackRequired", "issuerTokenContractVerificationRequired", "authoritativeTenantMembershipRequired"):
+            self.assertIs(identity[key], True)
+        for key in ("idTokenAsApiAuthorizationAllowed", "registryGrantAsTenantMembershipAllowed", "productionIdentityChangesAuthorized"):
+            self.assertIs(identity[key], False)
+    def test_seven_checks_and_ordered_gates(self):
+        self.assertEqual(self.contract["postUploadChecks"], ["version-and-traffic", "binding-diff", "exposure", "access", "functional-and-tenant", "observability", "release-disposition"])
+        self.assertEqual(self.contract["states"], ["inventory", "contract-reviewed", "validated", "candidate-uploaded-inactive", "staging-activation-authorized", "hosted-accepted", "production-promotion-authorized", "production-verified"])
+        self.assertEqual(set(self.contract["evidenceStatuses"]), {"pass", "fail", "pending", "not-applicable"})
+
 if __name__ == "__main__":
     unittest.main()
