@@ -58,10 +58,15 @@
     },
     {
       "repo": "amaechiu-del/ai-business",
-      "head": "2a0d54d0ab440b4aabbd4e3e87a4959fd6fa0131",
+      "head": "a25ebd7f5a8b52e6110436190c9b5f13e0ffaea9",
       "lane": "existing staging pipeline reconciliation",
-      "status": "existing monorepo CI reused; pinned governance reference committed; staging live upload contract pending; legacy production preserved",
-      "branch": "migration/d1-r2-foundation"
+      "status": "DABO governance adoption committed; discovered existing lead deletion typecheck defect and corrected SQL projection/type on isolated branch; fresh CI pending; no live deployment",
+      "branch": "migration/d1-r2-foundation",
+      "priorCi": {
+        "run": 50625991976,
+        "conclusion": "failure",
+        "reason": "Lead deletion route did not select converted_customer_id; TS2339"
+      }
     },
     {
       "repo": "amaechiu-del/domislink-pay",
