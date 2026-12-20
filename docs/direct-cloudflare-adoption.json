@@ -22,18 +22,21 @@
   "adoption": [
     {
       "repo": "amaechiu-del/pwa-central",
-      "head": "1acabcce39df08c411cc15640dedf88cfb5b87c5",
+      "head": "42d8b62791f495ac14ad9dfc634e20f07bfa8320",
       "lane": "shared-library",
       "status": "shared library CI passed at earlier tested revision; direct-delivery and identity reconciliation committed; no standalone deploy",
       "ciRuns": [
         50625643119,
         50625643112
       ],
-      "testedHead": "fffa0e7b6311c613841450b076a85897a382a46f"
+      "testedHead": "fffa0e7b6311c613841450b076a85897a382a46f",
+      "priorHead": "1acabcce39df08c411cc15640dedf88cfb5b87c5",
+      "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+      "governanceAmendmentOnly": true
     },
     {
       "repo": "amaechiu-del/domislink-high-school",
-      "head": "ee2b903b0e8e5b6c60c371dee0d7e9df9049894e",
+      "head": "59eba16da700a60d35627672705a71ea8d1c46e9",
       "lane": "worker candidate",
       "status": "existing direct upload workflow hardened; staging plan passed; pinned governance reference committed after test; live upload blocked pending environment credentials/config approval and manual workflow availability; D1 held",
       "existingTarget": "domislink-high-school-staging",
@@ -45,21 +48,27 @@
         "pr": "https://github.com/amaechiu-del/domislink-high-school/pull/3",
         "status": "draft; only manual staging upload workflow; main ref ineligible",
         "mergeRequires": "review existing production Git automation and owner approval"
-      }
+      },
+      "priorHead": "ee2b903b0e8e5b6c60c371dee0d7e9df9049894e",
+      "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+      "governanceAmendmentOnly": true
     },
     {
       "repo": "amaechiu-del/domislink-aviation-academy",
-      "head": "245cf7a0fbe672788998faad5c9e50259e19091e",
+      "head": "d918df8849109ca2e181e2005adc3840ba5625ac",
       "lane": "architecture reconciliation",
       "status": "recovered factory CI passed; pinned governance reference committed after test; live staged target and bindings still require approval and verification",
       "branch": "construction/academy-factory-v55",
       "ciRun": 50625893366,
       "testedHead": "617aed516cda26f423ebc4275a88f9396acab61c",
-      "ciConclusion": "success"
+      "ciConclusion": "success",
+      "priorHead": "245cf7a0fbe672788998faad5c9e50259e19091e",
+      "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+      "governanceAmendmentOnly": true
     },
     {
       "repo": "amaechiu-del/ai-business",
-      "head": "a25ebd7f5a8b52e6110436190c9b5f13e0ffaea9",
+      "head": "1736d52474349c8978fd194028c448d6d2afd7cc",
       "lane": "existing staging pipeline reconciliation",
       "status": "DABO governance adoption committed; discovered existing lead deletion typecheck defect and corrected SQL projection/type on isolated branch; fresh CI pending; no live deployment",
       "branch": "migration/d1-r2-foundation",
@@ -67,7 +76,10 @@
         "run": 50625991976,
         "conclusion": "failure",
         "reason": "Lead deletion route did not select converted_customer_id; TS2339"
-      }
+      },
+      "priorHead": "a25ebd7f5a8b52e6110436190c9b5f13e0ffaea9",
+      "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+      "governanceAmendmentOnly": true
     },
     {
       "repo": "amaechiu-del/domislink-pay",
@@ -133,6 +145,16 @@
     "candidateUploadEqualsAcceptance": false,
     "productionPromotionAutomatic": false,
     "projectSpecificContract": "https://github.com/amaechiu-del/pwa-central/blob/1acabcce39df08c411cc15640dedf88cfb5b87c5/docs/DEIS_CLOUDFLARE_STAGING_RECONCILIATION.md",
-    "liveImplementationVerified": false
+    "liveImplementationVerified": false,
+    "policyPin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+    "localContractTests": {
+      "passed": 16,
+      "failed": 0
+    },
+    "githubContractRun": {
+      "id": 50626832555,
+      "status": "completed",
+      "conclusion": "success"
+    }
   }
 }
