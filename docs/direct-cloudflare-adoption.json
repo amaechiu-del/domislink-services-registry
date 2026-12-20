@@ -32,26 +32,31 @@
     },
     {
       "repo": "amaechiu-del/domislink-high-school",
-      "head": "12e6bd0bf19cf10bb2a44478f588cd220e102bca",
+      "head": "ee2b903b0e8e5b6c60c371dee0d7e9df9049894e",
       "lane": "worker candidate",
-      "status": "existing Worker and direct upload workflow recovered and hardened; credential-free plan initiated; live upload not performed; academic D1 held",
+      "status": "existing direct upload workflow hardened; staging plan passed; pinned governance reference committed after test; live upload blocked pending environment credentials/config approval and manual workflow availability; D1 held",
       "existingTarget": "domislink-high-school-staging",
       "branch": "review/deis-draft-policy",
-      "ciRun": 50625853636
+      "ciRun": 50625853636,
+      "testedHead": "12e6bd0bf19cf10bb2a44478f588cd220e102bca",
+      "ciConclusion": "success"
     },
     {
       "repo": "amaechiu-del/domislink-aviation-academy",
-      "head": "617aed516cda26f423ebc4275a88f9396acab61c",
+      "head": "245cf7a0fbe672788998faad5c9e50259e19091e",
       "lane": "architecture reconciliation",
-      "status": "existing Cloudflare factory adapter recovered; offline CI enabled for construction pushes; live staged target and bindings not approved/verified",
+      "status": "recovered factory CI passed; pinned governance reference committed after test; live staged target and bindings still require approval and verification",
       "branch": "construction/academy-factory-v55",
-      "ciRun": 50625893366
+      "ciRun": 50625893366,
+      "testedHead": "617aed516cda26f423ebc4275a88f9396acab61c",
+      "ciConclusion": "success"
     },
     {
       "repo": "amaechiu-del/ai-business",
-      "head": "ae7ee5902cd03ce17b5370dac9228f9a3ca5489b",
+      "head": "2a0d54d0ab440b4aabbd4e3e87a4959fd6fa0131",
       "lane": "existing staging pipeline reconciliation",
-      "status": "inspect existing pipeline; keep production frozen"
+      "status": "existing monorepo CI reused; pinned governance reference committed; staging live upload contract pending; legacy production preserved",
+      "branch": "migration/d1-r2-foundation"
     },
     {
       "repo": "amaechiu-del/domislink-pay",
