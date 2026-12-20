@@ -39,7 +39,12 @@
       "branch": "review/deis-draft-policy",
       "ciRun": 50625853636,
       "testedHead": "12e6bd0bf19cf10bb2a44478f588cd220e102bca",
-      "ciConclusion": "success"
+      "ciConclusion": "success",
+      "dispatchRegistration": {
+        "pr": "https://github.com/amaechiu-del/domislink-high-school/pull/3",
+        "status": "draft; only manual staging upload workflow; main ref ineligible",
+        "mergeRequires": "review existing production Git automation and owner approval"
+      }
     },
     {
       "repo": "amaechiu-del/domislink-aviation-academy",
