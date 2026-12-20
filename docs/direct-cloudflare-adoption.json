@@ -1,0 +1,52 @@
+{
+  "standard": "DUIS-direct-cloudflare-delivery",
+  "version": 1,
+  "ownerDirectiveDate": "2026-12-20",
+  "scope": "All DomisLink repositories across both accounts",
+  "automaticProduction": false,
+  "routineZipHandoff": false,
+  "resourceProvisioningAuthorized": false,
+  "workflow": {
+    "path": ".github/workflows/cloudflare-worker-candidate.yml",
+    "mode": "existing-isolated-worker-version-upload",
+    "localGuardTests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "hostedAcceptance": "pending"
+  },
+  "adoption": [
+    {
+      "repo": "amaechiu-del/pwa-central",
+      "head": "0d7c53b8025f76242523efa38626b183a1a73c4c",
+      "lane": "shared-library",
+      "status": "existing CI; no deploy target"
+    },
+    {
+      "repo": "amaechiu-del/domislink-high-school",
+      "head": "7a0cacd7646a972749a31f97f9980eb22ca1fb7c",
+      "lane": "worker candidate",
+      "status": "runtime adapter, lockfile, verified config and environment pending",
+      "existingTarget": "domislink-high-school-staging"
+    },
+    {
+      "repo": "amaechiu-del/domislink-aviation-academy",
+      "head": "6bdc808cf71fbcd4f1b14286cdef6e140fd6025f",
+      "lane": "architecture reconciliation",
+      "status": "canonical repository approval and Cloudflare parity pending"
+    },
+    {
+      "repo": "amaechiu-del/ai-business",
+      "head": "ae7ee5902cd03ce17b5370dac9228f9a3ca5489b",
+      "lane": "existing staging pipeline reconciliation",
+      "status": "inspect existing pipeline; keep production frozen"
+    },
+    {
+      "repo": "amaechiu-del/domislink-pay",
+      "head": "cad983e0b1b7e976500fc1d7002becbccd7a7a97",
+      "lane": "existing staging pipeline reconciliation",
+      "status": "inspect existing pipeline; no replacement"
+    }
+  ],
+  "otherServices": "Inventory before adoption; no blanket rollout"
+}
