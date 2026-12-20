@@ -2,7 +2,7 @@
 """Unauthenticated, read-only recovery probes. Never a production acceptance gate."""
 import json
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 ISSUER = "https://sso.domislink.com"
@@ -84,7 +84,19 @@ def access_check(response):
 
 
 def studio_check(response):
-    code, _, _ = response
+    code, headers, _ = response
+    if code in (301, 302, 303, 307, 308):
+        # Do not disclose query parameters, authorization state, cookies or follow redirects.
+        try:
+            location = headers.get("Location", "")
+            destination = urlsplit(urljoin(STUDIO + "/", location))
+            known_origin = (bool(location) and destination.scheme == "https" and
+                            destination.netloc in ("studio.domislink.com", "sso.domislink.com"))
+        except ValueError:
+            known_origin = False
+        return observation("pending" if known_origin else "fail",
+                           "Studio/SSO redirect observed; sign-in and rendering unverified"
+                           if known_origin else "Unexpected or missing redirect destination", code)
     return observation("pass" if code == 200 else "pending" if code is None else "fail",
                        "Homepage HTTP status only; rendering, sessions and version pending", code)
 

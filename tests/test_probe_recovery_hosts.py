@@ -36,6 +36,15 @@ class HostedProbe(unittest.TestCase):
     def test_fake_access(self):
         self.assertEqual(probe.access_check((302, {"Location": "https://team.cloudflareaccess.com.evil.invalid/cdn-cgi/access/login/"}, b""))["status"], "fail")
 
+    def test_studio_login_redirect_is_pending(self):
+        result = probe.studio_check((303, {"Location": probe.ISSUER + "/oauth/authorize?state=private"}, b""))
+        self.assertEqual(result["status"], "pending")
+        self.assertNotIn("private", str(result))
+
+    def test_studio_unexpected_redirect(self):
+        self.assertEqual(probe.studio_check((303, {"Location": "https://evil.invalid/"}, b""))["status"], "fail")
+        self.assertEqual(probe.studio_check((303, {}, b""))["status"], "fail")
+
     def test_no_response(self):
         self.assertEqual(probe.access_check((None, {}, b""))["status"], "pending")
 

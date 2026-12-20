@@ -105,7 +105,38 @@
   "publicProbe": {
     "script": "scripts/probe-recovery-hosts.py",
     "fullHostedAcceptance": false,
-    "requiresNoCredentials": true
+    "requiresNoCredentials": true,
+    "firstObservedRun": {
+      "commit": "3796c84da6a4a6b7380398e816dd698e762de011",
+      "runId": 50686728478,
+      "jobId": 156404398811,
+      "observedAt": "2026-12-20T22:10:38Z",
+      "githubJobConclusion": "success",
+      "observations": {
+        "studioHomepage": {
+          "httpStatus": 303,
+          "state": "redirect-observed-destination-not-captured"
+        },
+        "ssoDiscovery": {
+          "httpStatus": 200,
+          "state": "pass"
+        },
+        "ssoStudioPreflight": {
+          "httpStatus": 204,
+          "state": "pass"
+        },
+        "highSchoolAccessRedirect": {
+          "state": "pending-unreachable"
+        }
+      },
+      "fullHostedAcceptance": false
+    },
+    "fixtureCi": {
+      "runId": 50686728478,
+      "jobId": 156404399025,
+      "conclusion": "success",
+      "tests": 55
+    }
   },
   "releaseDisposition": "no new application promotion; only reported Studio incident recovery live"
 }
