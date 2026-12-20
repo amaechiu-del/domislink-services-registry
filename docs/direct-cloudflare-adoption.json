@@ -1,6 +1,6 @@
 {
   "standard": "DUIS-direct-cloudflare-delivery",
-  "version": 1,
+  "version": 2,
   "ownerDirectiveDate": "2026-12-20",
   "scope": "All DomisLink repositories across both accounts",
   "automaticProduction": false,
@@ -22,13 +22,14 @@
   "adoption": [
     {
       "repo": "amaechiu-del/pwa-central",
-      "head": "fffa0e7b6311c613841450b076a85897a382a46f",
+      "head": "1acabcce39df08c411cc15640dedf88cfb5b87c5",
       "lane": "shared-library",
-      "status": "pinned governance reference committed; existing foundation and browser CI passed",
+      "status": "shared library CI passed at earlier tested revision; direct-delivery and identity reconciliation committed; no standalone deploy",
       "ciRuns": [
         50625643119,
         50625643112
-      ]
+      ],
+      "testedHead": "fffa0e7b6311c613841450b076a85897a382a46f"
     },
     {
       "repo": "amaechiu-del/domislink-high-school",
@@ -75,5 +76,63 @@
       "status": "inspect existing pipeline; no replacement"
     }
   ],
-  "otherServices": "Inventory before adoption; no blanket rollout"
+  "otherServices": "Inventory before adoption; no blanket rollout",
+  "contractRevision": "2026-12-20.1",
+  "infrastructureContract": {
+    "sourceDelivery": "github-actions",
+    "sourceArchiveRequired": false,
+    "credentialPolicy": {
+      "routineCi": "individual-worker-editor",
+      "newWorker": "separately-authorized-product-admin-bootstrap",
+      "adminCredentialInCi": false,
+      "directResourcePermissions": "separately-justified"
+    },
+    "approvalGates": [
+      "new-resource",
+      "client-registration",
+      "access-policy",
+      "route-or-custom-domain",
+      "secret-change",
+      "migration",
+      "staging-activation",
+      "production-promotion"
+    ],
+    "identity": {
+      "exactCallbackRequired": true,
+      "authoritativeTenantMembershipRequired": true,
+      "idTokenAsApiAuthorizationAllowed": false,
+      "registryGrantAsTenantMembershipAllowed": false,
+      "productionIdentityChangesAuthorized": false,
+      "issuerTokenContractVerificationRequired": true
+    },
+    "postUploadChecks": [
+      "version-and-traffic",
+      "binding-diff",
+      "exposure",
+      "access",
+      "functional-and-tenant",
+      "observability",
+      "release-disposition"
+    ],
+    "states": [
+      "inventory",
+      "contract-reviewed",
+      "validated",
+      "candidate-uploaded-inactive",
+      "staging-activation-authorized",
+      "hosted-accepted",
+      "production-promotion-authorized",
+      "production-verified"
+    ],
+    "evidenceStatuses": [
+      "pass",
+      "fail",
+      "pending",
+      "not-applicable"
+    ],
+    "candidateUploadEqualsAcceptance": false,
+    "productionPromotionAutomatic": false,
+    "projectSpecificContract": "https://github.com/amaechiu-del/pwa-central/blob/1acabcce39df08c411cc15640dedf88cfb5b87c5/docs/DEIS_CLOUDFLARE_STAGING_RECONCILIATION.md",
+    "liveImplementationVerified": false
+  }
 }
