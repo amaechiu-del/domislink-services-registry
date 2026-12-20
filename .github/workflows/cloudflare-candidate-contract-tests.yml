@@ -5,11 +5,13 @@ on:
       - '.github/workflows/cloudflare-worker-candidate.yml'
       - '.github/workflows/cloudflare-candidate-contract-tests.yml'
       - 'tests/test_cloudflare_candidate.py'
+      - 'docs/direct-cloudflare-adoption.json'
   pull_request:
     paths:
       - '.github/workflows/cloudflare-worker-candidate.yml'
       - '.github/workflows/cloudflare-candidate-contract-tests.yml'
       - 'tests/test_cloudflare_candidate.py'
+      - 'docs/direct-cloudflare-adoption.json'
 permissions:
   contents: read
 jobs:
