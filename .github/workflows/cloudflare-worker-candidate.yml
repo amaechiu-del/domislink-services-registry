@@ -1,0 +1,116 @@
+name: DUIS Cloudflare Worker candidate
+on:
+  workflow_call:
+    inputs:
+      upload:
+        description: Upload a version to the existing isolated staging Worker (never deploy)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build --if-present
+      - run: |
+          test -x node_modules/.bin/wrangler
+          node_modules/.bin/wrangler deploy --dry-run --config wrangler.staging.json
+  upload:
+    if: inputs.upload && github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: cloudflare-staging
+    concurrency:
+      group: duis-cloudflare-staging-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build --if-present
+      - name: Assert reviewed existing-stage contract
+        env:
+          STAGE_ENABLED: ${{ vars.DOMISLINK_STAGING_UPLOAD_ENABLED }}
+          STAGE_WORKER: ${{ vars.DOMISLINK_STAGING_WORKER }}
+          STAGE_HASH: ${{ vars.DOMISLINK_STAGING_CONFIG_SHA256 }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, urllib.request
+          def require(condition, reason):
+              if not condition:
+                  raise SystemExit(reason)
+          require(os.environ.get("STAGE_ENABLED") == "true", "Staging upload not enabled")
+          worker = os.environ.get("STAGE_WORKER", "")
+          account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+          token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
+          require(re.fullmatch(r"domislink-[a-z0-9-]+-staging", worker), "Expected isolated staging Worker")
+          require(re.fullmatch(r"[0-9a-f]{32}", account) and token, "Missing account or scoped token")
+          path = pathlib.Path("wrangler.staging.json")
+          require(path.is_file() and not path.is_symlink(), "Expected committed staging JSON")
+          raw = path.read_bytes()
+          require(hashlib.sha256(raw).hexdigest() == os.environ.get("STAGE_HASH"), "Staging configuration not approved")
+          def unique(pairs):
+              d = {}
+              for key, value in pairs:
+                  require(key not in d, "Duplicate configuration key")
+                  d[key] = value
+              return d
+          cfg = json.loads(raw, object_pairs_hook=unique)
+          require(isinstance(cfg, dict), "Invalid configuration")
+          allowed = {"name","main","compatibility_date","compatibility_flags","workers_dev","preview_urls",
+                     "account_id","vars","assets","d1_databases","r2_buckets","kv_namespaces","observability"}
+          require(set(cfg) <= allowed, "Unsupported configuration: review separately")
+          require(cfg.get("name") == worker and cfg.get("account_id", account) == account, "Target mismatch")
+          require(cfg.get("workers_dev") is False and cfg.get("preview_urls") is False, "Public preview must remain disabled")
+          require(cfg.get("vars", {}).get("ENVIRONMENT") == "staging", "Missing staging environment")
+          for kind in ("d1_databases","r2_buckets","kv_namespaces"):
+              require(isinstance(cfg.get(kind, []), list), "Invalid binding list")
+          base = f"https://api.cloudflare.com/client/v4/accounts/{account}/workers/scripts/{worker}"
+          def get(suffix):
+              request = urllib.request.Request(base + suffix, headers={"Authorization": "Bearer " + token})
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  payload = json.load(response)
+              require(payload.get("success") is True and isinstance(payload.get("result"), dict), "Worker lookup failed")
+              return payload["result"]
+          settings = get("/settings")
+          subdomain = get("/subdomain")
+          require(subdomain.get("enabled") is False and subdomain.get("previews_enabled") is False,
+                  "Live Worker or preview subdomain is enabled")
+          existing = {b["name"]: b for b in settings.get("bindings", [])}
+          for config_key, binding_type, id_key, live_key in [
+              ("kv_namespaces","kv_namespace","id","namespace_id"),
+              ("d1_databases","d1","database_id","database_id"),
+              ("r2_buckets","r2_bucket","bucket_name","bucket_name")]:
+              for b in cfg.get(config_key, []):
+                  live = existing.get(b.get("binding"), {})
+                  require(live.get("type") == binding_type and bool(b.get(id_key))
+                          and live.get(live_key, live.get("id") if binding_type == "d1" else None) == b[id_key], "Unverified resource binding: reconcile separately")
+                  require(not b.get("jurisdiction") or b["jurisdiction"] == live.get("jurisdiction"), "Resource jurisdiction mismatch")
+          print("Reviewed staging config and existing bound resources verified.")
+          PY
+      - name: Upload candidate without changing traffic
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -x node_modules/.bin/wrangler
+          node_modules/.bin/wrangler versions upload --config wrangler.staging.json --message "DUIS candidate ${GITHUB_SHA}"
+          echo "Candidate upload only; traffic promotion and hosted acceptance are separate." >> "$GITHUB_STEP_SUMMARY"
