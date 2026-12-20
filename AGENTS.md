@@ -10,3 +10,8 @@ DUIS is the primary internal standard, never the exclusive source of truth. Cons
 DUIS: central governance record, service inventory and adoption tracking; do not alter SSO or approval boundaries.
 
 This adoption records governance, not functional integration or deployment acceptance.
+
+## Direct deployment standard (owner directive 2026-12-20)
+Follow `docs/DUIS_DIRECT_CLOUDFLARE_DELIVERY.md` and record adoption in `docs/direct-cloudflare-adoption.json`. GitHub Actions delivers reviewed candidates directly to authorized Cloudflare staging; no routine ZIP handoffs, new resources or automatic production promotion.
+
+Apply the infrastructure-to-construction contract and seven post-upload acceptance checks in the direct-delivery standard. Separate CI Worker Editor access from owner-approved bootstrap, validate exact identity contracts and tenant authorization, and never infer approval or hosted acceptance from an upload. Keep product-specific details in their source repositories and evidence in the adoption register.

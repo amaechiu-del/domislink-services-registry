@@ -1,0 +1,221 @@
+{
+  "standard": "DUIS-direct-cloudflare-delivery",
+  "version": 2,
+  "ownerDirectiveDate": "2026-12-20",
+  "scope": "All DomisLink repositories across both accounts",
+  "automaticProduction": false,
+  "routineZipHandoff": false,
+  "resourceProvisioningAuthorized": false,
+  "workflow": {
+    "path": ".github/workflows/cloudflare-worker-candidate.yml",
+    "mode": "existing-isolated-worker-version-upload",
+    "localGuardTests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "hostedAcceptance": "pending",
+    "githubGuardRun": {
+      "id": 50625600118,
+      "conclusion": "success"
+    }
+  },
+  "adoption": [
+    {
+      "repo": "amaechiu-del/pwa-central",
+      "head": "42d8b62791f495ac14ad9dfc634e20f07bfa8320",
+      "lane": "shared-library",
+      "status": "shared library CI passed at earlier tested revision; direct-delivery and identity reconciliation committed; no standalone deploy",
+      "ciRuns": [
+        50625643119,
+        50625643112
+      ],
+      "testedHead": "fffa0e7b6311c613841450b076a85897a382a46f",
+      "priorHead": "1acabcce39df08c411cc15640dedf88cfb5b87c5",
+      "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+      "governanceAmendmentOnly": true
+    },
+    {
+      "repo": "amaechiu-del/domislink-high-school",
+      "head": "59eba16da700a60d35627672705a71ea8d1c46e9",
+      "lane": "worker candidate",
+      "status": "existing direct upload workflow hardened; staging plan passed; pinned governance reference committed after test; live upload blocked pending environment credentials/config approval and manual workflow availability; D1 held",
+      "existingTarget": "domislink-high-school-staging",
+      "branch": "review/deis-draft-policy",
+      "ciRun": 50625853636,
+      "testedHead": "12e6bd0bf19cf10bb2a44478f588cd220e102bca",
+      "ciConclusion": "success",
+      "dispatchRegistration": {
+        "pr": "https://github.com/amaechiu-del/domislink-high-school/pull/3",
+        "status": "draft; only manual staging upload workflow; main ref ineligible",
+        "mergeRequires": "review existing production Git automation and owner approval"
+      },
+      "priorHead": "ee2b903b0e8e5b6c60c371dee0d7e9df9049894e",
+      "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+      "governanceAmendmentOnly": true
+    },
+    {
+      "repo": "amaechiu-del/domislink-aviation-academy",
+      "head": "d918df8849109ca2e181e2005adc3840ba5625ac",
+      "lane": "architecture reconciliation",
+      "status": "recovered factory CI passed; pinned governance reference committed after test; live staged target and bindings still require approval and verification",
+      "branch": "construction/academy-factory-v55",
+      "ciRun": 50625893366,
+      "testedHead": "617aed516cda26f423ebc4275a88f9396acab61c",
+      "ciConclusion": "success",
+      "priorHead": "245cf7a0fbe672788998faad5c9e50259e19091e",
+      "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+      "governanceAmendmentOnly": true
+    },
+    {
+      "repo": "amaechiu-del/ai-business",
+      "head": "1736d52474349c8978fd194028c448d6d2afd7cc",
+      "lane": "existing staging pipeline reconciliation",
+      "status": "latest governance and lead deletion correction CI passed; live staging upload contract pending; production preserved",
+      "branch": "migration/d1-r2-foundation",
+      "priorCi": {
+        "run": 50625991976,
+        "conclusion": "failure",
+        "reason": "Lead deletion route did not select converted_customer_id; TS2339"
+      },
+      "priorHead": "a25ebd7f5a8b52e6110436190c9b5f13e0ffaea9",
+      "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+      "governanceAmendmentOnly": true,
+      "testedHead": "1736d52474349c8978fd194028c448d6d2afd7cc",
+      "ciRun": 50626892578,
+      "ciConclusion": "success"
+    },
+    {
+      "repo": "amaechiu-del/domislink-pay",
+      "head": "cad983e0b1b7e976500fc1d7002becbccd7a7a97",
+      "lane": "existing staging pipeline reconciliation",
+      "status": "inspected default config targets production Pay Worker/data/routes and scheduler; no staging config or independent verified target; retain existing release gate; no uploads"
+    },
+    {
+      "repo": "amaechiu-del/domislink-ai-studio",
+      "branch": "review/studio-121-130-construction",
+      "head": "23ac4a33cd2bb2c5f2432c811d0673604805fc3f",
+      "priorHead": "e71656690215f5f36e15015df994be19f5b1b394",
+      "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
+      "lane": "existing native staging guard",
+      "status": "Policy pinned; native construction CI passed; hosted upload pending",
+      "ciRun": 50627804038,
+      "testedHead": "23ac4a33cd2bb2c5f2432c811d0673604805fc3f",
+      "ciConclusion": "success"
+    },
+    {
+      "repo": "amaechiu-del/domislink-sso",
+      "branch": "feature/registry-staging-consolidation",
+      "head": "80532c4086c2a40e09aa13a9dc7f0538d8af2a25",
+      "priorHead": "4cbfcaa3d87f7d454517ad19893bd4b242c912e1",
+      "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
+      "lane": "existing identity staging release gate",
+      "status": "governance pinned; existing recovered default config references production issuer; live token/tenant alignment and staging config approval pending"
+    },
+    {
+      "repo": "amaechiu-del/domislink-church",
+      "branch": "fix/registry-staging-deploy-guard",
+      "head": "86c2b7b69109628834527026ee42b1a084b4b348",
+      "lane": "existing identity guard",
+      "status": "branch behind main; production-target default config; reconcile current source and authorized staging before adoption",
+      "inspectionOnly": true
+    },
+    {
+      "repo": "amaechiu-del/flightsim",
+      "branch": "deploy/cloudflare-flightsim-pwa",
+      "head": "7edad580417c7effe37a6b31e0893061df36dcab",
+      "lane": "existing PWA deploy workflow",
+      "status": "old candidate branch 210 commits behind main at inspected time; production-target config; reconcile latest source before staging candidate",
+      "inspectionOnly": true
+    },
+    {
+      "repo": "amaechiu-del/domislink-store",
+      "branch": "main",
+      "head": "b1b83fa0b6c241b5b0c21bb8c2178a651a9c2615",
+      "lane": "Pages/monorepo",
+      "status": "existing source still references PocketBase and suppresses some test failures; require parity and checked CI before delivery",
+      "inspectionOnly": true
+    }
+  ],
+  "otherServices": "Inventory before adoption; no blanket rollout",
+  "contractRevision": "2026-12-20.1",
+  "infrastructureContract": {
+    "sourceDelivery": "github-actions",
+    "sourceArchiveRequired": false,
+    "credentialPolicy": {
+      "routineCi": "individual-worker-editor",
+      "newWorker": "separately-authorized-product-admin-bootstrap",
+      "adminCredentialInCi": false,
+      "directResourcePermissions": "separately-justified"
+    },
+    "approvalGates": [
+      "new-resource",
+      "client-registration",
+      "access-policy",
+      "route-or-custom-domain",
+      "secret-change",
+      "migration",
+      "staging-activation",
+      "production-promotion"
+    ],
+    "identity": {
+      "exactCallbackRequired": true,
+      "authoritativeTenantMembershipRequired": true,
+      "idTokenAsApiAuthorizationAllowed": false,
+      "registryGrantAsTenantMembershipAllowed": false,
+      "productionIdentityChangesAuthorized": false,
+      "issuerTokenContractVerificationRequired": true
+    },
+    "postUploadChecks": [
+      "version-and-traffic",
+      "binding-diff",
+      "exposure",
+      "access",
+      "functional-and-tenant",
+      "observability",
+      "release-disposition"
+    ],
+    "states": [
+      "inventory",
+      "contract-reviewed",
+      "validated",
+      "candidate-uploaded-inactive",
+      "staging-activation-authorized",
+      "hosted-accepted",
+      "production-promotion-authorized",
+      "production-verified"
+    ],
+    "evidenceStatuses": [
+      "pass",
+      "fail",
+      "pending",
+      "not-applicable"
+    ],
+    "candidateUploadEqualsAcceptance": false,
+    "productionPromotionAutomatic": false,
+    "projectSpecificContract": "https://github.com/amaechiu-del/pwa-central/blob/1acabcce39df08c411cc15640dedf88cfb5b87c5/docs/DEIS_CLOUDFLARE_STAGING_RECONCILIATION.md",
+    "liveImplementationVerified": false,
+    "policyPin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
+    "localContractTests": {
+      "passed": 16,
+      "failed": 0
+    },
+    "githubContractRun": {
+      "id": 50626832555,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "evidenceValidator": {
+    "path": "scripts/validate-delivery-evidence.py",
+    "pin": "51399b5fcccff7ec51fc3685238e955836f2e700",
+    "localTests": {
+      "passed": 16,
+      "failed": 0
+    },
+    "combinedGithubContractRun": {
+      "id": 50627736167,
+      "conclusion": "success"
+    },
+    "scope": "offline structural validity only; evidence and authority must be independently verified"
+  }
+}
