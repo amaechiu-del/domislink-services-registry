@@ -97,8 +97,10 @@
       "priorHead": "e71656690215f5f36e15015df994be19f5b1b394",
       "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
       "lane": "existing native staging guard",
-      "status": "policy pinned; native construction CI queued; no hosted upload",
-      "ciRun": 50627804038
+      "status": "Policy pinned; native construction CI passed; hosted upload pending",
+      "ciRun": 50627804038,
+      "testedHead": "23ac4a33cd2bb2c5f2432c811d0673604805fc3f",
+      "ciConclusion": "success"
     },
     {
       "repo": "amaechiu-del/domislink-sso",
