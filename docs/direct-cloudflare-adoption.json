@@ -22,25 +22,25 @@
   "adoption": [
     {
       "repo": "amaechiu-del/pwa-central",
-      "head": "57c47193029b41d3079653e167a06235714b394b",
+      "head": "537857851487fd8fda182ac595b962c442824195",
       "lane": "shared-library",
-      "status": "Local scoped academy requests execute through recovered byte-pinned Studio v1 runner in private Studio CI; central fixture and Chromium suites pass. Actual official sources, live provider, durable schedule and hosted acceptance remain pending.",
+      "status": "Durable singleton scheduler and separate instruction checkpoint, strict atomic queue replay, shared binding and stopped-run recovery tested in SQLite/D1-shaped and R2-shaped fixtures. Official registry, live scheduler/storage and hosted acceptance remain pending.",
       "ciRuns": [
-        50712264680,
-        50712264595
+        50713201393,
+        50713201414
       ],
-      "testedHead": "57c47193029b41d3079653e167a06235714b394b",
-      "priorHead": "82932a1ba5019f2c3cf25b72160b7e34c58b635e",
+      "testedHead": "537857851487fd8fda182ac595b962c442824195",
+      "priorHead": "57c47193029b41d3079653e167a06235714b394b",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
       "governanceAmendmentOnly": false,
       "ciConclusion": "success",
       "crossAcademyAcceptance": {
-        "testsPassed": 393,
+        "testsPassed": 403,
         "testsFailed": 0,
         "testsSkipped": 3,
         "browserJobsPassed": 2,
-        "browserRun": 50712264595,
-        "foundationRun": 50712264680,
+        "browserRun": 50713201414,
+        "foundationRun": 50713201393,
         "artifactKinds": [
           "syllabus",
           "course",
@@ -86,6 +86,28 @@
         "providerCalls": 0,
         "additionalSpend": 0,
         "publicationAllowed": false,
+        "hostedAcceptance": "pending"
+      },
+      "durableScheduler": {
+        "initialCommit": "38dec2bd26e4349f4a74381be4383dd329a81e5a",
+        "testedCommit": "537857851487fd8fda182ac595b962c442824195",
+        "foundationRun": 50713201393,
+        "browserRun": 50713201414,
+        "focusedTestsPassed": 10,
+        "intervalHours": 24,
+        "checkpointPersistence": "SQLite D1-shaped fixture",
+        "snapshotStorage": "R2-shaped fixture",
+        "strictAtomicQueueReplay": true,
+        "sameBindingPerInvocation": true,
+        "exclusiveLock": "non-expiring, stopped-run attestation and conditional recovery required",
+        "separateInstructionCheckpoint": true,
+        "officialSourcesVerified": false,
+        "liveSchedulerEnabled": false,
+        "proposedSchema": "schemas/deis-monitor-checkpoints.sql",
+        "remoteMigrations": 0,
+        "resourcesProvisioned": 0,
+        "providerCalls": 0,
+        "automaticPublication": false,
         "hostedAcceptance": "pending"
       }
     },
