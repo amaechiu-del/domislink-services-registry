@@ -22,15 +22,15 @@
   "adoption": [
     {
       "repo": "amaechiu-del/pwa-central",
-      "head": "42ce95f4bac9a7fc14300f328f213dec3745da74",
+      "head": "ba6493e313f10e56222dab0f060c8b02fb18c274",
       "lane": "shared-library",
-      "status": "Scoped authorized official-source admission implemented; exact reviewed bytes and academy course mapping enforced on initial baseline. Shared foundation and Chromium CI passed. No real source admitted or monitoring enabled; live integration pending.",
+      "status": "Trusted Studio provider-builder uses existing scoped queue, lease, dependency progression and result store; approved instruction version/guidance bound into the brief; foundation and Chromium CI passed. Actual Studio cross-repo fixture verified, live scheduler/provider/storage/publication remain disabled.",
       "ciRuns": [
-        50714046871,
-        50714046852
+        50723628691,
+        50723628644
       ],
-      "testedHead": "42ce95f4bac9a7fc14300f328f213dec3745da74",
-      "priorHead": "537857851487fd8fda182ac595b962c442824195",
+      "testedHead": "ba6493e313f10e56222dab0f060c8b02fb18c274",
+      "priorHead": "42ce95f4bac9a7fc14300f328f213dec3745da74",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
       "governanceAmendmentOnly": false,
       "ciConclusion": "success",
@@ -132,15 +132,28 @@
         "liveHostedAcceptance": "pending"
       },
       "studioProviderCandidate": {
-        "studioCommit": "2a1250c278e7a7397ce816ac46054f98c176e712",
-        "studioRun": 50722195035,
+        "studioCommit": "d571cb5307eae4e98bc9c85b13e4828f9bae4792",
+        "studioRun": 50723671531,
         "providerFixtureTestsPassed": 11,
         "providerLive": false,
         "localDeterministicRunnerPin": "7b811fea652fce54958dffd9c879376e74b85c87",
         "schedulerConnected": false,
         "liveStorageVerified": false,
         "officialSourcesVerified": false,
-        "automaticPublication": false
+        "automaticPublication": false,
+        "centralCommit": "ba6493e313f10e56222dab0f060c8b02fb18c274",
+        "centralFoundationRun": 50723628691,
+        "centralBrowserRun": 50723628644,
+        "foundationTestsPassed": 415,
+        "foundationTestsSkipped": 4,
+        "foundationTestsFailed": 0,
+        "chromiumJobsPassed": 2,
+        "quotaTestsPassed": 5,
+        "builderTestsPassed": 6,
+        "crossRepoTestExecuted": true,
+        "academyFixtureDrafts": 6,
+        "builderQueueAdapterConnected": true,
+        "approvedInstructionBriefDigest": true
       }
     },
     {
@@ -314,13 +327,13 @@
     {
       "repo": "amaechiu-del/domislink-ai-studio",
       "branch": "review/studio-121-130-construction",
-      "head": "2a1250c278e7a7397ce816ac46054f98c176e712",
-      "priorHead": "a5a82109e307aa738578aaaa884697bb94a94436",
+      "head": "d571cb5307eae4e98bc9c85b13e4828f9bae4792",
+      "priorHead": "2a1250c278e7a7397ce816ac46054f98c176e712",
       "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
       "lane": "existing native staging guard",
-      "status": "Brief-to-draft trusted text-provider and configured OpenAI SDK adapter added; existing pinned deterministic route/runner unchanged. Native, new provider fixtures, browser and pinned cross-repo tests pass. No hosted activation or paid API calls.",
-      "ciRun": 50722195035,
-      "testedHead": "2a1250c278e7a7397ce816ac46054f98c176e712",
+      "status": "Guarded DEIS text quota authority reuses existing proposed quota ledger; exact academy builder integration and approved instruction provenance verified with SQLite/mock configured SDK. Concurrent private campaign batch preserved and tested. No live provider, deployment or new resource.",
+      "ciRun": 50723671531,
+      "testedHead": "d571cb5307eae4e98bc9c85b13e4828f9bae4792",
       "ciConclusion": "success",
       "deisLocalExecution": {
         "centralPin": "57c47193029b41d3079653e167a06235714b394b",
@@ -343,13 +356,13 @@
       },
       "deisProviderExecution": {
         "implementationCommit": "5e1cffa3b2d0868c24ca3cc1bb80879408673ed1",
-        "testedCommit": "2a1250c278e7a7397ce816ac46054f98c176e712",
-        "ciRun": 50722195035,
-        "nativePassed": 193,
+        "testedCommit": "d571cb5307eae4e98bc9c85b13e4828f9bae4792",
+        "ciRun": 50723671531,
+        "nativePassed": 198,
         "deterministicContractPassed": 8,
         "providerFixturePassed": 11,
         "crossRepoPassed": 10,
-        "totalNodePassed": 222,
+        "totalNodePassed": 238,
         "failed": 0,
         "graphicsBrowser": "success",
         "actualRunnerTestsPassed": 2,
@@ -363,7 +376,25 @@
         "originalityVerified": false,
         "publicationAllowed": false,
         "hostedAcceptance": "pending",
-        "automationEnabled": false
+        "automationEnabled": false,
+        "quotaTestsPassed": 5,
+        "crossRepoProviderBuilderPassed": 6,
+        "durableAuthoritySQLiteFixtureVerified": true,
+        "concurrentSQLiteWorkers": 8,
+        "academyQueueFixtureDrafts": 6,
+        "existingQuotaSchemaReused": true,
+        "liveStorageVerified": false,
+        "centralPin": "ba6493e313f10e56222dab0f060c8b02fb18c274",
+        "quotaImplementationCommit": "f65822a9378d0fd7db89247a16a22c36e123453b"
+      },
+      "privateCampaignBatch": {
+        "commit": "e740f2b7e9c19f27aab01f3ff178835659edf54d",
+        "testedCommit": "d571cb5307eae4e98bc9c85b13e4828f9bae4792",
+        "ciRun": 50723671531,
+        "scope": "Existing private JSON/CSV campaign export and Chromium fixture; preserved concurrent construction.",
+        "nativePassed": 198,
+        "browser": "success",
+        "hostedAcceptance": "pending"
       }
     },
     {
