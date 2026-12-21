@@ -67,16 +67,29 @@
     },
     {
       "repo": "amaechiu-del/domislink-aviation-academy",
-      "head": "d918df8849109ca2e181e2005adc3840ba5625ac",
+      "head": "77e5f77a06edf6fb429c0a1a746e1b09dfb0d255",
       "lane": "architecture reconciliation",
-      "status": "recovered factory CI passed; pinned governance reference committed after test; live staged target and bindings still require approval and verification",
+      "status": "Factory course-assignment, membership/session admission and bounded JSON implemented; offline rebuild and 347 tests passed. Legacy LMS and hosted SSO/OneLink integration not verified; staging resource approval and D1 hold unchanged.",
       "branch": "construction/academy-factory-v55",
-      "ciRun": 50625893366,
-      "testedHead": "617aed516cda26f423ebc4275a88f9396acab61c",
+      "ciRun": 50709937870,
+      "testedHead": "77e5f77a06edf6fb429c0a1a746e1b09dfb0d255",
       "ciConclusion": "success",
-      "priorHead": "245cf7a0fbe672788998faad5c9e50259e19091e",
+      "priorHead": "d918df8849109ca2e181e2005adc3840ba5625ac",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
-      "governanceAmendmentOnly": true
+      "governanceAmendmentOnly": false,
+      "factoryRuntimeAcceptance": {
+        "pythonTests": 245,
+        "nodeTests": 102,
+        "totalTests": 347,
+        "failed": 0,
+        "rebuiltDraftCourseCount": 90,
+        "localFocusedNodeTests": 54,
+        "localFocusedPythonTests": 7,
+        "tenantIsolation": "local SQLite fixtures only",
+        "hostedAcceptance": "pending",
+        "newMigrations": 0,
+        "remoteMigrations": 0
+      }
     },
     {
       "repo": "amaechiu-del/ai-business",
