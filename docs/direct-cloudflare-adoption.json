@@ -22,17 +22,43 @@
   "adoption": [
     {
       "repo": "amaechiu-del/pwa-central",
-      "head": "42d8b62791f495ac14ad9dfc634e20f07bfa8320",
+      "head": "6a91c120f32bf126968be967ac0cbc2e2119acd8",
       "lane": "shared-library",
-      "status": "shared library CI passed at earlier tested revision; direct-delivery and identity reconciliation committed; no standalone deploy",
+      "status": "Source-scoped cross-academy regeneration graph integrated into revision processor and Studio request boundary, verified by full foundation/browser CI. Consumer runtime integration and live source/storage checks pending; shared library not deployed as Worker.",
       "ciRuns": [
-        50625643119,
-        50625643112
+        50710664520,
+        50710664434
       ],
-      "testedHead": "fffa0e7b6311c613841450b076a85897a382a46f",
-      "priorHead": "1acabcce39df08c411cc15640dedf88cfb5b87c5",
+      "testedHead": "6a91c120f32bf126968be967ac0cbc2e2119acd8",
+      "priorHead": "42d8b62791f495ac14ad9dfc634e20f07bfa8320",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
-      "governanceAmendmentOnly": true
+      "governanceAmendmentOnly": false,
+      "ciConclusion": "success",
+      "crossAcademyAcceptance": {
+        "testsPassed": 385,
+        "testsFailed": 0,
+        "testsSkipped": 2,
+        "browserJobsPassed": 2,
+        "browserRun": 50710664434,
+        "foundationRun": 50710664520,
+        "artifactKinds": [
+          "syllabus",
+          "course",
+          "lesson",
+          "practiceQuestions",
+          "visualAids",
+          "mockExam",
+          "pwa"
+        ],
+        "offlinePackages": [
+          "fractions-practice",
+          "fractions-mock",
+          "atc-remedial"
+        ],
+        "hostedAcceptance": "pending",
+        "officialSourcesVerified": false,
+        "providerCalls": 0
+      }
     },
     {
       "repo": "amaechiu-del/domislink-high-school",
