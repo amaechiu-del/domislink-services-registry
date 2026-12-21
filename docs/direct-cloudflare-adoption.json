@@ -22,25 +22,25 @@
   "adoption": [
     {
       "repo": "amaechiu-del/pwa-central",
-      "head": "82932a1ba5019f2c3cf25b72160b7e34c58b635e",
+      "head": "57c47193029b41d3079653e167a06235714b394b",
       "lane": "shared-library",
-      "status": "Local-original template revision planner and scoped generation requests integrated; High School and Aviation offline consumers pinned to shared code. Hosted runtime, regulatory source verification and storage remain pending.",
+      "status": "Local scoped academy requests execute through recovered byte-pinned Studio v1 runner in private Studio CI; central fixture and Chromium suites pass. Actual official sources, live provider, durable schedule and hosted acceptance remain pending.",
       "ciRuns": [
-        50711335818,
-        50711335902
+        50712264680,
+        50712264595
       ],
-      "testedHead": "82932a1ba5019f2c3cf25b72160b7e34c58b635e",
-      "priorHead": "6a91c120f32bf126968be967ac0cbc2e2119acd8",
+      "testedHead": "57c47193029b41d3079653e167a06235714b394b",
+      "priorHead": "82932a1ba5019f2c3cf25b72160b7e34c58b635e",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
       "governanceAmendmentOnly": false,
       "ciConclusion": "success",
       "crossAcademyAcceptance": {
-        "testsPassed": 389,
+        "testsPassed": 393,
         "testsFailed": 0,
-        "testsSkipped": 2,
+        "testsSkipped": 3,
         "browserJobsPassed": 2,
-        "browserRun": 50711335902,
-        "foundationRun": 50711335818,
+        "browserRun": 50712264595,
+        "foundationRun": 50712264680,
         "artifactKinds": [
           "syllabus",
           "course",
@@ -70,6 +70,23 @@
           "independent"
         ],
         "removalHold": true
+      },
+      "studioLocalExecution": {
+        "runnerCommit": "7b811fea652fce54958dffd9c879376e74b85c87",
+        "studioConstructionCommit": "a5a82109e307aa738578aaaa884697bb94a94436",
+        "studioCrossRepoRun": 50712389345,
+        "actualRunnerTestsPassed": 2,
+        "fixtureAndRunnerSuitePassed": 10,
+        "resultDrafts": 5,
+        "schoolOriginalQuestions": 25,
+        "aviationLessonAndVisual": 2,
+        "aviationThreeOptionQuestionBank": "held",
+        "aggregateRequests": "held for respective builders",
+        "officialSourceVerified": false,
+        "providerCalls": 0,
+        "additionalSpend": 0,
+        "publicationAllowed": false,
+        "hostedAcceptance": "pending"
       }
     },
     {
@@ -179,14 +196,27 @@
     {
       "repo": "amaechiu-del/domislink-ai-studio",
       "branch": "review/studio-121-130-construction",
-      "head": "23ac4a33cd2bb2c5f2432c811d0673604805fc3f",
-      "priorHead": "e71656690215f5f36e15015df994be19f5b1b394",
+      "head": "a5a82109e307aa738578aaaa884697bb94a94436",
+      "priorHead": "23ac4a33cd2bb2c5f2432c811d0673604805fc3f",
       "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
       "lane": "existing native staging guard",
-      "status": "Policy pinned; native construction CI passed; hosted upload pending",
-      "ciRun": 50627804038,
-      "testedHead": "23ac4a33cd2bb2c5f2432c811d0673604805fc3f",
-      "ciConclusion": "success"
+      "status": "Recovered exact DEIS deterministic runner and contract. Native, graphics-browser, recovered route contract and pinned cross-repo actual runner checks pass; no hosted upload, provider calls or deployment.",
+      "ciRun": 50712389345,
+      "testedHead": "a5a82109e307aa738578aaaa884697bb94a94436",
+      "ciConclusion": "success",
+      "deisLocalExecution": {
+        "centralPin": "57c47193029b41d3079653e167a06235714b394b",
+        "recoveredRunnerPin": "7b811fea652fce54958dffd9c879376e74b85c87",
+        "nativePassed": 193,
+        "contractPassed": 8,
+        "crossRepoPassed": 10,
+        "failed": 0,
+        "graphicsBrowser": "success",
+        "actualRunnerTestsPassed": 2,
+        "providerCalls": 0,
+        "productionReady": false,
+        "hostedAcceptance": "pending"
+      }
     },
     {
       "repo": "amaechiu-del/domislink-sso",
