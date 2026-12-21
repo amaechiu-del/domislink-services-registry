@@ -22,25 +22,25 @@
   "adoption": [
     {
       "repo": "amaechiu-del/pwa-central",
-      "head": "6a91c120f32bf126968be967ac0cbc2e2119acd8",
+      "head": "82932a1ba5019f2c3cf25b72160b7e34c58b635e",
       "lane": "shared-library",
-      "status": "Source-scoped cross-academy regeneration graph integrated into revision processor and Studio request boundary, verified by full foundation/browser CI. Consumer runtime integration and live source/storage checks pending; shared library not deployed as Worker.",
+      "status": "Local-original template revision planner and scoped generation requests integrated; High School and Aviation offline consumers pinned to shared code. Hosted runtime, regulatory source verification and storage remain pending.",
       "ciRuns": [
-        50710664520,
-        50710664434
+        50711335818,
+        50711335902
       ],
-      "testedHead": "6a91c120f32bf126968be967ac0cbc2e2119acd8",
-      "priorHead": "42d8b62791f495ac14ad9dfc634e20f07bfa8320",
+      "testedHead": "82932a1ba5019f2c3cf25b72160b7e34c58b635e",
+      "priorHead": "6a91c120f32bf126968be967ac0cbc2e2119acd8",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
       "governanceAmendmentOnly": false,
       "ciConclusion": "success",
       "crossAcademyAcceptance": {
-        "testsPassed": 385,
+        "testsPassed": 389,
         "testsFailed": 0,
         "testsSkipped": 2,
         "browserJobsPassed": 2,
-        "browserRun": 50710664434,
-        "foundationRun": 50710664520,
+        "browserRun": 50711335902,
+        "foundationRun": 50711335818,
         "artifactKinds": [
           "syllabus",
           "course",
@@ -58,55 +58,81 @@
         "hostedAcceptance": "pending",
         "officialSourcesVerified": false,
         "providerCalls": 0
+      },
+      "localTemplateIntegration": {
+        "classification": "local-original-template",
+        "officialSourceVerified": false,
+        "providerCalls": 0,
+        "publicationAllowed": false,
+        "reviewModes": [
+          "optional",
+          "single",
+          "independent"
+        ],
+        "removalHold": true
       }
     },
     {
       "repo": "amaechiu-del/domislink-high-school",
-      "head": "62309b3d33eb430a62db6f66acbb54ea51981cd0",
+      "head": "b3d1b396c003ab1618911876311c3045ccc37005",
       "lane": "worker candidate",
-      "status": "Protected staging evidence hardening implemented; full CI and credential-free dry run passed. REC-04 Cloudflare denial remains on hold, no upload or activation; D1 held.",
+      "status": "Pinned shared DEIS local-template subject adapter and actual JSS1 Mathematics integration, full staging-plan CI and credential-free dry run. REC-04 Cloudflare denial remains on hold; no upload or activation; D1 held.",
       "existingTarget": "domislink-high-school-staging",
       "branch": "review/deis-draft-policy",
-      "ciRun": 50688068284,
-      "testedHead": "62309b3d33eb430a62db6f66acbb54ea51981cd0",
+      "ciRun": 50711679472,
+      "testedHead": "b3d1b396c003ab1618911876311c3045ccc37005",
       "ciConclusion": "success",
       "dispatchRegistration": {
         "pr": "https://github.com/amaechiu-del/domislink-high-school/pull/3",
         "status": "draft; only manual staging upload workflow; main ref ineligible",
         "mergeRequires": "review existing production Git automation and owner approval"
       },
-      "priorHead": "59eba16da700a60d35627672705a71ea8d1c46e9",
+      "priorHead": "62309b3d33eb430a62db6f66acbb54ea51981cd0",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
       "governanceAmendmentOnly": false,
       "protectedStagingReadiness": {
-        "testsPassed": 248,
+        "testsPassed": 250,
         "testsFailed": 0,
         "localFocusedTestsPassed": 33,
-        "artifactId": 17391281079,
         "credentialFreeDryRun": "pass",
         "exactAccessAppContractRequired": true,
         "existingVerifiedServiceTokenRequired": true,
         "sessionHours": 8,
         "cloudflareMutationHold": true,
-        "hostedAcceptance": "pending"
+        "hostedAcceptance": "pending",
+        "previousTestedHead": "62309b3d33eb430a62db6f66acbb54ea51981cd0",
+        "artifactId": 17400393822
+      },
+      "sharedDEIS": {
+        "pin": "82932a1ba5019f2c3cf25b72160b7e34c58b635e",
+        "initialIntegrationCommit": "2567d71341792e140ac115bb3dfeafaca69e7db5",
+        "initialIntegrationRun": 50711516491,
+        "acceptanceRun": 50711679472,
+        "actualSubject": "NERDC JSS1 Mathematics",
+        "uniqueNodeTestsPassed": 250,
+        "integrationTestPassed": true,
+        "officialSourceVerified": false,
+        "providerCalls": 0,
+        "publicationAllowed": false,
+        "windowsRuntimeVerified": false
       }
     },
     {
       "repo": "amaechiu-del/domislink-aviation-academy",
-      "head": "77e5f77a06edf6fb429c0a1a746e1b09dfb0d255",
+      "head": "39b092518d5b556efd85f8e1bf39803ac1624445",
       "lane": "architecture reconciliation",
-      "status": "Factory course-assignment, membership/session admission and bounded JSON implemented; offline rebuild and 347 tests passed. Legacy LMS and hosted SSO/OneLink integration not verified; staging resource approval and D1 hold unchanged.",
+      "status": "Pinned shared DEIS local course adapter verified against rebuilt NCAA PPL Meteorology catalogue; full factory acceptance passes. Legacy LMS and hosted SSO/OneLink pending; D1 hold unchanged.",
       "branch": "construction/academy-factory-v55",
-      "ciRun": 50709937870,
-      "testedHead": "77e5f77a06edf6fb429c0a1a746e1b09dfb0d255",
+      "ciRun": 50711519282,
+      "testedHead": "39b092518d5b556efd85f8e1bf39803ac1624445",
       "ciConclusion": "success",
-      "priorHead": "d918df8849109ca2e181e2005adc3840ba5625ac",
+      "priorHead": "77e5f77a06edf6fb429c0a1a746e1b09dfb0d255",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
       "governanceAmendmentOnly": false,
       "factoryRuntimeAcceptance": {
-        "pythonTests": 245,
+        "pythonTests": 247,
         "nodeTests": 102,
-        "totalTests": 347,
+        "totalTests": 349,
         "failed": 0,
         "rebuiltDraftCourseCount": 90,
         "localFocusedNodeTests": 54,
@@ -115,6 +141,15 @@
         "hostedAcceptance": "pending",
         "newMigrations": 0,
         "remoteMigrations": 0
+      },
+      "sharedDEIS": {
+        "pin": "82932a1ba5019f2c3cf25b72160b7e34c58b635e",
+        "acceptanceRun": 50711519282,
+        "actualCourse": "NG-NCAA-PPL-METEOROLOGY",
+        "integrationTestPassed": true,
+        "officialSourceVerified": false,
+        "providerCalls": 0,
+        "publicationAllowed": false
       }
     },
     {
