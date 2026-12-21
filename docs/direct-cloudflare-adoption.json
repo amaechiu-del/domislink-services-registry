@@ -130,37 +130,48 @@
         "monitoringEnabled": false,
         "publicationAllowed": false,
         "liveHostedAcceptance": "pending"
+      },
+      "studioProviderCandidate": {
+        "studioCommit": "2a1250c278e7a7397ce816ac46054f98c176e712",
+        "studioRun": 50722195035,
+        "providerFixtureTestsPassed": 11,
+        "providerLive": false,
+        "localDeterministicRunnerPin": "7b811fea652fce54958dffd9c879376e74b85c87",
+        "schedulerConnected": false,
+        "liveStorageVerified": false,
+        "officialSourcesVerified": false,
+        "automaticPublication": false
       }
     },
     {
       "repo": "amaechiu-del/domislink-high-school",
-      "head": "218afdfc6c7ef3dbeb0a2cf4a817456f539fd5d1",
+      "head": "6d2fb5ccad8e2d77ee24926ac6a24e4887803952",
       "lane": "worker candidate",
-      "status": "Staging tenant membership API uses exact opt-in Central SSO opaque token userinfo, local membership and permission; pinned SDK parity, full CI, and Wrangler dry run passed. Browser callback implementation, registration, Access/REC-04 and D1 remain held.",
+      "status": "Opt-in browser PKCE with verified ID token and opaque userinfo subject binding, local tenant permission, short hashed sessions and replay denial implemented; CI and credential-free dry run passed. No hosted identity, enrollment or Access verification.",
       "existingTarget": "domislink-high-school-staging",
       "branch": "review/deis-draft-policy",
-      "ciRun": 50715560172,
-      "testedHead": "218afdfc6c7ef3dbeb0a2cf4a817456f539fd5d1",
+      "ciRun": 50721557404,
+      "testedHead": "6d2fb5ccad8e2d77ee24926ac6a24e4887803952",
       "ciConclusion": "success",
       "dispatchRegistration": {
         "pr": "https://github.com/amaechiu-del/domislink-high-school/pull/3",
         "status": "draft; only manual staging upload workflow; main ref ineligible",
         "mergeRequires": "review existing production Git automation and owner approval"
       },
-      "priorHead": "73f29fdaf80b2c9f1433b6f1accec0cdc13f1407",
+      "priorHead": "218afdfc6c7ef3dbeb0a2cf4a817456f539fd5d1",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
       "governanceAmendmentOnly": false,
       "protectedStagingReadiness": {
-        "testsPassed": 255,
+        "testsPassed": 264,
         "testsFailed": 0,
-        "localFocusedTestsPassed": 19,
+        "localFocusedTestsPassed": 47,
         "credentialFreeDryRun": "pass",
         "exactAccessAppContractRequired": true,
         "existingVerifiedServiceTokenRequired": true,
         "sessionHours": 8,
         "cloudflareMutationHold": true,
         "hostedAcceptance": "pending",
-        "previousTestedHead": "73f29fdaf80b2c9f1433b6f1accec0cdc13f1407"
+        "previousTestedHead": "218afdfc6c7ef3dbeb0a2cf4a817456f539fd5d1"
       },
       "sharedDEIS": {
         "pin": "42ce95f4bac9a7fc14300f328f213dec3745da74",
@@ -177,35 +188,50 @@
         "sharedSourceAndScheduleTestsPassed": 25
       },
       "stagingIdentityRuntime": {
-        "ssoSdkPin": "fc86f835420aa6e4abed5943d0fa17860631baf8",
-        "ciRun": 50715560172,
-        "localFocusedTestsPassed": 19,
-        "uniqueApplicationTestsPassed": 255,
-        "sharedSdkTestsPassed": 6,
+        "ssoSdkPin": "2e610262a7e427530d55dbf8a769dccae35a8c57",
+        "ciRun": 50721557404,
+        "localFocusedTestsPassed": 47,
+        "uniqueApplicationTestsPassed": 264,
+        "sharedSdkTestsPassed": 11,
         "sharedDeisTestsPassed": 25,
         "identityMode": "staging-opaque-userinfo-v1",
         "defaultEnabled": false,
-        "browserCallbackImplemented": false,
+        "browserCallbackImplemented": true,
         "liveIdentityVerified": false,
-        "tenantIsolation": "local fixture only"
+        "tenantIsolation": "local SQLite fixture only",
+        "browserPkceFixturePassed": true,
+        "callbackReplayDenied": true,
+        "subjectMismatchDenied": true,
+        "crossTenantDenied": true,
+        "localMembershipRechecked": true,
+        "sessionLifetimeMaximumSeconds": 900,
+        "immediateSsoRevocationOfLocalSessionVerified": false,
+        "authSchemaProvisioned": false,
+        "identityEvidenceRequired": true
+      },
+      "priorCi": {
+        "run": 50716934045,
+        "commit": "a23811e8dcd1b8dcc1e5efb693a29b02ea7a7f58",
+        "conclusion": "failure",
+        "reason": "Control centre positive acceptance fixture lacked newly required identity evidence; corrected without weakening acceptance."
       }
     },
     {
       "repo": "amaechiu-del/domislink-aviation-academy",
-      "head": "ef524ea880fed3226abf700829ce996002a69ba1",
+      "head": "234d7ace1fbf6e7065dbb33c8dd193169d99538c",
       "lane": "architecture reconciliation",
-      "status": "Opt-in actual staging runtime handles ordinary SSO opaque bearer and browser PKCE, verified nonce-bound ID token plus same-subject userinfo, selected local tenant membership and 15-minute-capped cookie session. Gated tenant dashboard assets and read-only readiness integrated. Full CI passed; no hosted login or activation.",
+      "status": "Shared SSO browser consumer SDK pinned with byte parity; read-only identity schema readiness; offline factory and tenant acceptance passed. Hosted domain, D1/R2 bindings, registration and Access remain pending.",
       "branch": "construction/academy-factory-v55",
-      "ciRun": 50715712373,
-      "testedHead": "ef524ea880fed3226abf700829ce996002a69ba1",
+      "ciRun": 50716931691,
+      "testedHead": "234d7ace1fbf6e7065dbb33c8dd193169d99538c",
       "ciConclusion": "success",
-      "priorHead": "0e346518ea4df1df760cb3e5490f5e0ae7efec77",
+      "priorHead": "ef524ea880fed3226abf700829ce996002a69ba1",
       "governancePin": "2aaa5e730b37b27e145f0798dee27d20d0f72f0f",
       "governanceAmendmentOnly": false,
       "factoryRuntimeAcceptance": {
         "pythonTests": 247,
-        "nodeTests": 114,
-        "totalTests": 361,
+        "nodeTests": 115,
+        "totalTests": 362,
         "failed": 0,
         "rebuiltDraftCourseCount": 90,
         "localFocusedNodeTests": 54,
@@ -213,7 +239,8 @@
         "tenantIsolation": "local SQLite fixtures only",
         "hostedAcceptance": "pending",
         "newMigrations": 0,
-        "remoteMigrations": 0
+        "remoteMigrations": 0,
+        "latestFocusedTests": 39
       },
       "sharedDEIS": {
         "pin": "42ce95f4bac9a7fc14300f328f213dec3745da74",
@@ -228,23 +255,24 @@
       "referenceWorkerReadiness": {
         "localFocusedTestsPassed": 15,
         "newReadinessTestsPassed": 5,
-        "ciRun": 50715712373,
+        "ciRun": 50716931691,
         "readOnly": true,
         "identityLoginVerified": false,
         "tenantIsolationVerifiedLive": false,
         "accessPolicyVerified": false,
         "hostedAcceptance": "pending",
         "assetsBindingRequired": true,
-        "stagingIdentityConfigurationRequired": true
+        "stagingIdentityConfigurationRequired": true,
+        "identitySchemaInspection": true
       },
       "stagingIdentityRuntime": {
-        "ssoSdkPin": "fc86f835420aa6e4abed5943d0fa17860631baf8",
+        "ssoSdkPin": "2e610262a7e427530d55dbf8a769dccae35a8c57",
         "initialRuntimeCommit": "8efefd5815aeb42d061cba4f5dbaa9174be1bddf",
-        "ciRun": 50715712373,
+        "ciRun": 50716931691,
         "localFocusedTestsPassed": 59,
         "additionalDashboardReadinessTestsPassed": 26,
-        "uniqueApplicationTestsPassed": 361,
-        "sharedSdkTestsPassed": 6,
+        "uniqueApplicationTestsPassed": 362,
+        "sharedSdkTestsPassed": 11,
         "sharedDeisTestsPassed": 25,
         "browserPkceFixturePassed": true,
         "callbackReplayDenied": true,
@@ -255,7 +283,8 @@
         "immediateSsoRevocationOfLocalSessionVerified": false,
         "privateAssetsDefaultEnabled": false,
         "liveIdentityVerified": false,
-        "tenantIsolation": "local SQLite fixture only"
+        "tenantIsolation": "local SQLite fixture only",
+        "latestFocusedTests": 39
       }
     },
     {
@@ -285,13 +314,13 @@
     {
       "repo": "amaechiu-del/domislink-ai-studio",
       "branch": "review/studio-121-130-construction",
-      "head": "a5a82109e307aa738578aaaa884697bb94a94436",
-      "priorHead": "23ac4a33cd2bb2c5f2432c811d0673604805fc3f",
+      "head": "2a1250c278e7a7397ce816ac46054f98c176e712",
+      "priorHead": "a5a82109e307aa738578aaaa884697bb94a94436",
       "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
       "lane": "existing native staging guard",
-      "status": "Recovered exact DEIS deterministic runner and contract. Native, graphics-browser, recovered route contract and pinned cross-repo actual runner checks pass; no hosted upload, provider calls or deployment.",
-      "ciRun": 50712389345,
-      "testedHead": "a5a82109e307aa738578aaaa884697bb94a94436",
+      "status": "Brief-to-draft trusted text-provider and configured OpenAI SDK adapter added; existing pinned deterministic route/runner unchanged. Native, new provider fixtures, browser and pinned cross-repo tests pass. No hosted activation or paid API calls.",
+      "ciRun": 50722195035,
+      "testedHead": "2a1250c278e7a7397ce816ac46054f98c176e712",
       "ciConclusion": "success",
       "deisLocalExecution": {
         "centralPin": "57c47193029b41d3079653e167a06235714b394b",
@@ -305,25 +334,55 @@
         "providerCalls": 0,
         "productionReady": false,
         "hostedAcceptance": "pending"
+      },
+      "priorCi": {
+        "run": 50722012083,
+        "commit": "5e1cffa3b2d0868c24ca3cc1bb80879408673ed1",
+        "conclusion": "failure",
+        "reason": "Graphics browser acceptance read asynchronous selected template before refresh completed; wait for actual selected ID and completion; native suite passed."
+      },
+      "deisProviderExecution": {
+        "implementationCommit": "5e1cffa3b2d0868c24ca3cc1bb80879408673ed1",
+        "testedCommit": "2a1250c278e7a7397ce816ac46054f98c176e712",
+        "ciRun": 50722195035,
+        "nativePassed": 193,
+        "deterministicContractPassed": 8,
+        "providerFixturePassed": 11,
+        "crossRepoPassed": 10,
+        "totalNodePassed": 222,
+        "failed": 0,
+        "graphicsBrowser": "success",
+        "actualRunnerTestsPassed": 2,
+        "adapter": "configured OpenAI Responses SDK and generic trusted text transport",
+        "fixtureProviderCallsOnly": true,
+        "actualProviderCalls": 0,
+        "additionalSpend": 0,
+        "durableAuthorityVerified": false,
+        "liveProviderVerified": false,
+        "sourceStatus": "unverified",
+        "originalityVerified": false,
+        "publicationAllowed": false,
+        "hostedAcceptance": "pending",
+        "automationEnabled": false
       }
     },
     {
       "repo": "amaechiu-del/domislink-sso",
       "branch": "feature/registry-staging-consolidation",
-      "head": "fc86f835420aa6e4abed5943d0fa17860631baf8",
-      "priorHead": "80532c4086c2a40e09aa13a9dc7f0538d8af2a25",
+      "head": "2e610262a7e427530d55dbf8a769dccae35a8c57",
+      "priorHead": "fc86f835420aa6e4abed5943d0fa17860631baf8",
       "governancePin": "51399b5fcccff7ec51fc3685238e955836f2e700",
       "lane": "existing identity staging release gate",
-      "status": "Staging-only academy consumer SDK and actual recovered opaque userinfo contract exercised; pinned OneLink proposed disabled registrations and PKCE validated offline. No identity gateway change, live registration or hosted acceptance.",
-      "testedHead": "fc86f835420aa6e4abed5943d0fa17860631baf8",
-      "ciRun": 50715192587,
+      "status": "Shared browser PKCE, bounded JSON, signed nonce-bound ID-token validation, opaque userinfo subject matching and hashed scoped local session primitives extracted; SDK/OneLink contract CI passed. Gateway and live client registrations untouched.",
+      "testedHead": "2e610262a7e427530d55dbf8a769dccae35a8c57",
+      "ciRun": 50716408439,
       "ciConclusion": "success",
       "academyConsumerContract": {
-        "testedCommit": "fc86f835420aa6e4abed5943d0fa17860631baf8",
-        "ciRun": 50715192587,
+        "testedCommit": "2e610262a7e427530d55dbf8a769dccae35a8c57",
+        "ciRun": 50716408439,
         "sourceGatewayCommit": "80532c4086c2a40e09aa13a9dc7f0538d8af2a25",
         "oneLinkPin": "9bde1eb88f4ce197e699fb7fb7360ab8f642ca46",
-        "focusedSdkTestsPassed": 6,
+        "focusedSdkTestsPassed": 11,
         "oneLinkContractTestsPassed": 1,
         "issuer": "https://sso-staging.domislink.com",
         "accessTokenFormat": "opaque",
@@ -332,7 +391,8 @@
         "roleClaimsTrusted": false,
         "liveRegistrationVerified": false,
         "hostedAcceptance": "pending",
-        "gatewayDeployment": false
+        "gatewayDeployment": false,
+        "sharedBrowserRuntime": true
       }
     },
     {
