@@ -1,0 +1,224 @@
+{
+  "standard": "DUIS",
+  "recordDate": "2026-12-20",
+  "scope": "owner-authorized recovery operations only; separate Cloudflare action approvals still enforced",
+  "source": {
+    "type": "owner-supplied Cloudflare agent report",
+    "filename": "Pasted text(20261220-220427).txt",
+    "independentlyVerified": false
+  },
+  "preservation": {
+    "allOtherProductionServices": true,
+    "existingDatabases": true,
+    "d1ProvisioningHold": true,
+    "migrationsAuthorized": false,
+    "automaticProduction": false,
+    "newAviationWorkerAuthorized": false
+  },
+  "operations": [
+    {
+      "id": "REC-01",
+      "target": "domislink-ai-studio",
+      "ownerAuthorized": true,
+      "reportedState": "replacement-live-reconfirmed-by-cloudflare-agent",
+      "hostedAcceptance": "pending",
+      "reportedVersion": "1d0b7dc5-41f8-4983-afea-c61356844d97",
+      "reportedDeployment": "f9f29841-5f72-48ea-a134-0411813826da",
+      "reportedTrafficPercent": 100,
+      "reportedDeployedAt": "2026-12-20T22:01:13Z",
+      "reportedSourceEtag": "7a7285393d012e9e5fd14819e06c1cb98d022ca12144ba247dafea196b393559",
+      "preRotationRollbackAllowed": false,
+      "requiredEvidence": [
+        "live version and bindings",
+        "pre-rotation valid session rejected",
+        "fresh session accepted",
+        "source and assets recovered and compared",
+        "secure forward recovery tested"
+      ],
+      "next": "Preserve active v11; verify fresh controlled authentication and the actual rejection of a previously valid pre-rotation test session if available. Do not repeat rotation or restore a compromised version.",
+      "reportedBindings": {
+        "ASSETS": "assets",
+        "STUDIO_ORIGIN": "secret_text",
+        "STUDIO_SESSION_KEY": "secret_text",
+        "STUDIO_SSO_CLIENT_ID": "secret_text"
+      },
+      "reportedCompatibilityDate": "2026-12-11",
+      "reportedAssetsConfig": {
+        "notFoundHandling": "single-page-application",
+        "runWorkerFirst": true,
+        "basePath": "/"
+      },
+      "reportedPreRotationVersionsUndeployed": [
+        "5513ccab",
+        "42f152bc"
+      ]
+    },
+    {
+      "id": "REC-02",
+      "target": "ai.business.domislink.com/api/*",
+      "ownerAuthorized": true,
+      "reportedState": "cloudflare-approval-declined-again-no-change",
+      "hostedAcceptance": "pending",
+      "routeId": "7439ec17087e416f98ca6ae88026db01",
+      "reportedWorker": "domislink-ai-business-api-staging",
+      "temporaryApiDisruptionAccepted": true,
+      "requiredEvidence": [
+        "exact route ownership and current configuration",
+        "approval of exact deletion in Cloudflare",
+        "post-change route and overlap inventory",
+        "Pages fallback does not expose staging data",
+        "unrelated routes preserved"
+      ],
+      "next": "Hold route mutation. Do not retry, bypass confirmation, or recreate the unsafe production-to-staging route as rollback. Resume only after fresh explicit Cloudflare approval and reinspection of exact mapping; preserve all unrelated routes.",
+      "reportedMappingStillPresent": true
+    },
+    {
+      "id": "REC-03",
+      "target": "domislink-sso-gateway",
+      "ownerAuthorized": true,
+      "reportedState": "unchanged-reconfirmed-by-cloudflare-agent",
+      "hostedAcceptance": "pending",
+      "reportedVersion": "45233099-f398-4bf5-be7d-644b7e33b54e",
+      "reportedOriginBehavior": "HTTPS DomisLink subdomains accepted by fallback; explicit allowlist is not exclusive.",
+      "requiredEvidence": [
+        "Studio preflight",
+        "exact OIDC callback login",
+        "fresh session control",
+        "existing clients unchanged"
+      ],
+      "next": "Verify current behavior. Narrowing wildcard CORS across the ecosystem requires separate client inventory, staged compatibility and approval.",
+      "reportedDeployment": "4817478f-abe9-4edf-90d5-cbf88992d8ad",
+      "reportedBindingCount": 16,
+      "reportedClientCount": 4,
+      "reportedCompatibilityDate": "2025-01-09"
+    },
+    {
+      "id": "REC-04",
+      "target": "domislink-high-school-staging",
+      "ownerAuthorized": true,
+      "reportedState": "cloudflare-approval-declined-again-no-change",
+      "hostedAcceptance": "pending",
+      "hostname": "highschool-staging.domislink.com",
+      "accessApplication": "EDU Staging - High School",
+      "sessionHours": 8,
+      "existingCacheOnly": true,
+      "d1ProvisioningAuthorized": false,
+      "requiredEvidence": [
+        "owner-only Access allow policy active for exact hostname",
+        "Access before domain exposure",
+        "unauthenticated health login redirect",
+        "authorized health and runtime checks",
+        "verified staging CACHE and D1 hold"
+      ],
+      "next": "Hold all Access and domain mutations after denial. Resume only after fresh explicit Cloudflare approval using the existing eight-hour owner-only contract; confirm policy first, then attach the existing staging Worker domain. Do not substitute a 24-hour session or duplicate app.",
+      "reportedAccessApplicationPresent": false,
+      "reportedCustomDomainPresent": false,
+      "reportedDomainAttachmentAttempted": false,
+      "followUpProposalDiscrepancy": {
+        "proposedSessionHours": 24,
+        "retainedSessionHours": 8,
+        "proposedName": "DomisLink Virtual High School - Staging",
+        "retainedName": "EDU Staging - High School",
+        "accepted": false
+      }
+    }
+  ],
+  "sourceRecovery": {
+    "status": "pending-live-capture",
+    "script": "scripts/recover-worker-source.py",
+    "reportedStudioModuleSha256": "0fd5b7068944255d521ff537a07ecb01fbd331d2ec487852405ea1ff69dd396e",
+    "reportedStudioModuleDigestIndependentlyVerified": false,
+    "ssoModuleSha256": null,
+    "publishRecoveredSourceAutomatically": false,
+    "assetsRecovery": "pending",
+    "credentialsStored": false
+  },
+  "publicProbe": {
+    "script": "scripts/probe-recovery-hosts.py",
+    "fullHostedAcceptance": false,
+    "requiresNoCredentials": true,
+    "firstObservedRun": {
+      "commit": "3796c84da6a4a6b7380398e816dd698e762de011",
+      "runId": 50686728478,
+      "jobId": 156404398811,
+      "observedAt": "2026-12-20T22:10:38Z",
+      "githubJobConclusion": "success",
+      "observations": {
+        "studioHomepage": {
+          "httpStatus": 303,
+          "state": "redirect-observed-destination-not-captured"
+        },
+        "ssoDiscovery": {
+          "httpStatus": 200,
+          "state": "pass"
+        },
+        "ssoStudioPreflight": {
+          "httpStatus": 204,
+          "state": "pass"
+        },
+        "highSchoolAccessRedirect": {
+          "state": "pending-unreachable"
+        }
+      },
+      "fullHostedAcceptance": false
+    },
+    "fixtureCi": {
+      "runId": 50686728478,
+      "jobId": 156404399025,
+      "conclusion": "success",
+      "tests": 55
+    },
+    "latestObservedRun": {
+      "commit": "3ca259428c846a86c5249fabdedaa4adaa3e5955",
+      "runId": 50686839497,
+      "jobId": 156404754090,
+      "observedAt": "2026-12-20T22:11:40Z",
+      "githubJobConclusion": "success",
+      "observations": {
+        "studioHomepage": {
+          "httpStatus": 303,
+          "state": "pending-studio-or-sso-redirect"
+        },
+        "ssoDiscovery": {
+          "httpStatus": 200,
+          "state": "pass"
+        },
+        "ssoStudioPreflight": {
+          "httpStatus": 204,
+          "state": "pass"
+        },
+        "highSchoolAccessRedirect": {
+          "state": "pending-unreachable"
+        }
+      },
+      "fullHostedAcceptance": false
+    },
+    "latestFixtureCi": {
+      "runId": 50686839497,
+      "jobId": 156404753789,
+      "conclusion": "success",
+      "tests": 57
+    }
+  },
+  "releaseDisposition": "No new application promotion; Studio incident replacement reported live and reconfirmed, REC-02 and REC-04 held after repeated denials, SSO unchanged. Full hosted acceptance pending.",
+  "followUpSource": {
+    "type": "owner-supplied Cloudflare agent follow-up pasted in chat",
+    "independentlyVerified": false,
+    "reportedApprovalOutcome": "REC-02 and REC-04 declined again; no mutation applied",
+    "reportedInventory": {
+      "routeCount": 2,
+      "accessApplicationCount": 5,
+      "workerCustomDomainCount": 27,
+      "highSchoolAccessApplicationPresent": false,
+      "highSchoolCustomDomainPresent": false
+    },
+    "observedAt": null
+  },
+  "approvalBoundary": {
+    "priorChatAuthorizationRecorded": true,
+    "cloudflareDenialsBinding": true,
+    "automaticRetryAllowed": false,
+    "alternateMutationPathAllowed": false,
+    "requiresFreshExplicitCloudflareApprovalForDeniedActions": true
+  }
+}
