@@ -20,7 +20,7 @@ test("explicit write creates adoption metadata without secrets or overwriting",a
  const root=await mkdtemp(join(tmpdir(),"domislink-bootstrap-"));
  try{
   const result=await bootstrapApplication(root,app,{dryRun:false});
-  assert.equal(result.written.length,4);
+  assert.equal(result.written.length,7);
   const manifest=JSON.parse(await readFile(join(root,".domislink/integrations.json"),"utf8"));
   assert.equal(manifest.integrations.find(x=>x.key==="messaging").enabled,true);
   assert.equal(manifest.integrations.find(x=>x.key==="advertising").enabled,true);
@@ -30,6 +30,11 @@ test("explicit write creates adoption metadata without secrets or overwriting",a
   const adoption=JSON.parse(await readFile(join(root,".domislink/adoption.json"),"utf8"));
   assert.deepEqual(adoption.supportedCurrencies,["NGN","USD","EUR"]);
   assert.equal(adoption.defaultCurrency,"NGN");
+  const runtime=await import(`file://${join(root,".domislink/sdk/runtime.mjs")}`);
+  const choice=runtime.adoptionEngine.resolve({userPreferences:{locale:"fr",currency:"EUR"}});
+  assert.equal(choice.locale,"fr");
+  assert.equal(choice.currency,"EUR");
+  assert.equal((await readFile(join(root,".domislink/sdk/locales.mjs"),"utf8")).includes("export function resolveLocale"),true);
   assert.equal((await inspectExisting(root)).ready,false);
   await assert.rejects(bootstrapApplication(root,app,{dryRun:false}),/EEXIST/);
  }finally{await rm(root,{recursive:true,force:true});}
