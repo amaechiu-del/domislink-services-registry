@@ -1,10 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 import {FIRST_WAVE_LOCALES,applyLocale,createLocaleManifest,createTranslator,formatCurrencyMinor,localeDirection,parseAcceptLanguage,resolveLocale} from "../sdk/locales.mjs";
 
-test("first-wave targets are planned without falsely claiming app translations",()=>{
+test("first-wave targets match the documented plan without falsely claiming app translations",async()=>{
  const result=createLocaleManifest();
+ const plan=JSON.parse(await readFile(new URL("../docs/language-rollout-plan.json",import.meta.url),"utf8"));
  assert.deepEqual(FIRST_WAVE_LOCALES,["en","fr","es","de","la","ru","el","tr","hi","sw","ar"]);
+ assert.deepEqual(plan.firstWave.map(x=>x.locale),[...FIRST_WAVE_LOCALES]);
  assert.deepEqual(result.supportedLocales,["en"]);
  assert.deepEqual(result.plannedLocales,[...FIRST_WAVE_LOCALES]);
 });
