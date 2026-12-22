@@ -26,14 +26,16 @@ export function planBootstrap(options){
 export async function bootstrapApplication(root,options,{dryRun=true}={}){
  if(typeof root!=="string"||!root.trim())throw new TypeError("Target directory required");
  const target=resolve(root),plan=planBootstrap(options);
- const [localeSource,adoptionSource]=await Promise.all([
+ const [localeSource,adoptionSource,preferencesSource]=await Promise.all([
   readFile(new URL("./locales.mjs",import.meta.url),"utf8"),
-  readFile(new URL("./adoption.mjs",import.meta.url),"utf8")
+  readFile(new URL("./adoption.mjs",import.meta.url),"utf8"),
+  readFile(new URL("./preferences.mjs",import.meta.url),"utf8")
  ]);
  plan.files.push(
   {path:".domislink/sdk/locales.mjs",content:localeSource},
   {path:".domislink/sdk/adoption.mjs",content:adoptionSource},
-  {path:".domislink/sdk/runtime.mjs",content:`import {createAdoptionEngine} from "./adoption.mjs";\nexport const adoptionEngine=createAdoptionEngine(${JSON.stringify(plan.adoption)});\n`}
+  {path:".domislink/sdk/preferences.mjs",content:preferencesSource},
+  {path:".domislink/sdk/runtime.mjs",content:`import {createAdoptionEngine} from "./adoption.mjs";\nimport {createPreferenceController} from "./preferences.mjs";\nexport const adoptionEngine=createAdoptionEngine(${JSON.stringify(plan.adoption)});\nexport function connectPreferenceStore({readPreferences,writePreferences,context={}}={}){return createPreferenceController({adoptionEngine,readPreferences,writePreferences,context});}\n`}
  );
  if(dryRun)return {...plan,dryRun:true,written:[]};
  // Never overwrite existing integration or runtime files: manual review is required.
