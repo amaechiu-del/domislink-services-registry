@@ -23,7 +23,7 @@ Language priority is saved user preference, tenant setting, app setting, route l
 
 Set supported currencies and regional mappings per merchant/tenant configuration. No IP lookup or device geolocation is used. An unmapped region gets the configured app currency, and the UI must display the selected currency before checkout. Currency presentation never proves provider or merchant settlement eligibility.
 
-Bootstrap creates `.domislink/adoption.json` alongside the integration and locale manifests. Example:
+Bootstrap creates `.domislink/adoption.json`, copies the runnable locale and adoption modules into `.domislink/sdk/`, and creates `.domislink/sdk/runtime.mjs` with the app's configured engine. The app imports `adoptionEngine` from that runtime module and calls `resolve(...)` at session/request initialization and when preferences change. This supplies the engine to each bootstrapped checkout; it does not rewrite framework-specific app startup code. Example:
 
 ```sh
 node scripts/bootstrap-app.mjs --target ../domislink-church --id church --repository amaechiu-del/domislink-church --origin https://church.domislink.com --default-locale en --locales en,fr,ar --default-currency NGN --currencies NGN,USD,EUR,GBP,AED --region-currencies NG=NGN,US=USD,GB=GBP,FR=EUR,AE=AED
