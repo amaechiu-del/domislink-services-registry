@@ -24,7 +24,7 @@ Start with a diversified model. Do not make recurring subscriptions the sole sou
 | Usage credits | Flexible top-ups for costly AI, voice, bulk messaging, storage or automation | Credit sale; metered usage against purchased balance | Show rates, balance and spend cap before the action |
 | Self-service advertising | Reach audiences across participating DomisLink apps | Clearly disclosed CPC, CPM, or another measured placement model, plus an optional service fee | Show campaign budget and delivery report; activate only after verified payment |
 | Marketplace orders | Customer discovery and checkout across Store, SellNow and future markets | Commission on completed transactions DomisLink sources or facilitates | Keep provider fees separate; do not charge commission on unrelated merchant sales |
-| Digital resources | Courses, templates, language packs, guides and reusable workflows | Sale price or disclosed creator-marketplace share | Creators retain attribution and see settlement terms |
+| Digital resources | Courses, templates, guides and reusable workflows; standard language packs are free | Sale price or disclosed creator-marketplace share for paid resources | Never charge or require a subscription for language selection, standard translation packs or their updates |
 | Onboarding and training | Migration, catalogue setup, staff training and custom workflows | One-time quoted service fee | Quote scope, delivery and refund terms before payment |
 | Enterprise services | Multi-branch controls, advanced reports and agreed integrations | Contracted implementation or support | Do not sell personal data or make basic user access conditional |
 
@@ -74,7 +74,7 @@ International card acceptance is not the same as multi-currency settlement. Disp
 
 The first target wave is: English (`en`), French (`fr`), Spanish (`es`), German (`de`), Latin (`la`), Russian (`ru`), Greek (`el`), Turkish (`tr`), Hindi (`hi`), Swahili (`sw`) and Arabic (`ar`). Cyprus is represented by both Greek and Turkish; there is no single “Cypriot” language tag. “Hindu” is interpreted as Hindi.
 
-These are rollout targets, not a claim that translated bundles already exist. Each app tracks each locale through planned → translated draft → reviewed → available. Only a complete, reviewed and functionally accepted app bundle enters that app's `supportedLocales`; the rest remain planned and use the app's explicit fallback language. The SDK records targets separately as `plannedLocales`.
+Standard language packs, language selection and their translation updates are free to every user; they are never subscription-gated. Translation creation, review and distribution are DomisLink operating costs. Paid plans may fund other optional services, but do not unlock languages. These are rollout targets, not a claim that translated bundles already exist. Each app tracks each locale through planned → translated draft → reviewed → available. Only a complete, reviewed and functionally accepted app bundle enters that app's `supportedLocales`; the rest remain planned and use the app's explicit fallback language. The SDK records targets separately as `plannedLocales`.
 
 Continue adding languages and regional variants in reviewed waves. Validate BCP 47 tags against the [IANA Language Subtag Registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry). Do not impose an English-only or fixed first-wave ceiling on future language additions.
 
