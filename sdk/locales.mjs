@@ -48,13 +48,14 @@ export function applyLocale(document,locale){
  return canonical;
 }
 function lookup(messages,key){
- return String(key).split(".").reduce((node,part)=>node&&typeof node==="object"?node[part]:undefined,messages);
+ return String(key).split(".").reduce((node,part)=>node&&typeof node==="object"&&Object.hasOwn(node,part)?node[part]:undefined,messages);
 }
 export function createTranslator({messages={},fallbackMessages={}}={}){
  return (key,values={})=>{
   const value=lookup(messages,key)??lookup(fallbackMessages,key);
   if(typeof value!=="string")return String(key);
-  return value.replace(/\{([\w.-]+)\}/g,(_,name)=>Object.hasOwn(values,name)?String(values[name]):`{${name}}`);
+  const vars=values&&typeof values==="object"?values:{};
+  return value.replace(/\{([\w.-]+)\}/g,(_,name)=>Object.hasOwn(vars,name)?String(vars[name]):`{${name}}`);
  };
 }
 export function formatCurrencyMinor(amountMinor,{currency,locale="en"}={}){
