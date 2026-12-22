@@ -45,3 +45,8 @@ The input has `defaultLocale`, `plannedLocales`, `reviewedLocales` and a `bundle
 
 
 DomisLink prefers free/open translation resources where their licensing, quality and privacy terms permit, and available no-cost AI provider tiers within their limits. AI free-tier caps use clear reset windows; paid use is optional. Translation drafts require human review, and standard language packs remain free.
+
+
+## Free AI fallback
+
+AI-enabled apps may use `sdk/ai-pool.mjs` to route across up to ten compatible, explicitly free engines. The router observes quota, rate-limit, outage and billing-required signals, preserves task/privacy eligibility and never enables paid billing. See `docs/free-ai-fallback-pool.md` for adapter and production-state requirements. Provider adapters and production quota state are not configured by this shared SDK yet.
