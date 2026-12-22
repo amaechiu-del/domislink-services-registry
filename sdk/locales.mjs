@@ -1,18 +1,19 @@
+export const FIRST_WAVE_LOCALES=Object.freeze(["en","fr","es","de","la","ru","el","tr","hi","sw","ar"]);
 const RTL_SCRIPTS=new Set(["Adlm","Arab","Armi","Avst","Chrs","Elym","Hatr","Hebr","Khar","Lydi","Mand","Mani","Mend","Nkoo","Palm","Phli","Phnx","Prti","Rohg","Samr","Sarb","Sogd","Sogo","Syrc","Thaa","Yezi"]);
 function canonicalLocale(value){
  if(typeof value!=="string"||!value.trim())return null;
  try{return Intl.getCanonicalLocales(value.trim())[0]||null}catch{return null}
 }
-function uniqueLocales(values){
- if(!Array.isArray(values)||values.length<1||values.length>10000)throw new TypeError("Provide 1–10000 supported locale tags");
+function uniqueLocales(values,{allowEmpty=false}={}){
+ if(!Array.isArray(values)||values.length>(allowEmpty?10000:10000)||(!allowEmpty&&values.length<1))throw new TypeError("Provide up to 10000 valid locale tags");
  const result=[];
  for(const value of values){const locale=canonicalLocale(value);if(!locale)throw new TypeError("Invalid BCP 47 locale tag");if(!result.includes(locale))result.push(locale)}
  return result;
 }
-export function createLocaleManifest({defaultLocale="en",supportedLocales=["en"]}={}){
- const supported=uniqueLocales(supportedLocales),fallback=canonicalLocale(defaultLocale);
+export function createLocaleManifest({defaultLocale="en",supportedLocales=["en"],plannedLocales=FIRST_WAVE_LOCALES}={}){
+ const supported=uniqueLocales(supportedLocales),planned=uniqueLocales(plannedLocales,{allowEmpty:true}),fallback=canonicalLocale(defaultLocale);
  if(!fallback||!supported.includes(fallback))throw new TypeError("Default locale must be supported");
- return {schemaVersion:1,defaultLocale:fallback,supportedLocales:supported,negotiationOrder:["user-preference","route","accept-language","default"],direction:"locale-script",bundlePolicy:"app-owned-versioned-messages"};
+ return {schemaVersion:1,defaultLocale:fallback,supportedLocales:supported,plannedLocales:planned,negotiationOrder:["user-preference","route","accept-language","default"],direction:"locale-script",bundlePolicy:"app-owned-versioned-messages"};
 }
 export function parseAcceptLanguage(header){
  if(typeof header!=="string")return [];
