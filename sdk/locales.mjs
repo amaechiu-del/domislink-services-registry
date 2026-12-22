@@ -5,7 +5,7 @@ function canonicalLocale(value){
  try{return Intl.getCanonicalLocales(value.trim())[0]||null}catch{return null}
 }
 function uniqueLocales(values,{allowEmpty=false}={}){
- if(!Array.isArray(values)||values.length>(allowEmpty?10000:10000)||(!allowEmpty&&values.length<1))throw new TypeError("Provide up to 10000 valid locale tags");
+ if(!Array.isArray(values)||values.length>10000||(!allowEmpty&&values.length<1))throw new TypeError("Provide up to 10000 valid locale tags");
  const result=[];
  for(const value of values){const locale=canonicalLocale(value);if(!locale)throw new TypeError("Invalid BCP 47 locale tag");if(!result.includes(locale))result.push(locale)}
  return result;
