@@ -26,6 +26,7 @@ export function createIntegrationManifest({id,repository,origin,enabled=[]}={}){
 }
 export function assessIntegrationManifest(manifest){
  if(![1,2].includes(manifest?.schemaVersion)||!Array.isArray(manifest.integrations))return {ready:false,upgradeRequired:false,errors:["Invalid manifest"]};
+ if(!manifest.integrations.every(row=>row&&typeof row==="object"&&!Array.isArray(row)&&typeof row.key==="string"&&typeof row.enabled==="boolean"&&typeof row.state==="string"))return {ready:false,upgradeRequired:manifest.schemaVersion===1,errors:["Invalid integration entry"]};
  const errors=[];
  const required=manifest.schemaVersion===1?LEGACY_REQUIRED:Object.keys(CENTRES).filter(key=>CENTRES[key].required);
  if(manifest.schemaVersion===1)errors.push("Upgrade manifest to schemaVersion 2 for global Pay, advertising and languages");
