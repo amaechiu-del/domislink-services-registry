@@ -142,3 +142,12 @@ Every app uses the same shared adoption resolver and app-owned policy. On a requ
 Currency selection follows saved user preference → tenant setting → app setting → configured region-to-currency rule → app default. The adoption engine does not use IP address or device geolocation. Each app/merchant must configure supported ISO currency codes and region mapping; unknown regions use the configured default. An explicit unsupported currency fails closed. The resolved currency is shown before purchase, and provider/merchant charge and settlement eligibility is checked independently.
 
 The shared bootstrapper writes `.domislink/adoption.json` and the central SDK provides the resolver and minor-unit formatter. Existing apps must adopt the SDK, configure reviewed translations and merchant policy, and pass their own acceptance checks. Generating a manifest does not make every app live or mark an integration verified.
+
+
+## 10. Free language packs and AI tiers
+
+- Prefer free or open translation resources when their licensing, quality and privacy terms allow their use.
+- Prefer available no-cost AI provider tiers for translation drafts and ordinary AI free-tier capacity, within provider terms and published limits. Translation output stays a draft until reviewed; no free-tier output is published automatically.
+- Standard language packs, selection and updates remain free to users even if DomisLink incurs creation or review costs.
+- Give users a clearly disclosed AI free allowance and reset time. At the limit, pause only the next AI action; let the user wait for reset or optionally buy credits/subscribe to continue sooner. Do not disable unrelated app services, hide saved work or charge without an explicit purchase.
+- Do not silently add paid AI or translation provider commitments. If a no-cost tier is unavailable, exhausted or unsuitable, preserve the user's fallback path and request owner approval before introducing paid infrastructure.
