@@ -51,24 +51,37 @@ export class AiPoolExhaustedError extends Error{
  * paid billing. Adapters throw errors with a normalized code and optional
  * retryAfterMs when falling back is safe.
  */
-export function createFreeAiPool({engines=[],invoke,now=()=>Date.now(),cooldownMs=60_000,onEvent=()=>{}}={}){
+export function createFreeAiPool({engines=[],invoke,now=()=>Date.now(),cooldownMs=60_000,onEvent=()=>{},stateStore}={}){
  if(!Array.isArray(engines)||engines.length<1||engines.length>10)throw new TypeError("Configure between one and ten free AI engines");
  if(typeof invoke!=="function")throw new TypeError("Provider invocation adapter required");
  if(typeof now!=="function"||typeof onEvent!=="function")throw new TypeError("Clock and event observer must be functions");
+ if(stateStore!==undefined&&(!stateStore||typeof stateStore.get!=="function"||typeof stateStore.put!=="function"))throw new TypeError("Persistent state store must provide get and put methods");
  if(!Number.isSafeInteger(cooldownMs)||cooldownMs<0)throw new TypeError("Cooldown must be a non-negative integer");
  const normalized=engines.map(normalizeEngine);
  if(new Set(normalized.map(item=>item.id)).size!==normalized.length)throw new TypeError("AI engine IDs must be unique");
  normalized.sort((a,b)=>a.priority-b.priority);
  const state=new Map(normalized.map(engine=>[engine.id,{blockedUntil:0,manualHold:false,lastCode:null}]));
  const emit=event=>{try{const result=onEvent(Object.freeze(event));if(result&&typeof result.catch==="function")result.catch(()=>{});}catch{}};
+ const readState=async engine=>{
+  if(!stateStore)return state.get(engine.id);
+  const saved=await stateStore.get(engine.id);
+  if(saved===null||saved===undefined)return state.get(engine.id);
+  if(typeof saved!=="object"||typeof saved.manualHold!=="boolean"||typeof saved.lastCode!=="string"||!(typeof saved.blockedUntil==="number"||saved.blockedUntil===null))throw new TypeError("Malformed persisted AI engine state");
+  const value={blockedUntil:saved.blockedUntil??0,manualHold:saved.manualHold,lastCode:saved.lastCode};
+  state.set(engine.id,value);return value;
+ };
+ const writeState=async(engine,value)=>{
+  state.set(engine.id,value);
+  if(stateStore)await stateStore.put(engine.id,Object.freeze({...value,blockedUntil:Number.isFinite(value.blockedUntil)?value.blockedUntil:null}));
+ };
  return Object.freeze({
   engines:Object.freeze(normalized),
-  status(){
+  async status(){
    const time=now();
-   return normalized.map(engine=>{
-    const item=state.get(engine.id);
+   return Promise.all(normalized.map(async engine=>{
+    const item=await readState(engine);
     return Object.freeze({id:engine.id,provider:engine.provider,available:!item.manualHold&&item.blockedUntil<=time,blockedUntil:item.blockedUntil||null,manualHold:item.manualHold,lastCode:item.lastCode});
-   });
+   }));
   },
   async run({task,input,locale,region,dataClass="public",requestId,signal}={}){
    if(typeof task!=="string"||!task.trim())throw new TypeError("AI task required");
@@ -80,27 +93,27 @@ export function createFreeAiPool({engines=[],invoke,now=()=>Date.now(),cooldownM
    const attempted=[],resets=[];
    if(!candidates.length)throw new AiPoolExhaustedError({task:context.task,attemptedEngines:attempted,reason:"no-compatible-free-engine"});
    for(const engine of candidates){
-    const current=state.get(engine.id),time=now();
+    const current=await readState(engine),time=now();
     if(current.manualHold){attempted.push(engine.id);continue;}
     if(current.blockedUntil>time){attempted.push(engine.id);resets.push(current.blockedUntil);continue;}
     attempted.push(engine.id);
     emit({type:"engine-attempt",engineId:engine.id,provider:engine.provider,task:context.task});
     try{
      const result=await invoke(engine,{...context,input,requestId,signal});
-     state.set(engine.id,{blockedUntil:0,manualHold:false,lastCode:null});
+     await writeState(engine,{blockedUntil:0,manualHold:false,lastCode:null});
      emit({type:"engine-success",engineId:engine.id,provider:engine.provider,task:context.task,fallbackCount:attempted.length-1});
      return Object.freeze({result,engineId:engine.id,provider:engine.provider,fallbackCount:attempted.length-1,attemptedEngines:Object.freeze([...attempted])});
     }catch(error){
      const code=classify(error);
      if(!code)throw error;
      const blockedUntil=code==="billing_required"?Number.POSITIVE_INFINITY:time+retryDelay(error,cooldownMs);
-     state.set(engine.id,{blockedUntil,manualHold:code==="billing_required",lastCode:code});
+     await writeState(engine,{blockedUntil,manualHold:code==="billing_required",lastCode:code});
      if(Number.isFinite(blockedUntil))resets.push(blockedUntil);
      emit({type:"engine-fallback",engineId:engine.id,provider:engine.provider,task:context.task,reason:code,retryAt:Number.isFinite(blockedUntil)?blockedUntil:null});
     }
    }
    const nextResetAt=resets.length?Math.min(...resets):null;
-   const reason=candidates.every(engine=>state.get(engine.id).manualHold)?"free-engines-require-billing":"free-engines-exhausted";
+   const reason=candidates.every(engine=>{const item=state.get(engine.id);return item.manualHold})?"free-engines-require-billing":"free-engines-exhausted";
    emit({type:"pool-exhausted",task:context.task,attemptedEngines:[...attempted],nextResetAt,reason});
    throw new AiPoolExhaustedError({task:context.task,attemptedEngines:Object.freeze([...attempted]),nextResetAt,reason});
   }
