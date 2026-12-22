@@ -12,7 +12,7 @@ const engine=createAdoptionEngine({
 });
 test("user-selected locale and currency override tenant, app and browser defaults",()=>{
  const choice=engine.resolve({userPreferences:{locale:"fr",currency:"EUR"},tenantSettings:{locale:"ar",currency:"AED"},appSettings:{locale:"en",currency:"NGN"},routeLocale:"en",acceptLanguage:"ar"});
- assert.deepEqual(choice,{locale:"fr",direction:"ltr",currency:"EUR",currencySource:"user",region:null});
+ assert.deepEqual(choice,{locale:"fr",preferredLocale:"fr",localeStatus:"available",direction:"ltr",currency:"EUR",currencySource:"user",region:null});
 });
 test("tenant and app choices override region adoption in priority order",()=>{
  assert.equal(engine.resolve({tenantSettings:{locale:"ar",currency:"AED"},region:"GB"}).currency,"AED");
