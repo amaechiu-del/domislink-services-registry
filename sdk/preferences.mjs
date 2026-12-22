@@ -1,11 +1,11 @@
-function localeSelection(value,supported){
- if(typeof value!=="string"||!value.trim())throw new TypeError("Locale preference must be a supported language tag");
+function localeSelection(value,allowed){
+ if(typeof value!=="string"||!value.trim())throw new TypeError("Locale preference must be a supported or planned language tag");
  let canonical;
  try{canonical=Intl.getCanonicalLocales(value.trim())[0]}catch{throw new TypeError("Invalid BCP 47 locale preference")}
- const exact=supported.find(tag=>tag.toLowerCase()===canonical.toLowerCase());
+ const exact=allowed.find(tag=>tag.toLowerCase()===canonical.toLowerCase());
  if(exact)return exact;
  const language=new Intl.Locale(canonical).language;
- const base=supported.find(tag=>new Intl.Locale(tag).language===language);
+ const base=allowed.find(tag=>new Intl.Locale(tag).language===language);
  if(base)return base;
  throw new RangeError("Locale preference is not enabled for this app");
 }
@@ -13,6 +13,8 @@ function localeSelection(value,supported){
 /**
  * Bind shared adoption to an app's existing account/profile persistence.
  * The host controls storage, account scoping, synchronization and consent.
+ * A planned locale is a valid saved preference; until its reviewed bundle is
+ * supported by this app, the resolver reports the default locale as active.
  */
 export function createPreferenceController({adoptionEngine,readPreferences,writePreferences,context={}}={}){
  if(!adoptionEngine?.resolve||!adoptionEngine?.config)throw new TypeError("Adoption engine required");
@@ -40,7 +42,7 @@ export function createPreferenceController({adoptionEngine,readPreferences,write
    const existing=await currentPreferences(),next={...existing};
    if(Object.hasOwn(changes,"locale")){
     if(changes.locale===null)delete next.locale;
-    else next.locale=localeSelection(changes.locale,config.supportedLocales);
+    else next.locale=localeSelection(changes.locale,config.preferenceLocales||config.supportedLocales);
    }
    if(Object.hasOwn(changes,"currency")){
     if(changes.currency===null)delete next.currency;
