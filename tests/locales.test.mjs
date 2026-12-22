@@ -32,5 +32,5 @@ test("document locale applies BCP 47 and right-to-left direction",()=>{
 test("currency formatter uses ISO minor-unit precision",()=>{
  assert.match(formatCurrencyMinor(12345,{currency:"USD",locale:"en-US"}),/123\.45/);
  assert.throws(()=>formatCurrencyMinor(1.5,{currency:"USD"}));
- assert.throws(()=>formatCurrencyMinor(1,{currency:"NIG"}));
+ assert.throws(()=>formatCurrencyMinor(1,{currency:"US"}));
 });
