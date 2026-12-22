@@ -45,3 +45,6 @@ The input has `defaultLocale`, `plannedLocales`, `reviewedLocales` and a `bundle
 
 
 Standard language packs, language selection and updates are free for all app users. Do not place language availability behind subscription, credit, or payment checks.
+
+
+DomisLink prefers free/open translation resources where their licensing, quality and privacy terms permit, and available no-cost AI provider tiers within their limits. AI free-tier caps use clear reset windows; paid use is optional. Translation drafts require human review, and standard language packs remain free.
