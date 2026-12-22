@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "standard": "BCP 47",
+  "defaultLocale": "en",
+  "firstWave": [
+    { "locale": "en", "language": "English", "status": "planned" },
+    { "locale": "fr", "language": "French", "status": "planned" },
+    { "locale": "es", "language": "Spanish", "status": "planned" },
+    { "locale": "de", "language": "German", "status": "planned" },
+    { "locale": "la", "language": "Latin", "status": "planned" },
+    { "locale": "ru", "language": "Russian", "status": "planned" },
+    { "locale": "el", "language": "Greek", "market_note": "Cyprus", "status": "planned" },
+    { "locale": "tr", "language": "Turkish", "market_note": "Cyprus", "status": "planned" },
+    { "locale": "hi", "language": "Hindi", "user_term_interpreted": "Hindu", "status": "planned" },
+    { "locale": "sw", "language": "Swahili", "status": "planned" },
+    { "locale": "ar", "language": "Arabic", "direction": "rtl", "status": "planned" }
+  ],
+  "availabilityPolicy": {
+    "plannedLocalesAreAvailable": false,
+    "appSupportedLocalesRequire": ["complete-versioned-message-bundle", "review", "functional-acceptance"],
+    "untranslatedContent": "use the app fallback locale and identify the language to the user",
+    "expansion": "continue adding BCP 47 locales in app-specific, reviewable waves"
+  },
+  "marketNotes": [
+    "Cyprus support includes Greek and Turkish; do not invent a single Cypriot language code.",
+    "Regional variants may be added with region subtags after translation and market review."
+  ],
+  "sources": [
+    {
+      "title": "IANA Language Subtag Registry",
+      "url": "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry",
+      "purpose": "Validate language tags and later language additions"
+    },
+    {
+      "title": "W3C Choosing a language tag",
+      "url": "https://www.w3.org/International/questions/qa-choosing-language-tags.en",
+      "purpose": "Language tag use and IANA registry guidance"
+    }
+  ]
+}
