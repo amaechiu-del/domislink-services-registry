@@ -2,15 +2,24 @@ import {mkdir,writeFile,readFile} from "node:fs/promises";
 import {resolve,join} from "node:path";
 import {createIntegrationManifest,assessIntegrationManifest} from "./integrations.mjs";
 import {createLocaleManifest} from "./locales.mjs";
+import {createAdoptionEngine} from "./adoption.mjs";
 
-/** Create an integration and locale plan; no network calls, credentials, or deployment. */
+/** Create shared integration, locale and currency-adoption configuration; no network calls or deployment. */
 export function planBootstrap(options){
  const manifest=createIntegrationManifest(options);
  const locales=createLocaleManifest(options.locales);
+ const adoptionEngine=createAdoptionEngine({
+  supportedLocales:locales.supportedLocales,
+  defaultLocale:locales.defaultLocale,
+  plannedLocales:locales.plannedLocales,
+  ...(options.adoption||{})
+ });
+ const adoption=adoptionEngine.config;
  const readiness=assessIntegrationManifest(manifest);
- return {manifest,locales,readiness,files:[
+ return {manifest,locales,adoption,readiness,files:[
   {path:".domislink/integrations.json",content:JSON.stringify(manifest,null,2)+"\n"},
   {path:".domislink/locales.json",content:JSON.stringify(locales,null,2)+"\n"},
+  {path:".domislink/adoption.json",content:JSON.stringify(adoption,null,2)+"\n"},
   {path:".domislink/readiness.json",content:JSON.stringify(readiness,null,2)+"\n"}
  ]};
 }
