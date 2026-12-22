@@ -151,3 +151,6 @@ The shared bootstrapper writes `.domislink/adoption.json` and the central SDK pr
 - Standard language packs, selection and updates remain free to users even if DomisLink incurs creation or review costs.
 - Give users a clearly disclosed AI free allowance and reset time. At the limit, pause only the next AI action; let the user wait for reset or optionally buy credits/subscribe to continue sooner. Do not disable unrelated app services, hide saved work or charge without an explicit purchase.
 - Do not silently add paid AI or translation provider commitments. If a no-cost tier is unavailable, exhausted or unsuitable, preserve the user's fallback path and request owner approval before introducing paid infrastructure.
+
+
+The Free AI Fallback Pool is specified in [docs/free-ai-fallback-pool.md](free-ai-fallback-pool.md). It can route over up to ten compatible free-tier engines, with no paid fallback; provider adapters and shared quota-state binding must be accepted before live use.
