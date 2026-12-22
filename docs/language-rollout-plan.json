@@ -21,6 +21,12 @@
     "untranslatedContent": "use the app fallback locale and identify the language to the user",
     "expansion": "continue adding BCP 47 locales in app-specific, reviewable waves"
   },
+  "pricingPolicy": {
+    "standardLanguagePacks": "free-for-all-users",
+    "languageSelection": "never-paywalled",
+    "translationUpdates": "free",
+    "translationCreationAndReviewCosts": "platform-operating-cost-not-user-fee"
+  },
   "marketNotes": [
     "Cyprus support includes Greek and Turkish; do not invent a single Cypriot language code.",
     "Regional variants may be added with region subtags after translation and market review."
