@@ -27,6 +27,13 @@
     "translationUpdates": "free",
     "translationCreationAndReviewCosts": "platform-operating-cost-not-user-fee"
   },
+  "resourcePolicy": {
+    "translationResources": "prefer-free-and-open-resources-when-quality-and-licensing-permit",
+    "aiTranslationDrafts": "prefer-available-no-cost-provider-tiers-within-their-terms-and-limits",
+    "humanReview": "required-before-a-translation-is-supported",
+    "paidProviderFallback": "do-not-enable-or-purchase-without-explicit-owner-approval",
+    "userLanguagePacks": "always-free"
+  },
   "marketNotes": [
     "Cyprus support includes Greek and Turkish; do not invent a single Cypriot language code.",
     "Regional variants may be added with region subtags after translation and market review."
