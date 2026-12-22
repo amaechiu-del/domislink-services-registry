@@ -1,13 +1,13 @@
-# DomisLink Application Bootstrapper — Milestone 2
+# DomisLink Application Bootstrapper — global integration and locale contract
 
-Use this dependency-free CLI when starting or upgrading a DomisLink app:
+Dry-run a new or existing app first:
 
 ```sh
-node scripts/bootstrap-app.mjs --target ../domislink-church --id church --repository amaechiu-del/domislink-church --origin https://church.domislink.com --enable messaging,payments
+node scripts/bootstrap-app.mjs --target ../domislink-church --id church --repository amaechiu-del/domislink-church --origin https://church.domislink.com --default-locale en --locales en,fr,ar
 ```
 
-By default the command is **dry-run** and does not write. After review, repeat with `--write`. This creates `.domislink/integrations.json` and `.domislink/readiness.json`, both containing only public metadata and unverified readiness. It refuses to overwrite existing files.
+After review, repeat with `--write`. The bootstrapper writes `.domislink/integrations.json`, `.domislink/locales.json` and `.domislink/readiness.json`. It refuses to overwrite existing files. Required integrations are OneLink, PWA, Services Registry, Branding, Audit, Deployment, DomisLink Pay, AdStudio and Global Language Centre. Messaging, WhatsApp, analytics and AI remain optional per app.
 
-All essential centres are declared by default; optional integrations require explicit selection. The bootstrapper does not call paid APIs, create Cloudflare resources, modify existing login flows, register applications remotely, or falsely mark integrations as verified.
+Each app declares its supported BCP 47 locales and default language. The shared locale utilities negotiate user preference, route locale and browser language, provide fallback, RTL document direction and locale-aware currency formatting. Locale bundles stay app-owned and reviewable.
 
-Next: add a reusable per-repository CI check that consumes these manifests, verifies their schema, and reports missing integration evidence without exposing secrets. Actual OneLink, PWA, and other service wiring must be implemented and verified separately.
+Generated integrations always start unverified. Bootstrap is not remote registration, live payment activation, deployment or proof of connection. Apps must register their app and advertising placements, connect checkout through Pay, verify provider events, and record evidence before marking integrations verified. Live payments remain subject to the central Pay service's independent activation gates.
