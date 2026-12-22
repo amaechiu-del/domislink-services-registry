@@ -32,3 +32,5 @@ Verify JWT against the existing `https://sso.domislink.com` issuer and its publi
 Locale bundle completeness is checked with `sdk/locale-bundles.mjs` and `scripts/audit-locale-bundles.mjs`. A language is supported only when all default messages have matching translations/placeholders and the locale has passed review.
 
 DomisLink prefers free/open translation resources and no-cost AI provider tiers when quality, licensing, privacy terms and limits allow. AI free-tier limits use disclosed reset windows; paid usage is optional and must not disable unrelated app services.
+
+The free AI fallback pool routes tasks over up to ten approved free engines and stops safely when eligible capacity is exhausted. See [the AI fallback pool plan](docs/free-ai-fallback-pool.md).
