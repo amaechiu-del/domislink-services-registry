@@ -13,3 +13,17 @@ Each app declares the BCP 47 locales whose complete reviewed bundles are actuall
 Shared locale utilities negotiate user preference, route locale and browser language, provide fallback, right-to-left direction and locale-aware currency formatting. Locale bundles stay app-owned and reviewable.
 
 Generated integrations always start unverified. Bootstrap is not remote registration, live payment activation, deployment or proof of connection. Apps must register their app and advertising placements, connect checkout through Pay, verify provider events, and record evidence before marking integrations verified. Live payments remain subject to the central Pay service's independent activation gates.
+
+## Language and currency adoption engine
+
+The bootstrapper now generates `.domislink/adoption.json` in addition to integration, locale and readiness files. The shared runtime resolver is `sdk/adoption.mjs`. Supply the app's actual currencies and merchant-approved region map:
+
+```sh
+node scripts/bootstrap-app.mjs --target ../domislink-church --id church --repository amaechiu-del/domislink-church --origin https://church.domislink.com --default-locale en --locales en,fr,ar --default-currency NGN --currencies NGN,USD,EUR,GBP,AED --region-currencies NG=NGN,US=USD,GB=GBP,FR=EUR,AE=AED
+```
+
+At runtime, resolve language in this order: saved user preference → tenant setting → app setting → route → browser `Accept-Language` → app default. Resolve currency in this order: saved user preference → tenant setting → app setting → configured region mapping → app default. Explicit unsupported currencies fail closed. The engine does not use IP address or device geolocation, and it falls back to the app currency when no region is mapped.
+
+The app must import and invoke the SDK resolver at session/request initialization and when a user preference changes. Preserve the resolved language/currency in the app's existing profile/session mechanisms; do not create a second user database. Display the chosen currency at pricing and checkout. A locale-derived or region-mapped display currency does not establish that the payment provider can charge or settle in that currency.
+
+The central repository now supplies the shared engine and bootstrap policy. Each existing app still needs the shared SDK dependency/integration, its own reviewed message bundles, merchant-approved currency map, and evidence before it is marked verified. The generator does not remotely modify every application repository or claim live ecosystem rollout.
