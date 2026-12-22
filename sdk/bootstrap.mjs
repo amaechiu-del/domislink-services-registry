@@ -26,17 +26,23 @@ export function planBootstrap(options){
 export async function bootstrapApplication(root,options,{dryRun=true}={}){
  if(typeof root!=="string"||!root.trim())throw new TypeError("Target directory required");
  const target=resolve(root),plan=planBootstrap(options);
+ const [localeSource,adoptionSource]=await Promise.all([
+  readFile(new URL("./locales.mjs",import.meta.url),"utf8"),
+  readFile(new URL("./adoption.mjs",import.meta.url),"utf8")
+ ]);
+ plan.files.push(
+  {path:".domislink/sdk/locales.mjs",content:localeSource},
+  {path:".domislink/sdk/adoption.mjs",content:adoptionSource},
+  {path:".domislink/sdk/runtime.mjs",content:`import {createAdoptionEngine} from "./adoption.mjs";\nexport const adoptionEngine=createAdoptionEngine(${JSON.stringify(plan.adoption)});\n`}
+ );
  if(dryRun)return {...plan,dryRun:true,written:[]};
- // Never overwrite existing integration files: manual review is required.
- const folder=join(target,".domislink");
- await mkdir(folder,{recursive:true});
- const written=[];
+ // Never overwrite existing integration or runtime files: manual review is required.
  for(const file of plan.files){
   const location=join(target,file.path);
+  await mkdir(join(location,".."),{recursive:true});
   await writeFile(location,file.content,{flag:"wx",mode:0o600});
-  written.push(file.path);
  }
- return {...plan,dryRun:false,written};
+ return {...plan,dryRun:false,written:plan.files.map(file=>file.path)};
 }
 export async function inspectExisting(root){
  const content=await readFile(join(resolve(root),".domislink/integrations.json"),"utf8");
