@@ -80,7 +80,7 @@ export function createFreeAiPool({engines=[],invoke,now=()=>Date.now(),cooldownM
    const time=now();
    return Promise.all(normalized.map(async engine=>{
     const item=await readState(engine);
-    return Object.freeze({id:engine.id,provider:engine.provider,available:!item.manualHold&&item.blockedUntil<=time,blockedUntil:item.blockedUntil||null,manualHold:item.manualHold,lastCode:item.lastCode});
+    return Object.freeze({id:engine.id,provider:engine.provider,available:!item.manualHold&&item.blockedUntil<=time,blockedUntil:Number.isFinite(item.blockedUntil)&&item.blockedUntil>0?item.blockedUntil:null,manualHold:item.manualHold,lastCode:item.lastCode});
    }));
   },
   async run({task,input,locale,region,dataClass="public",requestId,signal}={}){
