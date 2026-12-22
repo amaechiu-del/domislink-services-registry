@@ -15,6 +15,9 @@ The dependency-free SDK under `sdk/` generates reviewed app manifests for OneLin
 
 AdStudio owns campaign creation, review, delivery and reporting. DomisLink Pay owns payment intents and provider adapters, with Paystack as the first provider path. App integration files start unverified; generation is not live activation. See `docs/universal-integration-sdk.md` and `docs/application-bootstrapper.md`.
 
+## Global revenue and user experience
+Read [the global revenue and user experience model](docs/global-revenue-and-user-experience.md) for timed usage access, optional plans and credits, cross-app self-service advertising, global payment routing, multilingual experience, reporting and acceptance gates.
+
 ## Existing SSO contract
 Verify JWT against the existing `https://sso.domislink.com` issuer and its published JWKS. Expected audience `domislink-central-services-registry`; reader scope `services:read`; admin requires `roles` array containing `domislink:services:admin` and `services:write` scope. These claims are proposed integration contracts and must be confirmed against the actual issuer before production deployment. No fallback shared admin token, password store, or token issuance. Restrict CORS at the gateway; this Worker does not enable cross-origin browser access by default.
 
