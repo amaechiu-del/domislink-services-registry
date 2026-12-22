@@ -133,3 +133,12 @@ Do not combine currencies into a single total without an explicit, dated exchang
 ## 9. Decisions to set before charging users
 
 Confirm and publish market-specific plan prices, credit rates, advertising billing units, platform fees, minimum spends, tax presentation, cancellation/refund terms and cooldown durations. Keep these in versioned pricing configuration, not scattered UI strings. Do not advertise a price or payment route until it is approved and tested for that market.
+
+
+### Automated language and currency adoption
+
+Every app uses the same shared adoption resolver and app-owned policy. On a request/session start, it selects language in this order: saved user preference → tenant setting → app setting → route locale → browser `Accept-Language` → app default. This lets the first wave and later BCP 47 languages propagate through a common runtime contract, while each app reports only its reviewed bundles as available.
+
+Currency selection follows saved user preference → tenant setting → app setting → configured region-to-currency rule → app default. The adoption engine does not use IP address or device geolocation. Each app/merchant must configure supported ISO currency codes and region mapping; unknown regions use the configured default. An explicit unsupported currency fails closed. The resolved currency is shown before purchase, and provider/merchant charge and settlement eligibility is checked independently.
+
+The shared bootstrapper writes `.domislink/adoption.json` and the central SDK provides the resolver and minor-unit formatter. Existing apps must adopt the SDK, configure reviewed translations and merchant policy, and pass their own acceptance checks. Generating a manifest does not make every app live or mark an integration verified.
