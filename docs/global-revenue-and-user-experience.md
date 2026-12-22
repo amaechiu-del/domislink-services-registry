@@ -72,7 +72,11 @@ International card acceptance is not the same as multi-currency settlement. Disp
 
 ## 5. Worldwide language and locale experience
 
-All apps should support extensible BCP 47 language tags and versioned locale bundles. Start with each app's verified content; add languages in reviewed packs rather than claiming coverage before translated strings exist.
+The first target wave is: English (`en`), French (`fr`), Spanish (`es`), German (`de`), Latin (`la`), Russian (`ru`), Greek (`el`), Turkish (`tr`), Hindi (`hi`), Swahili (`sw`) and Arabic (`ar`). Cyprus is represented by both Greek and Turkish; there is no single “Cypriot” language tag. “Hindu” is interpreted as Hindi.
+
+These are rollout targets, not a claim that translated bundles already exist. Each app tracks each locale through planned → translated draft → reviewed → available. Only a complete, reviewed and functionally accepted app bundle enters that app's `supportedLocales`; the rest remain planned and use the app's explicit fallback language. The SDK records targets separately as `plannedLocales`.
+
+Continue adding languages and regional variants in reviewed waves. Validate BCP 47 tags against the [IANA Language Subtag Registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry). Do not impose an English-only or fixed first-wave ceiling on future language additions.
 
 Locale selection order:
 1. user's saved preference;
@@ -83,6 +87,8 @@ Locale selection order:
 Provide a visible language selector, locale-aware dates/numbers/currency, correct text direction and right-to-left layout where required. Preserve user-entered text and don't silently translate it. Machine-generated translations are drafts until reviewed. Human review is required for payment, legal, safety, consent, education-assessment and other high-consequence content.
 
 Use language negotiation to select the matching version of equivalent content; language choice must not change authorization or tenant boundaries. See [W3C guidance on language negotiation](https://www.w3.org/International/questions/qa-when-lang-neg.en) and [W3C internationalization guidance](https://www.w3.org/International/quicktips/).
+
+See [the locale rollout plan](language-rollout-plan.json) for the target list and availability policy.
 
 ## 6. User-facing improvements
 
