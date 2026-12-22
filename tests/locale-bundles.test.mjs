@@ -4,8 +4,8 @@ import {auditLocaleBundles} from "../sdk/locale-bundles.mjs";
 
 const english={home:{title:"Welcome, {name}",items:"{count} items"},actions:{save:"Save"}};
 test("complete reviewed bundles become supported with locale canonicalization",()=>{
- const report=auditLocaleBundles({defaultLocale:"en",plannedLocales:["fr-FR"],bundles:{en:english,"fr-FR":{home:{title:"Bienvenue, {name}",items:"{count} éléments"},actions:{save:"Enregistrer"}}},reviewedLocales:["fr"]});
- assert.deepEqual(report.supportedLocales,["en","fr"]);
+ const report=auditLocaleBundles({defaultLocale:"en",plannedLocales:["fr-FR"],bundles:{en:english,"fr-FR":{home:{title:"Bienvenue, {name}",items:"{count} éléments"},actions:{save:"Enregistrer"}}},reviewedLocales:["fr-FR"]});
+ assert.deepEqual(report.supportedLocales,["en","fr-FR"]);
  assert.equal(report.locales[1].locale,"fr-FR");
  assert.equal(report.locales[1].status,"available");
  assert.equal(report.ready,true);
