@@ -4,6 +4,14 @@ function localeRegion(value){
  if(typeof value!=="string")return null;
  try{return new Intl.Locale(value).region||null}catch{return null}
 }
+function localeTag(value){
+ if(typeof value!=="string"||!value.trim())throw new TypeError("Locale must be a valid BCP 47 tag");
+ try{return Intl.getCanonicalLocales(value.trim())[0]}catch{throw new TypeError("Locale must be a valid BCP 47 tag")}
+}
+function localeList(values){
+ if(!Array.isArray(values))throw new TypeError("Locale list must be an array");
+ return [...new Set(values.map(localeTag))];
+}
 function currency(value){
  if(typeof value!=="string"||!/^[A-Z]{3}$/.test(value))throw new TypeError("Currency must be a three-letter ISO code");
  try{new Intl.NumberFormat("en",{style:"currency",currency:value})}catch{throw new TypeError("Unsupported ISO currency code")}
@@ -16,6 +24,8 @@ function currencies(values){
 
 /**
  * Build the shared language/currency adoption resolver for a DomisLink app.
+ * Planned locales may be saved as preferences, but only supported locales
+ * with reviewed bundles can become the active UI locale.
  * Region-to-currency rules are supplied by the app/tenant and never inferred
  * from IP address or geolocation. Explicit user preferences take precedence.
  */
@@ -27,8 +37,11 @@ export function createAdoptionEngine({
  defaultCurrency="NGN",
  regionCurrencyMap={}
 }={}){
- const locales=[...new Set(supportedLocales)];
- if(!locales.length||!locales.includes(defaultLocale))throw new TypeError("Default locale must be supported");
+ const locales=localeList(supportedLocales);
+ const plans=localeList(plannedLocales);
+ const preferenceLocales=[...new Set([...locales,...plans])];
+ if(!locales.length||!locales.includes(localeTag(defaultLocale)))throw new TypeError("Default locale must be supported");
+ const normalizedDefault=localeTag(defaultLocale);
  const supported=currencies(supportedCurrencies),fallbackCurrency=currency(defaultCurrency);
  if(!supported.includes(fallbackCurrency))throw new TypeError("Default currency must be supported");
  if(!regionCurrencyMap||typeof regionCurrencyMap!=="object"||Array.isArray(regionCurrencyMap))throw new TypeError("Region currency map must be an object");
@@ -40,10 +53,15 @@ export function createAdoptionEngine({
   regional[region]=value;
  }
  return Object.freeze({
-  config:Object.freeze({supportedLocales:Object.freeze(locales),defaultLocale,plannedLocales:Object.freeze([...plannedLocales]),supportedCurrencies:Object.freeze(supported),defaultCurrency:fallbackCurrency,regionCurrencyMap:Object.freeze({...regional})}),
+  config:Object.freeze({supportedLocales:Object.freeze(locales),defaultLocale:normalizedDefault,plannedLocales:Object.freeze(plans),preferenceLocales:Object.freeze(preferenceLocales),supportedCurrencies:Object.freeze(supported),defaultCurrency:fallbackCurrency,regionCurrencyMap:Object.freeze({...regional})}),
   resolve({userPreferences={},tenantSettings={},appSettings={},routeLocale,acceptLanguage,region}={}){
    const explicitLocale=userPreferences.locale||tenantSettings.locale||appSettings.locale;
-   const locale=resolveLocale({preferredLocale:explicitLocale,routeLocale,acceptLanguage,supportedLocales:locales,defaultLocale});
+   const savedLocale=userPreferences.locale?localeTag(userPreferences.locale):null;
+   const savedLocaleIsReviewed=savedLocale?locales.some(tag=>tag.toLowerCase()===savedLocale.toLowerCase()):false;
+   const locale=savedLocale&&!savedLocaleIsReviewed
+    ? normalizedDefault
+    : resolveLocale({preferredLocale:explicitLocale,routeLocale,acceptLanguage,supportedLocales:locales,defaultLocale:normalizedDefault});
+   const localeStatus=savedLocale&&!savedLocaleIsReviewed?"saved-preference-fallback":"available";
    const explicitCurrency=userPreferences.currency||tenantSettings.currency||appSettings.currency;
    let selectedCurrency,source,selectedRegion=null;
    if(explicitCurrency){
@@ -59,7 +77,7 @@ export function createAdoptionEngine({
      selectedCurrency=fallbackCurrency;source="app-default";
     }
    }
-   return Object.freeze({locale,direction:localeDirection(locale),currency:selectedCurrency,currencySource:source,region:selectedRegion});
+   return Object.freeze({locale,preferredLocale:savedLocale||null,localeStatus,direction:localeDirection(locale),currency:selectedCurrency,currencySource:source,region:selectedRegion});
   },
   formatCurrency(amountMinor,selection){
    return formatCurrencyMinor(amountMinor,{currency:selection.currency,locale:selection.locale});
