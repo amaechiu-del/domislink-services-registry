@@ -1,17 +1,22 @@
 import {mkdir,writeFile,readFile} from "node:fs/promises";
 import {resolve,join} from "node:path";
 import {createIntegrationManifest,assessIntegrationManifest} from "./integrations.mjs";
+import {createLocaleManifest} from "./locales.mjs";
 
-/** Create an integration plan; no network calls, credentials, or deployment. */
+/** Create an integration and locale plan; no network calls, credentials, or deployment. */
 export function planBootstrap(options){
  const manifest=createIntegrationManifest(options);
+ const locales=createLocaleManifest(options.locales);
  const readiness=assessIntegrationManifest(manifest);
- return {manifest,readiness,files:[{path:".domislink/integrations.json",content:JSON.stringify(manifest,null,2)+"\n"},{path:".domislink/readiness.json",content:JSON.stringify(readiness,null,2)+"\n"}]};
+ return {manifest,locales,readiness,files:[
+  {path:".domislink/integrations.json",content:JSON.stringify(manifest,null,2)+"\n"},
+  {path:".domislink/locales.json",content:JSON.stringify(locales,null,2)+"\n"},
+  {path:".domislink/readiness.json",content:JSON.stringify(readiness,null,2)+"\n"}
+ ]};
 }
 export async function bootstrapApplication(root,options,{dryRun=true}={}){
  if(typeof root!=="string"||!root.trim())throw new TypeError("Target directory required");
- const target=resolve(root);
- const plan=planBootstrap(options);
+ const target=resolve(root),plan=planBootstrap(options);
  if(dryRun)return {...plan,dryRun:true,written:[]};
  // Never overwrite existing integration files: manual review is required.
  const folder=join(target,".domislink");
