@@ -1,15 +1,13 @@
-# DomisLink Universal Integration SDK — foundation
+# DomisLink Universal Integration SDK
 
-This module lives in the **existing** central Services Registry repository to avoid creating another central registry or a new paid service.
+The SDK lives in the existing Services Registry repository. It defines the shared app contract without creating another registry, database, identity provider or payment engine.
 
-Import `sdk/integrations.mjs` into build tooling and create an integration manifest for every new DomisLink app. Required centres are identity (OneLink), PWA, Services Registry, Branding, Audit and Deployment. Optional centres include Paystack, Communications, WhatsApp, Advertising, Analytics and AI. All start `unverified`; configuration does not imply successful connection.
+Every current and future app declares OneLink, PWA, Services Registry, Branding, Audit and Deployment, plus DomisLink Pay, AdStudio and Global Language Centre. Optional centres include messaging, WhatsApp, analytics and AI. Generated manifests contain public metadata only and mark every connection unverified.
 
-Example:
-```js
-import {createIntegrationManifest} from "./sdk/integrations.mjs";
-const manifest=createIntegrationManifest({id:"church",repository:"amaechiu-del/domislink-church",origin:"https://church.domislink.com",enabled:["payments","messaging"]});
-```
+Each app provides BCP 47 locale tags and versioned message bundles. Shared utilities negotiate user preference, route locale and Accept-Language, fall back to the app default, set right-to-left direction and format currency using ISO precision. Apps may add any validated locale; the SDK has no fixed language ceiling. Review legal, payment and safety translations before publication.
 
-This is a policy contract, **not automatic runtime wiring**. The next stage is a reusable installer/build template that validates service endpoints and generates per-app configuration without copying credentials. Avoid embedding secrets in manifests. Reuse OneLink SSO and the existing service owners, never add duplicate payment or authentication engines.
+Every app offers an authenticated advertising entry. AdStudio owns campaign creation and delivery; DomisLink Pay owns checkout intents, provider adapters and verified payment events. Start with the approved Paystack route and add providers according to supported merchant and market capability. Do not activate a paid campaign before server-side payment verification.
 
-Run `node --test tests/integrations.test.mjs`. No database migration or deployment is required.
+An unpaid subscription must not shut off unrelated app services or hide saved data. Use disclosed usage windows; a user may wait for the timer reset or subscribe to skip the wait.
+
+Schema v1 manifests require reviewed migration to v2. Existing files are never overwritten. Run node --test tests/*.test.mjs for SDK checks; tests do not prove live connectivity or rollout.
