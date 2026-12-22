@@ -13,3 +13,20 @@ Every app offers an authenticated advertising entry. AdStudio owns campaign crea
 An unpaid subscription must not shut off unrelated app services or hide saved data. Use disclosed usage windows; a user may wait for the timer reset or subscribe to skip the wait.
 
 Schema v1 manifests require reviewed migration to v2. Existing files are never overwritten. Run `node --test tests/*.test.mjs` for SDK checks; tests do not prove live connectivity or rollout.
+
+
+## Automatic language and currency adoption
+
+Import `createAdoptionEngine` from `sdk/adoption.mjs` and initialize it from the app's reviewed `.domislink/adoption.json` and `.domislink/locales.json` settings. Each app and tenant uses the same resolver. Resolve once when a request/session starts and when a saved preference changes; persist an explicit user choice in the app's existing profile settings.
+
+Language priority is saved user preference, tenant setting, app setting, route language, browser language, then app default. Currency priority is saved user preference, tenant setting, app setting, configured region-to-currency rule, then app default. Unsupported explicit currencies fail closed. The resolver returns locale, text direction, currency, selection source and matched region; use its formatter for amounts in minor units.
+
+Set supported currencies and regional mappings per merchant/tenant configuration. No IP lookup or device geolocation is used. An unmapped region gets the configured app currency, and the UI must display the selected currency before checkout. Currency presentation never proves provider or merchant settlement eligibility.
+
+Bootstrap creates `.domislink/adoption.json` alongside the integration and locale manifests. Example:
+
+```sh
+node scripts/bootstrap-app.mjs --target ../domislink-church --id church --repository amaechiu-del/domislink-church --origin https://church.domislink.com --default-locale en --locales en,fr,ar --default-currency NGN --currencies NGN,USD,EUR,GBP,AED --region-currencies NG=NGN,US=USD,GB=GBP,FR=EUR,AE=AED
+```
+
+This creates reusable policy and runtime code for an app checkout. Existing apps must still adopt the SDK, configure their own reviewed bundles and regional merchant policy, and pass app-specific acceptance before the central registry marks them verified.
