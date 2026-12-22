@@ -22,7 +22,7 @@ function normalizeEngine(engine,index){
 function compatible(engine,{task,locale,region,dataClass}){
  if(!engine.tasks.includes(task)||!engine.dataClasses.includes(dataClass))return false;
  if(engine.locales.length&&locale&&!engine.locales.some(tag=>tag.toLowerCase()===locale.toLowerCase()||new Intl.Locale(tag).language===new Intl.Locale(locale).language))return false;
- if(engine.regions.length&&region&&!engine.regions.includes("*")&&!engine.regions.includes(region.toUpperCase()))return false;
+ if(engine.regions.length&&!engine.regions.includes("*")&&(!region||!engine.regions.includes(region.toUpperCase())))return false;
  return true;
 }
 function classify(error){
@@ -51,12 +51,12 @@ export class AiPoolExhaustedError extends Error{
  * paid billing. Adapters throw errors with a normalized code and optional
  * retryAfterMs when falling back is safe.
  */
-export function createFreeAiPool({engines=[],invoke,now=()=>Date.now(),cooldownMs=60_000,onEvent=()=>{},stateStore}={}){
+export function createFreeAiPool({engines=[],invoke,now=()=>Date.now(),cooldownMs=60_000,quotaCooldownMs=86_400_000,onEvent=()=>{},stateStore}={}){
  if(!Array.isArray(engines)||engines.length<1||engines.length>10)throw new TypeError("Configure between one and ten free AI engines");
  if(typeof invoke!=="function")throw new TypeError("Provider invocation adapter required");
  if(typeof now!=="function"||typeof onEvent!=="function")throw new TypeError("Clock and event observer must be functions");
  if(stateStore!==undefined&&(!stateStore||typeof stateStore.get!=="function"||typeof stateStore.put!=="function"))throw new TypeError("Persistent state store must provide get and put methods");
- if(!Number.isSafeInteger(cooldownMs)||cooldownMs<0)throw new TypeError("Cooldown must be a non-negative integer");
+ if(!Number.isSafeInteger(cooldownMs)||cooldownMs<0||!Number.isSafeInteger(quotaCooldownMs)||quotaCooldownMs<0)throw new TypeError("Cooldowns must be non-negative integers");
  const normalized=engines.map(normalizeEngine);
  if(new Set(normalized.map(item=>item.id)).size!==normalized.length)throw new TypeError("AI engine IDs must be unique");
  normalized.sort((a,b)=>a.priority-b.priority);
@@ -106,7 +106,8 @@ export function createFreeAiPool({engines=[],invoke,now=()=>Date.now(),cooldownM
     }catch(error){
      const code=classify(error);
      if(!code)throw error;
-     const blockedUntil=code==="billing_required"?Number.POSITIVE_INFINITY:time+retryDelay(error,cooldownMs);
+     const defaultDelay=code==="quota_exhausted"?quotaCooldownMs:cooldownMs;
+     const blockedUntil=code==="billing_required"?Number.POSITIVE_INFINITY:time+retryDelay(error,defaultDelay);
      await writeState(engine,{blockedUntil,manualHold:code==="billing_required",lastCode:code});
      if(Number.isFinite(blockedUntil))resets.push(blockedUntil);
      emit({type:"engine-fallback",engineId:engine.id,provider:engine.provider,task:context.task,reason:code,retryAt:Number.isFinite(blockedUntil)?blockedUntil:null});
