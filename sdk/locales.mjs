@@ -1,10 +1,10 @@
-const RTL_SCRIPTS=new Set(["Adlm","Arab","Hebr","Mand","Mend","Nkoo","Rohg","Samr","Syrc","Thaa","Yezi"]);
+const RTL_SCRIPTS=new Set(["Adlm","Arab","Armi","Avst","Chrs","Elym","Hatr","Hebr","Khar","Lydi","Mand","Mani","Mend","Nkoo","Palm","Phli","Phnx","Prti","Rohg","Samr","Sarb","Sogd","Sogo","Syrc","Thaa","Yezi"]);
 function canonicalLocale(value){
  if(typeof value!=="string"||!value.trim())return null;
  try{return Intl.getCanonicalLocales(value.trim())[0]||null}catch{return null}
 }
 function uniqueLocales(values){
- if(!Array.isArray(values)||values.length<1||values.length>200)throw new TypeError("Provide 1–200 supported locale tags");
+ if(!Array.isArray(values)||values.length<1||values.length>10000)throw new TypeError("Provide 1–10000 supported locale tags");
  const result=[];
  for(const value of values){const locale=canonicalLocale(value);if(!locale)throw new TypeError("Invalid BCP 47 locale tag");if(!result.includes(locale))result.push(locale)}
  return result;
