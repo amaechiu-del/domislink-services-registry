@@ -1,11 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {applyLocale,createLocaleManifest,createTranslator,formatCurrencyMinor,localeDirection,parseAcceptLanguage,resolveLocale} from "../sdk/locales.mjs";
+import {FIRST_WAVE_LOCALES,applyLocale,createLocaleManifest,createTranslator,formatCurrencyMinor,localeDirection,parseAcceptLanguage,resolveLocale} from "../sdk/locales.mjs";
 
+test("first-wave targets are planned without falsely claiming app translations",()=>{
+ const result=createLocaleManifest();
+ assert.deepEqual(FIRST_WAVE_LOCALES,["en","fr","es","de","la","ru","el","tr","hi","sw","ar"]);
+ assert.deepEqual(result.supportedLocales,["en"]);
+ assert.deepEqual(result.plannedLocales,[...FIRST_WAVE_LOCALES]);
+});
 test("locale manifests preserve dynamic app-supported locale lists",()=>{
  const result=createLocaleManifest({defaultLocale:"en-us",supportedLocales:["en-US","fr","ar"]});
  assert.equal(result.defaultLocale,"en-US");
  assert.deepEqual(result.supportedLocales,["en-US","fr","ar"]);
+ assert.deepEqual(result.plannedLocales,[...FIRST_WAVE_LOCALES]);
  assert.throws(()=>createLocaleManifest({defaultLocale:"de",supportedLocales:["en","fr"]}));
 });
 test("Accept-Language parsing respects quality and ignores invalid values",()=>{
