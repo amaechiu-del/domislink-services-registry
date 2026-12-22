@@ -28,3 +28,5 @@ Verify JWT against the existing `https://sso.domislink.com` issuer and its publi
 4. Use service-specific audiences and minimum SSO scopes; restrict operator permissions and audit events.
 
 **Status:** The API and SDK source are maintained here. Live registration, database provisioning, locale service hosting, Pay activation and cross-app hosted acceptance remain separately verified work.
+
+Locale bundle completeness is checked with `sdk/locale-bundles.mjs` and `scripts/audit-locale-bundles.mjs`. A language is supported only when all default messages have matching translations/placeholders and the locale has passed review.
