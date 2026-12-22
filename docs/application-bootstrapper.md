@@ -30,3 +30,15 @@ The central repository now supplies and bootstraps a local copy of the shared en
 
 
 The shared `sdk/preferences.mjs` controller validates saved language and currency choices, persists them using the app-supplied profile adapter, and resolves the effective display choice. This avoids adding a second user store. The host app remains responsible for associating the adapter with the authenticated user/tenant, syncing across devices, and updating visible UI when preferences change.
+
+
+## Translation bundle acceptance
+
+Use `sdk/locale-bundles.mjs` or run:
+
+```sh
+node scripts/audit-locale-bundles.mjs app.locale-bundles.json --report locale-audit.json
+node scripts/audit-locale-bundles.mjs app.locale-bundles.json --require-ready
+```
+
+The input has `defaultLocale`, `plannedLocales`, `reviewedLocales` and a `bundles` object keyed by BCP 47 locale. The audit compares every planned translation with the default bundle, reports missing/extra messages and interpolation placeholder mismatches, and includes only complete reviewed locales in `supportedLocales`. The optional `--require-ready` flag is appropriate for an app release gate; don't apply it to the ecosystem-wide target list before all planned translations exist. This checks message structure and review state, not translation accuracy or legal correctness.
