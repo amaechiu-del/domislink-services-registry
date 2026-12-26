@@ -54,7 +54,18 @@
       "D1",
       "R2"
     ],
-    "unauthorizedProvisioning": false
+    "unauthorizedProvisioning": false,
+    "pwa": {
+      "required": true,
+      "design": "Android-style mobile-first app experience",
+      "installable": true,
+      "standaloneDisplay": true,
+      "adaptiveNavigation": true,
+      "maskableIcons": true,
+      "offlineShell": true,
+      "privateDataCache": "deny-by-default",
+      "preserveExistingWorkflows": true
+    }
   },
   "tracking": {
     "required": true,
