@@ -26,7 +26,14 @@
         "a5cf74563db1896857892d9c939497398f8ae1b2",
         "18a9d26af605a6206c4f53dc4cd472c44735beb9",
         "955428547d7d323dea46339f237d7b4dda14c48b",
-        "e14988ca371ad3e0f7e4c82244fe299f0fdc0c55"
+        "e14988ca371ad3e0f7e4c82244fe299f0fdc0c55",
+        "6477bd820761085814e9e5c587d35761905ee12f",
+        "718b22d5334fdc104dd2f30871e461a7ca34b694",
+        "32547eb5dabe8ef4157dd0edfde9b4869eee2fe9",
+        "4be457aa6b272e83e1cb3e64082a735b80a6acdd",
+        "6b978e0f2a7ee25b49988c495994206b659502cd",
+        "4ca3f1f9b6a87aebbe8b9887c29e9703a720ab2c",
+        "d37f788ee0e8374828f2f19808f68bf82eace858"
       ],
       "outstanding": [
         "review",
@@ -35,9 +42,10 @@
         "live read-only Cloudflare inventory acceptance",
         "signed-token staging acceptance",
         "scheduled reminder delivery verification",
-        "guarded scheduled trigger and approved delivery adapter",
         "checkpoint schema staging approval and verification",
-        "stale reminder archival policy"
+        "stale reminder archival policy",
+        "approved central notification service contract and binding verification",
+        "authorized staging cron activation and delivery acceptance"
       ]
     },
     {
