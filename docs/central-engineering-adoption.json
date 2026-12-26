@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "foundationRevision": "aacee04447cda11a7187b26c9ddf3dacb2197ca0",
+  "inventoryComplete": false,
+  "applications": [
+    {
+      "id": "central-registry",
+      "repository": "amaechiu-del/domislink-services-registry",
+      "status": "committed",
+      "evidence": [
+        "26f049180810a0c599a1f0c90195ac90c87e7fd0"
+      ],
+      "outstanding": [
+        "review",
+        "runtime enforcement",
+        "merge"
+      ]
+    },
+    {
+      "id": "waec-hub",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "ai-studio",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "builder",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "onelink",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "sso",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "aviation-academy",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "virtual-school",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "digital-city",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "professional-logbooks",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "verify",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "dabo",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "church",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "store",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "sellnow",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "whatsapp",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "linkups",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "pay",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": false
+    },
+    {
+      "id": "summit",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "meet",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "ads",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "flightsim",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    },
+    {
+      "id": "ppl",
+      "status": "planned",
+      "repository": null,
+      "evidence": [],
+      "outstanding": [
+        "verify repository",
+        "reconcile architecture",
+        "adopt pinned foundation",
+        "test integration"
+      ],
+      "publicDiscovery": null
+    }
+  ],
+  "remindersActivated": false
+}
