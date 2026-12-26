@@ -1,0 +1,3 @@
+# Construction dashboard activation
+
+The existing registry Worker mounts GET /v1/construction/dashboard only when CONSTRUCTION_DASHBOARD_ENABLED is exactly true. Default is disabled. Existing registry JWT verification is reused; dashboard additionally requires expiry and construction:read, and resolves app grants from D1 rather than token claims. Before activation verify SSO access-token audience, token type and scope issuance; reconcile and approve proposed schemas against existing D1; seed explicitly authorized grants; test cross-user denial, expiry, revocation, and existing registry routes in isolated staging. No production activation or migration authorized by this document. Live SSO compatibility remains unverified.
