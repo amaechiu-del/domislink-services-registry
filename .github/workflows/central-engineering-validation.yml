@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/zero-cost-policy.test.mjs tests/zero-cost-router.test.mjs
+      - run: node --test tests/zero-cost-policy.test.mjs tests/zero-cost-router.test.mjs tests/intelligence-bank.test.mjs
       - run: node -e "for (const p of ['docs/central-engineering-policy.json','docs/central-engineering-adoption.json']) JSON.parse(require('fs').readFileSync(p,'utf8'))"
