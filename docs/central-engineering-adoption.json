@@ -43,7 +43,11 @@
         "9cb5592a699c05cef13b8ef969c01a80c4cb14e8",
         "871177c9114ab918e29344b3c8fba44a20e45bcf",
         "ba730105bdb89daa7a8b4be15b0c2cb4ddd5ab25",
-        "b9e30f692d4934f17986471a3589657b88f727ba"
+        "b9e30f692d4934f17986471a3589657b88f727ba",
+        "d4d89ba1ea5b64c06d2f3579fc49db47b887ffd7",
+        "07335d01aa92e1f94ecf2c9b22081a3ca953891d",
+        "c02825258c384553a6ec4cbdb8794e07d2953ac9",
+        "dbe649ac075b30ba25b7d4ae35becf226b833961"
       ],
       "outstanding": [
         "review",
@@ -59,19 +63,25 @@
         "AI accounting schema staging acceptance",
         "accounted router adoption by Builder, AI Studio and other consumers",
         "actual external billing reconciliation",
-        "cross-service private binding staging acceptance"
+        "cross-service private binding staging acceptance",
+        "WAEC trusted consumer integration and staging acceptance",
+        "ecosystem Android-style PWA adoption verification"
       ]
     },
     {
       "id": "waec-hub",
-      "status": "planned",
-      "repository": null,
-      "evidence": [],
+      "status": "committed",
+      "repository": "amaechiu-del/waec-hub",
+      "evidence": [
+        "9c95a5a17c7d9803914cb2828cb0e79f53736933",
+        "340f74866ff866a30ae9fce6a529e9b1e32b55ee",
+        "07d29cec19841965f45a89b2c7e9ed4fc41afa57"
+      ],
       "outstanding": [
-        "verify repository",
-        "reconcile architecture",
-        "adopt pinned foundation",
-        "test integration"
+        "WAEC candidate CI and Android installation acceptance",
+        "authenticated server bridge to central original-practice engine",
+        "Studio-first hosted acceptance and approved schema rollout",
+        "verified syllabus coverage and student-data isolation"
       ],
       "publicDiscovery": null
     },
