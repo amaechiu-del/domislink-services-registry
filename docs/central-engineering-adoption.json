@@ -39,7 +39,11 @@
         "f989d3368dab5c1bf27126edd0623d2074bb060c",
         "4bb9209841e9e1f5f8abdac583d998aeeabbcb45",
         "df666a248cd3333f5c96c4bc4aa52a4d3d6ff7be",
-        "ad164ea569cf7393286bf7e30cc8bf78a573a80f"
+        "ad164ea569cf7393286bf7e30cc8bf78a573a80f",
+        "9cb5592a699c05cef13b8ef969c01a80c4cb14e8",
+        "871177c9114ab918e29344b3c8fba44a20e45bcf",
+        "ba730105bdb89daa7a8b4be15b0c2cb4ddd5ab25",
+        "b9e30f692d4934f17986471a3589657b88f727ba"
       ],
       "outstanding": [
         "review",
@@ -54,7 +58,8 @@
         "authorized staging cron activation and delivery acceptance",
         "AI accounting schema staging acceptance",
         "accounted router adoption by Builder, AI Studio and other consumers",
-        "actual external billing reconciliation"
+        "actual external billing reconciliation",
+        "cross-service private binding staging acceptance"
       ]
     },
     {
@@ -72,14 +77,24 @@
     },
     {
       "id": "ai-studio",
-      "status": "planned",
-      "repository": null,
-      "evidence": [],
+      "status": "committed",
+      "repository": "amaechiu-del/domislink-ai-studio",
+      "evidence": [
+        "2d638c8d4190bf3ac494c0acfcd5c8e19d5b5197",
+        "b7224fe005279b49c5c9b36c8c4eae0940dd3597",
+        "fa726f552ff25ece2dc4762fc63f3ce0e21d5601",
+        "490f41ebaa8f553b6f925352c7872e5c208353e2",
+        "7061f13f6290f6bb3bfe22fbe8eb9591bf818a61",
+        "53900a11f540b5d6c59870f6b05ae0bc51479fd4",
+        "b08408f27e47dbccfcef36144abc7b33b5360e21",
+        "37a4d6758af45c945e7ada8cfaff6d8e7c5e9e42",
+        "e0d2a84e890d5ccf1195b0a85614172fa9c67305"
+      ],
       "outstanding": [
-        "verify repository",
-        "reconcile architecture",
-        "adopt pinned foundation",
-        "test integration"
+        "full Studio CI and existing coverage validation",
+        "approved service binding and scoped secrets",
+        "tenant grants for private bank reuse",
+        "hosted staging acceptance"
       ],
       "publicDiscovery": null
     },
@@ -94,12 +109,13 @@
         "233728660cf141987ba2a522e3c01f8bd06998d5",
         "1d28506a063bff3803928178ffe9da5cee0502d0",
         "8367ea3a0feaab1b9462cdbc47cecc41fd83e8f4",
-        "dda08a359d2b47ac9e2bdc4ac00c29d5436ec7ab"
+        "dda08a359d2b47ac9e2bdc4ac00c29d5436ec7ab",
+        "d50e72bd9b2409645c6778c8e88c5ad4f75e5e1d",
+        "d7fe6a4a974a52e0c4c1c8b5e88ccf5e7aa27910"
       ],
       "outstanding": [
-        "Builder candidate full CI",
-        "verify matching Central AI Studio handler and accounted router",
-        "verify approved private service binding and staging authentication",
+        "updated Builder candidate CI",
+        "verify private Studio and Registry binding with scoped secrets",
         "hosted acceptance and production promotion"
       ],
       "publicDiscovery": null
