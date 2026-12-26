@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "status": "proposed-adoption",
+  "authority": "docs/DUIS_MASTER_DIRECTIVE.md",
+  "scope": "all existing and future applications, buildings and mini-apps",
+  "ai": {
+    "monthlyExternalBudgetUSD": 0,
+    "paidEnabled": false,
+    "paidRequiresExplicitApproval": true,
+    "routingOrder": [
+      "validated-banks",
+      "deterministic-rules",
+      "local-browser-inference",
+      "verified-free-tier",
+      "explicitly-approved-paid"
+    ],
+    "quotaCircumvention": false,
+    "exhaustion": [
+      "fallback",
+      "queue",
+      "unavailable"
+    ],
+    "banks": [
+      "knowledge",
+      "questions",
+      "code",
+      "templates",
+      "prompts",
+      "languages",
+      "graphics",
+      "voice",
+      "formulas",
+      "workflows",
+      "intelligence",
+      "verification"
+    ]
+  },
+  "architecture": {
+    "reuseExisting": true,
+    "productionProtected": true,
+    "privatePay": true,
+    "sharedServices": [
+      "SSO",
+      "Registry",
+      "Branding",
+      "OneLink",
+      "AI Studio",
+      "Builder",
+      "localization",
+      "communications"
+    ],
+    "infrastructure": [
+      "Workers",
+      "D1",
+      "R2"
+    ],
+    "unauthorizedProvisioning": false
+  },
+  "tracking": {
+    "required": true,
+    "statuses": [
+      "planned",
+      "building",
+      "committed",
+      "testing",
+      "failed",
+      "blocked",
+      "verified",
+      "preview deployed",
+      "production deployed",
+      "completed"
+    ],
+    "evidenceRequired": true,
+    "reminders": {
+      "criticalBlockerHours": 6,
+      "outstandingHours": 24,
+      "stalledHours": 48,
+      "weeklyReview": true,
+      "monthlyAudit": true,
+      "immediateFailure": true
+    },
+    "remindersActivated": false
+  },
+  "roadmaps": {
+    "CEF": "001-005",
+    "CRT": "001-014",
+    "ZAI": "001-016"
+  },
+  "runtimeEnforcementVerified": false
+}
