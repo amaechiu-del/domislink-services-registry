@@ -1,3 +1,4 @@
+import {handleBuilderLayoutAccounting} from '../lib/builder-layout-accounting.mjs';
 import {runScheduledConstructionReminders} from '../lib/construction-reminder-scheduled.mjs';
 import {handleConstructionEvidence} from '../lib/construction-evidence-api.mjs';
 import {createDashboardRoute} from '../lib/construction-dashboard-route.mjs';
@@ -13,7 +14,7 @@ const requireAdmin=payload=>roles(payload).includes('domislink:services:admin')&
 const requireReader=payload=>requireAdmin(payload)||scopes(payload).includes('services:read');
 async function authenticate(request,env){const header=request.headers.get('authorization')||'';if(!header.startsWith('Bearer '))return null;const token=header.slice(7);if(!env.SSO_ISSUER||!env.SSO_JWKS_URL||!env.REGISTRY_AUDIENCE)return null;try{const {payload}=await jwtVerify(token,createRemoteJWKSet(new URL(env.SSO_JWKS_URL)),{issuer:env.SSO_ISSUER,audience:env.REGISTRY_AUDIENCE,algorithms:['RS256','ES256']});return typeof payload.sub==='string'&&payload.sub?payload:null}catch{return null}}
 async function audit(db,actor,action,target,detail){await db.prepare('INSERT INTO audit_events (id,actor_sub,action,target_id,detail) VALUES (?,?,?,?,?)').bind(crypto.randomUUID(),actor,action,target,JSON.stringify(detail)).run()}
-export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname==='/health'&&request.method==='GET')return json({ok:true,service:'domislink-central-services-registry',database:'not checked'});if(!u.pathname.startsWith('/v1/'))return json({error:'Not found'},404);if(!env.DB)return json({error:'Database not configured'},503);const actor=await authenticate(request,env);if(!actor)return invalid();if(u.pathname==='/v1/construction/dashboard'){
+export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname==='/v1/internal/builder/layout')return handleBuilderLayoutAccounting(request,env);if(u.pathname==='/health'&&request.method==='GET')return json({ok:true,service:'domislink-central-services-registry',database:'not checked'});if(!u.pathname.startsWith('/v1/'))return json({error:'Not found'},404);if(!env.DB)return json({error:'Database not configured'},503);const actor=await authenticate(request,env);if(!actor)return invalid();if(u.pathname==='/v1/construction/dashboard'){
  if(env.CONSTRUCTION_DASHBOARD_ENABLED!=='true')return json({error:'Not found'},404);
  const route=createDashboardRoute({db:env.DB,verifyIdentity:async()=>{if(!Number.isFinite(actor.exp)||actor.exp<=Date.now()/1000)throw new Error('Expired or missing expiry');return {subject:actor.sub,scopes:scopes(actor)};},resolveApplicationGrants:createApplicationGrantResolver(env.DB)});
  return route(request);
