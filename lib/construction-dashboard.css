@@ -1,0 +1,11 @@
+.domislink-construction{font:400 1rem/1.55 system-ui,sans-serif;color:var(--dl-text,#182433);background:var(--dl-bg,#f5f7fa);padding:clamp(1rem,3vw,2rem);border-radius:1rem;overflow-wrap:anywhere}
+.domislink-construction h1{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 1rem}
+.domislink-construction form{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.25rem}
+.domislink-construction input,.domislink-construction select,.domislink-construction button{font:inherit;min-height:44px;padding:.5rem .75rem;border:1px solid #8492a6;border-radius:.5rem;background:var(--dl-surface,#fff);color:inherit;max-width:100%}
+.domislink-construction input{flex:1 1 14rem;min-width:0}
+.domislink-construction button{background:#164b82;color:white;cursor:pointer}
+.domislink-construction :focus-visible{outline:3px solid #287ac4;outline-offset:3px}
+.domislink-construction article{background:var(--dl-surface,#fff);border:1px solid #8492a6;border-radius:.75rem;padding:1rem;margin:.75rem 0}
+.domislink-construction [aria-busy=true]{opacity:.7}
+@media(max-width:480px){.domislink-construction form>*{flex:1 1 100%;width:100%;box-sizing:border-box}}
+@media(prefers-color-scheme:dark){.domislink-construction{--dl-text:#e7edf6;--dl-bg:#14202e;--dl-surface:#202e40}}
