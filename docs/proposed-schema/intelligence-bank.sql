@@ -1,6 +1,10 @@
 -- Candidate only: reconcile existing AI Studio/Builder storage before applying.
 CREATE TABLE IF NOT EXISTS intelligence_bank (
  id TEXT PRIMARY KEY,
+ created_by TEXT NOT NULL,
+ reviewer TEXT,
+ review_evidence TEXT,
+ reviewed_at INTEGER,
  bank TEXT NOT NULL CHECK(bank IN ('knowledge','questions','code','templates','prompts','languages','graphics','voice','formulas','workflows','intelligence','verification')),
  lookup_key TEXT NOT NULL,
  version TEXT NOT NULL,
