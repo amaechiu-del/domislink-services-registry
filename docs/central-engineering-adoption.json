@@ -85,14 +85,22 @@
     },
     {
       "id": "builder",
-      "status": "planned",
-      "repository": null,
-      "evidence": [],
+      "status": "committed",
+      "repository": "domislinkint/domislink-builder",
+      "evidence": [
+        "d78635ff4171d73655f814fcdae07fe0aefd3059",
+        "5143af6ff6efc2da147f6bea23bf3f3c4193830b",
+        "5afc47acf17204118d861bd00e4409c5bfd39484",
+        "233728660cf141987ba2a522e3c01f8bd06998d5",
+        "1d28506a063bff3803928178ffe9da5cee0502d0",
+        "8367ea3a0feaab1b9462cdbc47cecc41fd83e8f4",
+        "dda08a359d2b47ac9e2bdc4ac00c29d5436ec7ab"
+      ],
       "outstanding": [
-        "verify repository",
-        "reconcile architecture",
-        "adopt pinned foundation",
-        "test integration"
+        "Builder candidate full CI",
+        "verify matching Central AI Studio handler and accounted router",
+        "verify approved private service binding and staging authentication",
+        "hosted acceptance and production promotion"
       ],
       "publicDiscovery": null
     },
