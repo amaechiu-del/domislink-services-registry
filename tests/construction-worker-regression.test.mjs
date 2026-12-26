@@ -13,6 +13,7 @@ test('dashboard cannot bypass registry authentication or database requirement',a
  for(const flag of ['true','false',undefined]){
   const env={DB:{},CONSTRUCTION_DASHBOARD_ENABLED:flag};
   assert.equal((await worker.fetch(req('/v1/construction/dashboard'),env)).status,401);
+  assert.equal((await worker.fetch(req('/v1/construction/evidence?app=a&item=b'),env)).status,401);
   assert.equal((await worker.fetch(req('/v1/services'),env)).status,401);
  }
 });
