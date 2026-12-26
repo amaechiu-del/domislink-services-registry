@@ -33,7 +33,13 @@
         "4be457aa6b272e83e1cb3e64082a735b80a6acdd",
         "6b978e0f2a7ee25b49988c495994206b659502cd",
         "4ca3f1f9b6a87aebbe8b9887c29e9703a720ab2c",
-        "d37f788ee0e8374828f2f19808f68bf82eace858"
+        "d37f788ee0e8374828f2f19808f68bf82eace858",
+        "88774f813cd91cece2f533262cabd9ff9e5647ad",
+        "bf3c2239396658c3a47f66a469790d8ec420d0b0",
+        "f989d3368dab5c1bf27126edd0623d2074bb060c",
+        "4bb9209841e9e1f5f8abdac583d998aeeabbcb45",
+        "df666a248cd3333f5c96c4bc4aa52a4d3d6ff7be",
+        "ad164ea569cf7393286bf7e30cc8bf78a573a80f"
       ],
       "outstanding": [
         "review",
@@ -45,7 +51,10 @@
         "checkpoint schema staging approval and verification",
         "stale reminder archival policy",
         "approved central notification service contract and binding verification",
-        "authorized staging cron activation and delivery acceptance"
+        "authorized staging cron activation and delivery acceptance",
+        "AI accounting schema staging acceptance",
+        "accounted router adoption by Builder, AI Studio and other consumers",
+        "actual external billing reconciliation"
       ]
     },
     {
