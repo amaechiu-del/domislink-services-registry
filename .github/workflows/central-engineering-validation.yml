@@ -1,0 +1,17 @@
+name: Central engineering validation
+on:
+  push:
+    branches: [docs/central-engineering-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/zero-cost-policy.test.mjs tests/zero-cost-router.test.mjs
+      - run: node -e "for (const p of ['docs/central-engineering-policy.json','docs/central-engineering-adoption.json']) JSON.parse(require('fs').readFileSync(p,'utf8'))"
