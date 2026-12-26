@@ -1,3 +1,4 @@
+import {runScheduledConstructionReminders} from '../lib/construction-reminder-scheduled.mjs';
 import {handleConstructionEvidence} from '../lib/construction-evidence-api.mjs';
 import {createDashboardRoute} from '../lib/construction-dashboard-route.mjs';
 import {createApplicationGrantResolver} from '../lib/construction-dashboard-grants.mjs';
@@ -40,4 +41,4 @@ const match=u.pathname.match(/^\/v1\/services\/([a-z][a-z0-9-]{1,63})$/);if(matc
 if(u.pathname==='/v1/approvals'&&request.method==='GET'){if(!requireAdmin(actor))return json({error:'Forbidden'},403);const r=await env.DB.prepare('SELECT id,service_id,client_id,requested_scopes,state,requested_by,decided_by,created_at,decided_at FROM integration_approvals ORDER BY created_at DESC LIMIT 100').all();return json({approvals:r.results})}
 if(u.pathname==='/v1/approvals'&&request.method==='POST'){if(!requireAdmin(actor))return json({error:'Forbidden'},403);let b;try{b=await request.json()}catch{return json({error:'Invalid JSON'},400)}if(!allowedId(b?.serviceId)||typeof b.clientId!=='string'||!/^[-\w.:]{2,120}$/.test(b.clientId)||!Array.isArray(b.scopes)||b.scopes.length<1||b.scopes.length>20||!b.scopes.every(s=>typeof s==='string'&&/^[a-z][\w:.-]{0,63}$/.test(s)))return json({error:'Invalid approval request'},400);const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO integration_approvals (id,service_id,client_id,requested_scopes,state,requested_by) VALUES (?,?,?,?,'requested',?)").bind(id,b.serviceId,b.clientId,JSON.stringify(b.scopes),actor.sub).run();await audit(env.DB,actor.sub,'approval.requested',id,{serviceId:b.serviceId,clientId:b.clientId});return json({id,state:'requested'},201)}
 return json({error:'Not found'},404)
-}catch(e){return json({error:'Request failed; check service configuration'},500)}}};
+}catch(e){return json({error:'Request failed; check service configuration'},500)}},async scheduled(_event,env){await runScheduledConstructionReminders(env);}};
