@@ -1,3 +1,4 @@
+import {handleConstructionEvidence} from '../lib/construction-evidence-api.mjs';
 import {createDashboardRoute} from '../lib/construction-dashboard-route.mjs';
 import {createApplicationGrantResolver} from '../lib/construction-dashboard-grants.mjs';
 import {createRemoteJWKSet,jwtVerify} from 'jose';
@@ -15,6 +16,21 @@ export default {async fetch(request,env){const u=new URL(request.url);if(u.pathn
  if(env.CONSTRUCTION_DASHBOARD_ENABLED!=='true')return json({error:'Not found'},404);
  const route=createDashboardRoute({db:env.DB,verifyIdentity:async()=>{if(!Number.isFinite(actor.exp)||actor.exp<=Date.now()/1000)throw new Error('Expired or missing expiry');return {subject:actor.sub,scopes:scopes(actor)};},resolveApplicationGrants:createApplicationGrantResolver(env.DB)});
  return route(request);
+}
+if(u.pathname==='/v1/construction/evidence'){
+ if(env.CONSTRUCTION_DASHBOARD_ENABLED!=='true')return json({error:'Not found'},404);
+ if(!Number.isFinite(actor.exp)||actor.exp<=Date.now()/1000)return invalid();
+ if(!scopes(actor).includes('construction:read'))return json({error:'Forbidden'},403);
+ try{
+ const appIds=await createApplicationGrantResolver(env.DB)(actor.sub);
+ return await handleConstructionEvidence(request,{db:env.DB,identity:{scopes:scopes(actor),appIds},resolveApprovedRepositories:async appId=>{
+ const row=await env.DB.prepare('SELECT repository FROM services WHERE id=?').bind(appId).first();
+ const repo=row?.repository;
+ if(typeof repo!=='string')return [];
+ const match=/^(?:https:\/\/github\.com\/)?([a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+)$/.exec(repo);
+ return match?[match[1]]:[];
+ }});
+ }catch{return json({error:'Evidence unavailable'},503);}
 }
 if(!requireReader(actor))return json({error:'Forbidden'},403);
 try{
