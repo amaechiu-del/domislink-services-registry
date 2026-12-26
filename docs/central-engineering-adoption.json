@@ -13,7 +13,11 @@
         "d82f8d8cbc727bf9adb2dfbfd94915385005c03b",
         "1d7c8810dd3de733672349ac7e9f668c27918818",
         "c9409e4ff97df2d6e895745ff789a663d9e14b66",
-        "123e83cbc3df6e462bce1e39f7f6faaeebc02db8"
+        "123e83cbc3df6e462bce1e39f7f6faaeebc02db8",
+        "f9cf79aa3d1415cea4d1f74d035df9e453f2ab7e",
+        "7e81507aa9e6f4cdf666a528c37ef5f43ee38218",
+        "ded63ab7270c4079a07aa426bdb6d0bb9cb6a0ee",
+        "277477ce0f240893f63122a9a36e06520b908bb3"
       ],
       "outstanding": [
         "review",
@@ -22,7 +26,8 @@
         "live read-only Cloudflare inventory acceptance",
         "signed-token staging acceptance",
         "scheduled reminder delivery verification",
-        "signed-token fixture CI verification"
+        "reminder scan cursor persistence and stale queue reconciliation",
+        "guarded scheduled trigger and approved delivery adapter"
       ]
     },
     {
