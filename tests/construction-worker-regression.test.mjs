@@ -17,3 +17,7 @@ test('dashboard cannot bypass registry authentication or database requirement',a
   assert.equal((await worker.fetch(req('/v1/services'),env)).status,401);
  }
 });
+
+test('scheduled Worker defaults to disabled even with a delivery flag',async()=>{
+ await worker.scheduled({}, {CONSTRUCTION_REMINDER_DELIVERY_ENABLED:'true',DB:{prepare(){assert.fail('unexpected database access')}}});
+});
