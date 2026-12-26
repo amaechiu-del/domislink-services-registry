@@ -8,12 +8,18 @@
       "repository": "amaechiu-del/domislink-services-registry",
       "status": "committed",
       "evidence": [
-        "26f049180810a0c599a1f0c90195ac90c87e7fd0"
+        "26f049180810a0c599a1f0c90195ac90c87e7fd0",
+        "58899fd57f39f1331011fc78d1e9b26323849e67",
+        "d82f8d8cbc727bf9adb2dfbfd94915385005c03b",
+        "1d7c8810dd3de733672349ac7e9f668c27918818"
       ],
       "outstanding": [
         "review",
         "runtime enforcement",
-        "merge"
+        "merge",
+        "live read-only Cloudflare inventory acceptance",
+        "signed-token staging acceptance",
+        "scheduled reminder delivery verification"
       ]
     },
     {
