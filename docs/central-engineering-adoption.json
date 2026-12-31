@@ -139,8 +139,7 @@
         "6a4344b02302b4322e88da1ba6d94f2a4e91ea0f"
       ],
       "outstanding": [
-        "HQ preview 964fb013 hosted checks passed for 28 listings, 23 linked, Builder and Meet routing, Property disabled, mobile width and cached homepage; live apex still displays 9 listings",
-        "CI run 52923682788 for quota-free validation change: confirm conclusion",
+        "HQ preview 964fb013 hosted checks passed for 28 listings, 23 linked, Builder and Meet routing, Property disabled, mobile width and cached homepage; live apex still displays 9 listings; quota-free CI 52923682788 succeeded (install, test, build)",
         "Verify all 23 linked destinations and installed PWA cold/offline acceptance; keep private services undiscoverable",
         "Reconcile Pages production branch/rollback and obtain production promotion authorization; verify apex after release",
         "Continue central Registry and shared SSO integration; HQ directory is distinct from the OneLink account gateway"
@@ -390,7 +389,7 @@
         "389e13a549226c9c774522dcc847e0fb70e97cfd"
       ],
       "outstanding": [
-        "Feature branch routes legacy mock homepage and demo payment entry to existing marketplace/draft paths; two local route contract tests passed, full CI pending",
+        "Property feature branch route repair passed 2 local route-contract tests and full Marketplace verification CI 52923853014 (Worker, SQLite lifecycle, guarded preflight and Next build); hosted deployment remains outstanding",
         "Next standalone output and dynamic API routes require verified Cloudflare Workers-compatible runtime; do not convert blindly to static Pages",
         "Confirm intended property.domislink.com public routing and authorized Access separation; HQ entry remains under review",
         "Replace D1 placeholder with approved isolated staging binding, reconcile legacy origin, validate SSO and trusted central Pay without exposing administration"
