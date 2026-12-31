@@ -134,6 +134,55 @@
       "lane": "Pages/monorepo",
       "status": "existing source still references PocketBase and suppresses some test failures; require parity and checked CI before delivery",
       "inspectionOnly": true
+    },
+    {
+      "repo": "domislinkint/domislink-builder",
+      "head": "54cd5c2adab7895c65cfbf9b0714ef37f17a3d4c",
+      "testedHead": "59b983645dc2d4a09ee0bc4c5d17f20e279e30ff",
+      "branch": "construction/builder-003c-015",
+      "lane": "existing Pages direct-upload preview",
+      "status": "candidate code verified; isolated preview uploaded and public UI/API health observed; full authenticated acceptance blocked; production preserved",
+      "existingTarget": "domislink-builder",
+      "canonicalOrigin": "https://builder.domislink.com",
+      "previewOrigin": "https://builder-59b9836.domislink-builder.pages.dev",
+      "previewDeployment": "e237e040-235e-48dd-8b4b-1bdf4781cb44",
+      "rollbackProductionDeployment": "32ce901a-1aa5-4238-8b66-a54790a0892d",
+      "verifiedAt": "2026-12-31",
+      "ciRuns": [
+        52960738125,
+        52960744469
+      ],
+      "ciConclusion": "success",
+      "localTests": {
+        "passed": 116,
+        "failed": 0
+      },
+      "auditVulnerabilities": 0,
+      "publicChecks": {
+        "canonicalDomainActive": true,
+        "sslEnabled": true,
+        "previewUi": true,
+        "previewFunctionsHealth": true,
+        "inventorySourceDownload": true,
+        "ssoProductionAndStagingDiscovery": true,
+        "privateApiFailsClosedUnconfigured": true
+      },
+      "releaseEvidence": "https://github.com/domislinkint/domislink-builder/pull/1",
+      "bindingDiff": "Preview and production both have no runtime vars/secrets or D1/R2 bindings; primary account D1 14/10 limit, no Builder-named database; R2 subscription removed",
+      "blockers": [
+        "isolated approved D1/R2 resources and explicit migration review",
+        "registered SSO clients and exact callbacks",
+        "actual tenant/persistence tests and hosted PWA/offline",
+        "Registry grant and registration; Central Branding/AI Studio/AdStudio configuration",
+        "OneLink source includes Builder but live search has no Builder; separate HQ release pending",
+        "strict commit metadata correlation and remote recovery"
+      ],
+      "uploadMethod": "dashboard direct upload of tested asset and compiled Worker ZIP; no full commit stamp verified",
+      "artifactSha256": "20e5db3838685c3252644ee9c6bb4695543dda7eff2c424fbe16ec190ff7bede",
+      "hostedAcceptance": "partial; not accepted",
+      "automaticProduction": false,
+      "productionPromoted": false,
+      "remoteMigrationPerformed": false
     }
   ],
   "otherServices": "Inventory before adoption; no blanket rollout",
