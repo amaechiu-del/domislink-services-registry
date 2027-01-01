@@ -1,0 +1,1146 @@
+{
+  "schemaVersion": 1,
+  "standard": "BCP 47",
+  "defaultLocale": "en",
+  "firstWave": [
+    {
+      "locale": "en",
+      "language": "English",
+      "status": "planned"
+    },
+    {
+      "locale": "fr",
+      "language": "French",
+      "status": "planned"
+    },
+    {
+      "locale": "es",
+      "language": "Spanish",
+      "status": "planned"
+    },
+    {
+      "locale": "de",
+      "language": "German",
+      "status": "planned"
+    },
+    {
+      "locale": "la",
+      "language": "Latin",
+      "status": "planned"
+    },
+    {
+      "locale": "ru",
+      "language": "Russian",
+      "status": "planned"
+    },
+    {
+      "locale": "el",
+      "language": "Greek",
+      "market_note": "Cyprus",
+      "status": "planned"
+    },
+    {
+      "locale": "tr",
+      "language": "Turkish",
+      "market_note": "Cyprus",
+      "status": "planned"
+    },
+    {
+      "locale": "hi",
+      "language": "Hindi",
+      "user_term_interpreted": "Hindu",
+      "status": "planned"
+    },
+    {
+      "locale": "sw",
+      "language": "Swahili",
+      "status": "planned"
+    },
+    {
+      "locale": "ar",
+      "language": "Arabic",
+      "direction": "rtl",
+      "status": "planned"
+    }
+  ],
+  "availabilityPolicy": {
+    "plannedLocalesAreAvailable": false,
+    "appSupportedLocalesRequire": [
+      "complete-versioned-message-bundle",
+      "review",
+      "functional-acceptance"
+    ],
+    "untranslatedContent": "use the app fallback locale and identify the language to the user",
+    "expansion": "continue adding BCP 47 locales in app-specific, reviewable waves"
+  },
+  "pricingPolicy": {
+    "standardLanguagePacks": "free-for-all-users",
+    "languageSelection": "never-paywalled",
+    "translationUpdates": "free",
+    "translationCreationAndReviewCosts": "platform-operating-cost-not-user-fee"
+  },
+  "resourcePolicy": {
+    "translationResources": "prefer-free-and-open-resources-when-quality-and-licensing-permit",
+    "aiTranslationDrafts": "prefer-available-no-cost-provider-tiers-within-their-terms-and-limits",
+    "humanReview": "required-before-a-translation-is-supported",
+    "paidProviderFallback": "do-not-enable-or-purchase-without-explicit-owner-approval",
+    "userLanguagePacks": "always-free"
+  },
+  "marketNotes": [
+    "Cyprus support includes Greek and Turkish; do not invent a single Cypriot language code.",
+    "Regional variants may be added with region subtags after translation and market review."
+  ],
+  "sources": [
+    {
+      "title": "IANA Language Subtag Registry",
+      "url": "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry",
+      "purpose": "Validate language tags and later language additions"
+    },
+    {
+      "title": "W3C Choosing a language tag",
+      "url": "https://www.w3.org/International/questions/qa-choosing-language-tags.en",
+      "purpose": "Language tag use and IANA registry guidance"
+    }
+  ],
+  "internationalCampaignWave": [
+    {
+      "locale": "pt",
+      "language": "Portuguese",
+      "marketNote": "Europe, Brazil, Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "it",
+      "language": "Italian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "nl",
+      "language": "Dutch",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "pl",
+      "language": "Polish",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "uk",
+      "language": "Ukrainian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "cs",
+      "language": "Czech",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sk",
+      "language": "Slovak",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "hu",
+      "language": "Hungarian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ro",
+      "language": "Romanian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "bg",
+      "language": "Bulgarian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sr",
+      "language": "Serbian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "hr",
+      "language": "Croatian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sl",
+      "language": "Slovenian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "bs",
+      "language": "Bosnian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "mk",
+      "language": "Macedonian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sq",
+      "language": "Albanian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "et",
+      "language": "Estonian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "lv",
+      "language": "Latvian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "lt",
+      "language": "Lithuanian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "fi",
+      "language": "Finnish",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sv",
+      "language": "Swedish",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "da",
+      "language": "Danish",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "nb",
+      "language": "Norwegian Bokmål",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "nn",
+      "language": "Norwegian Nynorsk",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "is",
+      "language": "Icelandic",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ga",
+      "language": "Irish",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "cy",
+      "language": "Welsh",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "he",
+      "language": "Hebrew",
+      "marketNote": "Middle East",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "fa",
+      "language": "Persian",
+      "marketNote": "Middle East, Central Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ur",
+      "language": "Urdu",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "bn",
+      "language": "Bengali",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "pa",
+      "language": "Punjabi",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "gu",
+      "language": "Gujarati",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "mr",
+      "language": "Marathi",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ta",
+      "language": "Tamil",
+      "marketNote": "South Asia, Sri Lanka",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "te",
+      "language": "Telugu",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "kn",
+      "language": "Kannada",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ml",
+      "language": "Malayalam",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "th",
+      "language": "Thai",
+      "marketNote": "Southeast Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "vi",
+      "language": "Vietnamese",
+      "marketNote": "Southeast Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "id",
+      "language": "Indonesian",
+      "marketNote": "Southeast Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ms",
+      "language": "Malay",
+      "marketNote": "Southeast Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "fil",
+      "language": "Filipino",
+      "marketNote": "Southeast Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ja",
+      "language": "Japanese",
+      "marketNote": "East Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ko",
+      "language": "Korean",
+      "marketNote": "East Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "zh-Hans",
+      "language": "Chinese (Simplified)",
+      "marketNote": "China and global diaspora",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "zh-Hant",
+      "language": "Chinese (Traditional)",
+      "marketNote": "Taiwan, Hong Kong and global diaspora",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "yue",
+      "language": "Cantonese",
+      "marketNote": "Hong Kong and diaspora",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "my",
+      "language": "Burmese",
+      "marketNote": "Southeast Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "km",
+      "language": "Khmer",
+      "marketNote": "Southeast Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "lo",
+      "language": "Lao",
+      "marketNote": "Southeast Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ne",
+      "language": "Nepali",
+      "marketNote": "South Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "si",
+      "language": "Sinhala",
+      "marketNote": "Sri Lanka",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "am",
+      "language": "Amharic",
+      "marketNote": "East Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "yo",
+      "language": "Yoruba",
+      "marketNote": "West Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ig",
+      "language": "Igbo",
+      "marketNote": "West Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ha",
+      "language": "Hausa",
+      "marketNote": "West Africa, Sahel",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "zu",
+      "language": "Zulu",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "xh",
+      "language": "Xhosa",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "af",
+      "language": "Afrikaans",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "rw",
+      "language": "Kinyarwanda",
+      "marketNote": "East Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "so",
+      "language": "Somali",
+      "marketNote": "East Africa, Horn of Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "mg",
+      "language": "Malagasy",
+      "marketNote": "Madagascar",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "mi",
+      "language": "Māori",
+      "marketNote": "New Zealand",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ca",
+      "language": "Catalan",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "eu",
+      "language": "Basque",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "gl",
+      "language": "Galician",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "be",
+      "language": "Belarusian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "kk",
+      "language": "Kazakh",
+      "marketNote": "Central Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "uz",
+      "language": "Uzbek",
+      "marketNote": "Central Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "az",
+      "language": "Azerbaijani",
+      "marketNote": "Caucasus",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ka",
+      "language": "Georgian",
+      "marketNote": "Caucasus",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "hy",
+      "language": "Armenian",
+      "marketNote": "Caucasus",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "mn",
+      "language": "Mongolian",
+      "marketNote": "East Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sw",
+      "language": "Swahili",
+      "marketNote": "East Africa and diaspora",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false,
+      "alreadyInFirstWave": true
+    },
+    {
+      "locale": "eo",
+      "language": "Esperanto",
+      "marketNote": "International auxiliary language communities",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "lb",
+      "language": "Luxembourgish",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "mt",
+      "language": "Maltese",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "oc",
+      "language": "Occitan",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "rm",
+      "language": "Romansh",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "fo",
+      "language": "Faroese",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "br",
+      "language": "Breton",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "co",
+      "language": "Corsican",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sc",
+      "language": "Sardinian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "fy",
+      "language": "Western Frisian",
+      "marketNote": "Europe",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "jv",
+      "language": "Javanese",
+      "marketNote": "Indonesia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "su",
+      "language": "Sundanese",
+      "marketNote": "Indonesia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ceb",
+      "language": "Cebuano",
+      "marketNote": "Philippines",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "hil",
+      "language": "Hiligaynon",
+      "marketNote": "Philippines",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ilo",
+      "language": "Ilocano",
+      "marketNote": "Philippines",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "wo",
+      "language": "Wolof",
+      "marketNote": "West Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ak",
+      "language": "Akan",
+      "marketNote": "West Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ee",
+      "language": "Ewe",
+      "marketNote": "West Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ny",
+      "language": "Chichewa (Nyanja)",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sn",
+      "language": "Shona",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "lg",
+      "language": "Luganda",
+      "marketNote": "East Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ln",
+      "language": "Lingala",
+      "marketNote": "Central Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "bm",
+      "language": "Bambara",
+      "marketNote": "West Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ti",
+      "language": "Tigrinya",
+      "marketNote": "East Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "om",
+      "language": "Oromo",
+      "marketNote": "East Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "zgh",
+      "language": "Standard Moroccan Tamazight",
+      "marketNote": "North Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "qu",
+      "language": "Quechua",
+      "marketNote": "South America",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "gn",
+      "language": "Guarani",
+      "marketNote": "South America",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ht",
+      "language": "Haitian Creole",
+      "marketNote": "Caribbean",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "pap",
+      "language": "Papiamento",
+      "marketNote": "Caribbean",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "tpi",
+      "language": "Tok Pisin",
+      "marketNote": "Melanesia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "sm",
+      "language": "Samoan",
+      "marketNote": "Pacific",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "to",
+      "language": "Tongan",
+      "marketNote": "Pacific",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "fj",
+      "language": "Fijian",
+      "marketNote": "Pacific",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ty",
+      "language": "Tahitian",
+      "marketNote": "Pacific",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "haw",
+      "language": "Hawaiian",
+      "marketNote": "Pacific",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "kl",
+      "language": "Greenlandic",
+      "marketNote": "Arctic",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "iu",
+      "language": "Inuktitut",
+      "marketNote": "Arctic",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "yi",
+      "language": "Yiddish",
+      "marketNote": "Europe and diaspora",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ps",
+      "language": "Pashto",
+      "marketNote": "South and Central Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ku",
+      "language": "Kurdish",
+      "marketNote": "Middle East",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "tk",
+      "language": "Turkmen",
+      "marketNote": "Central Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "tg",
+      "language": "Tajik",
+      "marketNote": "Central Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ky",
+      "language": "Kyrgyz",
+      "marketNote": "Central Asia",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "rn",
+      "language": "Kirundi",
+      "marketNote": "East Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "lu",
+      "language": "Luba-Katanga",
+      "marketNote": "Central Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "kg",
+      "language": "Kikongo",
+      "marketNote": "Central Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ts",
+      "language": "Tsonga",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "st",
+      "language": "Southern Sotho",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "ve",
+      "language": "Venda",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "nr",
+      "language": "Southern Ndebele",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "nso",
+      "language": "Northern Sotho",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "bem",
+      "language": "Bemba",
+      "marketNote": "Southern Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    },
+    {
+      "locale": "kmb",
+      "language": "Kimbundu",
+      "marketNote": "Central Africa",
+      "status": "planned",
+      "use": "ad-audience-targeting",
+      "translationReady": false
+    }
+  ],
+  "campaignPolicy": {
+    "languageTargeting": "Campaigns may target a user's declared language preference or selected campaign language. Do not infer ethnicity or sensitive traits.",
+    "translationAvailability": "Campaign audience targeting does not imply that app UI, ad creative, legal text, or checkout is translated. Only use reviewed creative for its stated language.",
+    "audienceChoice": "Allow users and advertisers to choose languages; do not force a language from country alone.",
+    "rollout": "Add campaign language segments first; publish localized creatives after human review and market/legal checks."
+  }
+}

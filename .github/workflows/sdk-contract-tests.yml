@@ -1,0 +1,27 @@
+name: SDK contract tests
+on:
+  push:
+    paths:
+      - 'sdk/**'
+      - 'scripts/bootstrap-app.mjs'
+      - 'tests/*.test.mjs'
+      - 'package.json'
+      - '.github/workflows/sdk-contract-tests.yml'
+  pull_request:
+    paths:
+      - 'sdk/**'
+      - 'scripts/bootstrap-app.mjs'
+      - 'tests/*.test.mjs'
+      - 'package.json'
+      - '.github/workflows/sdk-contract-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run dependency-free SDK tests
+        run: node --test tests/*.test.mjs
