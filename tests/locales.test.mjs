@@ -53,4 +53,5 @@ test("language negotiation never silently substitutes an incompatible writing sy
  assert.equal(resolveLocale({preferredLocale:"zh-Hant",supportedLocales:["en","zh-Hans"]}),"en");
  assert.equal(resolveLocale({preferredLocale:"sr-Latn",routeLocale:"fr",supportedLocales:["en","sr-Cyrl","fr"]}),"fr");
  assert.equal(resolveLocale({preferredLocale:"fr-CA",supportedLocales:["en","fr-FR","fr"]}),"fr");
+ assert.equal(resolveLocale({preferredLocale:"und-Arab",routeLocale:"fr",supportedLocales:["en","ar","fr"]}),"fr");
 });

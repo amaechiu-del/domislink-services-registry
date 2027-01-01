@@ -27,12 +27,15 @@ export function parseAcceptLanguage(header){
 export function matchSupportedLocale(candidate,supported){
  const exact=canonicalLocale(candidate);if(!exact)return null;
  if(supported.includes(exact))return exact;
- const requested=new Intl.Locale(exact).maximize();
+ const requested=new Intl.Locale(exact),script=requested.maximize().script;
+ // Likely-subtag expansion must not turn an undetermined language into
+ // a guessed language: only the script is inferred for compatibility.
+ if(requested.language==="und"||!script)return null;
  const compatible=supported.filter(tag=>{
-  const normalized=new Intl.Locale(tag).maximize();
-  return normalized.language===requested.language&&normalized.script===requested.script;
+  const normalized=new Intl.Locale(tag);
+  return normalized.language===requested.language&&normalized.maximize().script===script;
  });
- return compatible.find(tag=>tag===requested.language)||compatible.find(tag=>tag===`${requested.language}-${requested.script}`)||compatible[0]||null;
+ return compatible.find(tag=>tag===requested.language)||compatible.find(tag=>tag===`${requested.language}-${script}`)||compatible[0]||null;
 }
 export function resolveLocale({preferredLocale,routeLocale,acceptLanguage,supportedLocales=["en"],defaultLocale="en"}={}){
  const supported=uniqueLocales(supportedLocales),fallback=canonicalLocale(defaultLocale);
