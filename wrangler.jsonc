@@ -5,7 +5,17 @@
   "vars": {
     "SSO_ISSUER": "https://sso.domislink.com",
     "SSO_JWKS_URL": "https://sso.domislink.com/oauth/jwks",
-    "REGISTRY_AUDIENCE": "domislink-central-services-registry"
+    "REGISTRY_AUDIENCE": "domislink-central-services-registry",
+    "APP_ENV": "production",
+    "REGISTRY_SERVICE_READ_ENABLED": "false",
+    "REGISTRY_LEGACY_OPERATOR_ENABLED": "false"
   },
-  "d1_databases": [{ "binding": "DB", "database_name": "domislink-central-services-db", "database_id": "REPLACE_WITH_REAL_D1_DATABASE_ID", "migrations_dir": "migrations" }]
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "domislink-central-services-db",
+      "database_id": "REPLACE_WITH_REAL_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

@@ -1,25 +1,18 @@
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
-import { createServer } from 'node:http';
 import test from 'node:test';
-import { exportJWK, generateKeyPair, SignJWT } from 'jose';
-import worker from '../src/index.js';
+import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose';
+import {makeWorker} from '../src/index.js';
 
 test('registry enforces the token audience, read scope and administrator permissions', async t => {
   const { privateKey, publicKey } = await generateKeyPair('RS256');
   const jwk = { ...await exportJWK(publicKey), kid: 'registry-test', alg: 'RS256' };
-  const server = createServer((request, response) => {
-    response.writeHead(200, { 'content-type': 'application/json' });
-    response.end(JSON.stringify({ keys: [jwk] }));
-  });
-  server.listen(0, '127.0.0.1');
-  t.after(() => server.close());
-  await once(server, 'listening');
+  const worker=makeWorker(()=>createLocalJWKSet({keys:[jwk]}));
 
   const batches = [];
   const env = {
     SSO_ISSUER: 'https://sso.domislink.com',
-    SSO_JWKS_URL: `http://127.0.0.1:${server.address().port}/jwks`,
+    SSO_JWKS_URL: 'https://sso.domislink.com/oauth/jwks',
+    APP_ENV:'production',REGISTRY_LEGACY_OPERATOR_ENABLED:'true',
     REGISTRY_AUDIENCE: 'domislink-central-services-registry',
     DB: {
       prepare: sql => ({
@@ -28,13 +21,12 @@ test('registry enforces the token audience, read scope and administrator permiss
       batch: async statements => batches.push(statements)
     }
   };
-  const issue = (claims, audience = env.REGISTRY_AUDIENCE) => new SignJWT(claims)
-    .setProtectedHeader({ alg: 'RS256', kid: jwk.kid })
-    .setIssuer(env.SSO_ISSUER)
-    .setAudience(audience)
-    .setSubject('test-user')
-    .setExpirationTime('5m')
-    .sign(privateKey);
+  const issue = (claims, audience = env.REGISTRY_AUDIENCE) => {
+    const now=Math.floor(Date.now()/1000);
+    return new SignJWT(claims).setProtectedHeader({alg:'RS256',kid:jwk.kid})
+      .setIssuer(env.SSO_ISSUER).setAudience(audience).setSubject('test-user')
+      .setIssuedAt(now).setNotBefore(now).setExpirationTime(now+900).setJti('fixture-'+crypto.randomUUID()).sign(privateKey);
+  };
   const request = (token, method = 'GET') => worker.fetch(new Request(
     'https://registry.example/v1/services',
     {

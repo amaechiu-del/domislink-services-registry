@@ -9,8 +9,11 @@ export const capabilities = Object.entries(CENTRES).map(([id, centre]) => ({
 export const lifecycles = ['planned', 'discovery', 'development', 'migration', 'ready', 'retired'];
 
 const serviceFields = 'id, name, category, lifecycle, repository, base_url, environment, owner, updated_at';
+const machineFields = 'id, name, category, lifecycle, environment, updated_at';
+const placeholders=ids=>ids.map(()=>'?').join(',');
 
-export async function listServices(db, params) {
+export async function listServices(db, params, allowedServices=null) {
+  const machine=Array.isArray(allowedServices);
   const query = (params.get('q') ?? '').trim();
   const capability = params.get('capability');
   const category = params.get('category');
@@ -27,10 +30,13 @@ export async function listServices(db, params) {
 
   const conditions = [];
   const values = [];
+  if(machine){
+    if(!allowedServices.length)return {services:[],nextCursor:null};
+    conditions.push('id IN ('+placeholders(allowedServices)+')');values.push(...allowedServices);
+  }
   if (query) {
-    conditions.push(`(instr(lower(id), lower(?)) OR instr(lower(name), lower(?))
-      OR instr(lower(repository), lower(?)))`);
-    values.push(query, query, query);
+    conditions.push(machine?'(instr(lower(id), lower(?)) OR instr(lower(name), lower(?)))':'(instr(lower(id), lower(?)) OR instr(lower(name), lower(?)) OR instr(lower(repository), lower(?)))');
+    values.push(query,query,...(machine?[]:[query]));
   }
   for (const [column, value] of Object.entries({ category, lifecycle, environment })) {
     if (value !== null) {
@@ -52,20 +58,22 @@ export async function listServices(db, params) {
 
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
   const { results } = await db.prepare(`
-    SELECT ${serviceFields} FROM services ${where} ORDER BY name, id LIMIT ?
+    SELECT ${machine?machineFields:serviceFields} FROM services ${where} ORDER BY name, id LIMIT ?
   `).bind(...values, limit + 1).all();
   const services = results.slice(0, limit);
   return { services, nextCursor: results.length > limit ? services.at(-1).id : null };
 }
 
-export async function getService(db, id) {
+export async function getService(db, id, allowedServices=null) {
+  const machine=Array.isArray(allowedServices);
+  if(machine&&!allowedServices.includes(id))return null;
   const [service, dependencies, health] = await db.batch([
-    db.prepare('SELECT * FROM services WHERE id = ?').bind(id),
+    db.prepare('SELECT '+(machine?machineFields:'*')+' FROM services WHERE id = ?').bind(id),
     db.prepare(`
       SELECT s.id, s.name, s.lifecycle FROM service_dependencies AS d
       JOIN services AS s ON s.id = d.dependency_id
-      WHERE d.service_id = ? ORDER BY s.name, s.id
-    `).bind(id),
+      WHERE d.service_id = ? ${machine?'AND d.dependency_id IN ('+placeholders(allowedServices)+')':''} ORDER BY s.name, s.id
+    `).bind(id,...(machine?allowedServices:[])),
     db.prepare(`
       SELECT status, checked_at FROM health_observations
       WHERE service_id = ? ORDER BY checked_at DESC, id DESC LIMIT 1

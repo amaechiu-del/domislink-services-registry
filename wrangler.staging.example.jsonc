@@ -7,7 +7,10 @@
   "vars": {
     "SSO_ISSUER": "https://REPLACE_WITH_STAGING_GATEWAY_HOST",
     "SSO_JWKS_URL": "https://REPLACE_WITH_STAGING_GATEWAY_HOST/oauth/jwks",
-    "REGISTRY_AUDIENCE": "domislink-central-services-registry"
+    "REGISTRY_AUDIENCE": "domislink-central-services-registry",
+    "APP_ENV": "staging",
+    "REGISTRY_SERVICE_READ_ENABLED": "false",
+    "REGISTRY_LEGACY_OPERATOR_ENABLED": "false"
   },
   "d1_databases": [
     {
