@@ -50,3 +50,9 @@ DomisLink prefers free/open translation resources where their licensing, quality
 ## Free AI fallback
 
 AI-enabled apps may use `sdk/ai-pool.mjs` to route across up to ten compatible, explicitly free engines. The router observes quota, rate-limit, outage and billing-required signals, preserves task/privacy eligibility and never enables paid billing. See `docs/free-ai-fallback-pool.md` for adapter and production-state requirements. Provider adapters and production quota state are not configured by this shared SDK yet.
+
+### Safe profile preference updates
+
+The preference controller owns only `locale` and `currency` in the existing profile. Clearing either or both does not erase unrelated profile settings. The persisted profile is authoritative for these two keys; a stale context snapshot cannot silently resurrect a cleared preference. New changes are serialized within one controller.
+
+For cloud synchronization across tabs/devices, provide an existing **authenticated, account/tenant-scoped** transactional or compare-and-swap adapter through `connectPreferenceStore({readPreferences, updatePreferences, context})`. Its `updatePreferences(transform)` operation must obtain the current profile, apply the synchronous pure transform inside the transaction/retry loop, and return the exact committed snapshot. On conflict, retry against the latest profile, not an earlier snapshot. Never accept an unauthenticated subject or tenant from client input. Recreate the controller and adapters when identity changes. The legacy `writePreferences` adapter is supported for a single controller, but cannot guarantee cross-device concurrency. No new database or automatic account binding is supplied by this SDK.

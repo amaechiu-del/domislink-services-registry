@@ -35,7 +35,7 @@ export async function bootstrapApplication(root,options,{dryRun=true}={}){
   {path:".domislink/sdk/locales.mjs",content:localeSource},
   {path:".domislink/sdk/adoption.mjs",content:adoptionSource},
   {path:".domislink/sdk/preferences.mjs",content:preferencesSource},
-  {path:".domislink/sdk/runtime.mjs",content:`import {createAdoptionEngine} from "./adoption.mjs";\nimport {createPreferenceController} from "./preferences.mjs";\nexport const adoptionEngine=createAdoptionEngine(${JSON.stringify(plan.adoption)});\nexport function connectPreferenceStore({readPreferences,writePreferences,context={}}={}){return createPreferenceController({adoptionEngine,readPreferences,writePreferences,context});}\n`}
+  {path:".domislink/sdk/runtime.mjs",content:`import {createAdoptionEngine} from "./adoption.mjs";\nimport {createPreferenceController} from "./preferences.mjs";\nexport const adoptionEngine=createAdoptionEngine(${JSON.stringify(plan.adoption)});\nexport function connectPreferenceStore({readPreferences,writePreferences,updatePreferences,context={}}={}){return createPreferenceController({adoptionEngine,readPreferences,writePreferences,updatePreferences,context});}\n`}
  );
  if(dryRun)return {...plan,dryRun:true,written:[]};
  // Never overwrite existing integration or runtime files: manual review is required.

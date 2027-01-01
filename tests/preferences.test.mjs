@@ -54,3 +54,44 @@ test("profile adapter is required and malformed stored state fails closed",async
  const controller=createPreferenceController({adoptionEngine:engine,readPreferences:async()=>[],writePreferences:async()=>{}});
  await assert.rejects(controller.get(),/object/);
 });
+
+test("clear preserves unrelated account settings and cannot resurrect stale context",async()=>{
+ let saved={locale:"fr",currency:"EUR",notifications:true,theme:"dark"};
+ const engine=createAdoptionEngine({supportedLocales:["en","fr"],supportedCurrencies:["NGN","EUR"]});
+ const controller=createPreferenceController({adoptionEngine:engine,readPreferences:async()=>saved,writePreferences:async next=>{saved=next},context:{userPreferences:{locale:"fr",currency:"EUR"},tenantSettings:{currency:"NGN"}}});
+ assert.equal((await controller.get()).locale,"fr");
+ assert.equal((await controller.clear()).currency,"NGN");
+ assert.deepEqual(saved,{notifications:true,theme:"dark"});
+ const next=await controller.get();assert.equal(next.locale,"en");assert.equal(next.preferredLocale,null);assert.equal(next.currency,"NGN");
+});
+test("concurrent same-controller writes retain both choices and unrelated fields",async()=>{
+ let saved={theme:"dark"};
+ const engine=createAdoptionEngine({supportedLocales:["en","fr"],supportedCurrencies:["NGN","EUR"]});
+ const c=createPreferenceController({adoptionEngine:engine,readPreferences:async()=>({...saved}),writePreferences:async next=>{await new Promise(resolve=>setTimeout(resolve,15));saved=next}});
+ await Promise.all([c.set({locale:"fr"}),c.set({currency:"EUR"})]);
+ assert.deepEqual(saved,{theme:"dark",locale:"fr",currency:"EUR"});
+ assert.equal((await c.get()).currency,"EUR");
+});
+test("queued failure does not poison subsequent writes",async()=>{
+ const engine=createAdoptionEngine({supportedLocales:["en","fr"],supportedCurrencies:["NGN","EUR"]});let saved={},fail=true;
+ const c=createPreferenceController({adoptionEngine:engine,readPreferences:async()=>saved,writePreferences:async next=>{if(fail){fail=false;throw Error("storage unavailable")}saved=next}});
+ await assert.rejects(c.set({locale:"fr"}),/storage unavailable/);
+ await c.set({currency:"EUR"});
+ assert.deepEqual(saved,{currency:"EUR"});
+});
+test("atomic adapter supports cross-controller updates without losing other fields",async()=>{
+ const engine=createAdoptionEngine({supportedLocales:["en","fr"],supportedCurrencies:["NGN","EUR"]});
+ let saved={theme:"dark"},lock=Promise.resolve(),transactions=0;
+ const adapter=transform=>{const next=lock.then(async()=>{const snapshot=transform(saved);await new Promise(resolve=>setTimeout(resolve,3));saved=snapshot;transactions++;return {...saved}});lock=next.catch(()=>{});return next};
+ const a=createPreferenceController({adoptionEngine:engine,readPreferences:async()=>saved,updatePreferences:adapter});
+ const b=createPreferenceController({adoptionEngine:engine,readPreferences:async()=>saved,updatePreferences:adapter});
+ await Promise.all([a.set({locale:"fr"}),b.set({currency:"EUR"})]);assert.deepEqual(saved,{theme:"dark",locale:"fr",currency:"EUR"});assert.equal(transactions,2);
+ await a.clear();assert.deepEqual(saved,{theme:"dark"});assert.equal((await b.get()).currency,"NGN");
+});
+test("invalid context or mutation does not call the write adapter",async()=>{
+ const engine=createAdoptionEngine();let writes=0;
+ const c=createPreferenceController({adoptionEngine:engine,readPreferences:async()=>({theme:"dark"}),writePreferences:async()=>{writes++},context:async()=>{throw Error("session unavailable")}});
+ await assert.rejects(c.set({currency:"NGN"}),/session unavailable/);
+ await assert.rejects(c.set({locale:"xx"}),/not enabled/);
+ assert.equal(writes,0);
+});

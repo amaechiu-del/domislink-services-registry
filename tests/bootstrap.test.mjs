@@ -39,6 +39,13 @@ test("explicit write creates adoption metadata without secrets or overwriting",a
   const controller=runtime.connectPreferenceStore({readPreferences:async()=>profile,writePreferences:async value=>{profile=value;}});
   await controller.set({locale:"fr",currency:"EUR"});
   assert.deepEqual(profile,{locale:"fr",currency:"EUR"});
+  profile.theme="dark";
+  const atomic=runtime.connectPreferenceStore({readPreferences:async()=>profile,updatePreferences:async transform=>{profile=transform(profile);return profile;}});
+  await atomic.clear();
+  assert.deepEqual(profile,{theme:"dark"});
+  await atomic.set({locale:"ar"});
+  assert.equal((await atomic.get()).direction,"rtl");
+  assert.deepEqual(profile,{theme:"dark",locale:"ar"});
   assert.equal((await readFile(join(root,".domislink/sdk/locales.mjs"),"utf8")).includes("export function resolveLocale"),true);
   assert.equal((await inspectExisting(root)).ready,false);
   await assert.rejects(bootstrapApplication(root,app,{dryRun:false}),/EEXIST/);
