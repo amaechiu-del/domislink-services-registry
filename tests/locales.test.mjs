@@ -55,3 +55,35 @@ test("language negotiation never silently substitutes an incompatible writing sy
  assert.equal(resolveLocale({preferredLocale:"fr-CA",supportedLocales:["en","fr-FR","fr"]}),"fr");
  assert.equal(resolveLocale({preferredLocale:"und-Arab",routeLocale:"fr",supportedLocales:["en","ar","fr"]}),"fr");
 });
+
+test("currency formatting retains every safe integer minor unit at the precision boundary",()=>{
+ const max=Number.MAX_SAFE_INTEGER;
+ assert.equal(formatCurrencyMinor(max,{currency:"USD",locale:"en-US"}),"$90,071,992,547,409.91");
+ assert.equal(formatCurrencyMinor(max-1,{currency:"USD",locale:"en-US"}),"$90,071,992,547,409.90");
+ assert.equal(formatCurrencyMinor(-max,{currency:"USD",locale:"en-US"}),"-$90,071,992,547,409.91");
+ assert.match(formatCurrencyMinor(max,{currency:"KWD",locale:"en-US"}),/9,007,199,254,740\.991$/);
+ assert.match(formatCurrencyMinor(max-2,{currency:"KWD",locale:"en-US"}),/9,007,199,254,740\.989$/);
+ assert.equal(formatCurrencyMinor(max,{currency:"JPY",locale:"en-US"}),"¥9,007,199,254,740,991");
+ assert.equal(formatCurrencyMinor(-max,{currency:"JPY",locale:"en-US"}),"-¥9,007,199,254,740,991");
+ assert.throws(()=>formatCurrencyMinor(max+1,{currency:"USD"}));
+ assert.throws(()=>formatCurrencyMinor(Infinity,{currency:"USD"}));
+ assert.throws(()=>formatCurrencyMinor(1n,{currency:"USD"}));
+});
+
+test("exact currency fractions preserve local numeric presentation, signs and zero",()=>{
+ const max=Number.MAX_SAFE_INTEGER;
+ for(const locale of ["en-US","fr-FR","ar-EG","hi-IN","ar-EG-u-nu-latn","en-US-u-nu-arab"]){
+  for(const [currency,digits] of [["USD",2],["NGN",2],["KWD",3],["JPY",0],["CLF",4]]){
+   const formatter=new Intl.NumberFormat(locale,{style:"currency",currency});
+   assert.equal(formatter.resolvedOptions().maximumFractionDigits,digits);
+   for(const amount of [max,max-1,max-2,-max,-max+1,-1,0,-0,1,10,12345,-12345]){
+    // Node 24 Intl's exact decimal-string input is an independent reference:
+    // build that decimal directly from the safe integer digits, without division.
+    const magnitude=String(Math.abs(amount)).padStart(digits+1,"0");
+    const decimal=digits?magnitude.slice(0,-digits)+"."+magnitude.slice(-digits):magnitude;
+    const signed=(amount<0||Object.is(amount,-0)?"-":"")+decimal;
+    assert.equal(formatCurrencyMinor(amount,{currency,locale}),formatter.format(signed),JSON.stringify({amount,locale,currency}));
+   }
+  }
+ }
+});

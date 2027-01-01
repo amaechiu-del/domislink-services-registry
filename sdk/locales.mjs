@@ -71,6 +71,14 @@ export function formatCurrencyMinor(amountMinor,{currency,locale="en"}={}){
  if(!Number.isSafeInteger(amountMinor))throw new TypeError("Amount must be an integer number of minor units");
  if(typeof currency!=="string"||!/^[A-Z]{3}$/.test(currency))throw new TypeError("Currency must be a three-letter ISO code");
  const formatter=new Intl.NumberFormat(locale,{style:"currency",currency});
- const fractionDigits=formatter.resolvedOptions().maximumFractionDigits;
- return formatter.format(amountMinor/(10**fractionDigits));
+ const {maximumFractionDigits:fractionDigits,locale:resolvedLocale,numberingSystem}=formatter.resolvedOptions();
+ if(!fractionDigits)return formatter.format(amountMinor);
+ // Divide integer minor units exactly, never through a binary fractional Number.
+ // Format the signed whole part with Intl to retain currency placement, grouping,
+ // signs and bidi marks. Replace only the fraction with its localised exact digits.
+ const minor=BigInt(amountMinor),scale=10n**BigInt(fractionDigits);
+ const whole=minor/scale,remainder=minor%scale;
+ const signedWhole=whole===0n&&(minor<0n||Object.is(amountMinor,-0))?-0:whole;
+ const fraction=new Intl.NumberFormat(resolvedLocale,{numberingSystem,useGrouping:false,minimumIntegerDigits:fractionDigits,maximumFractionDigits:0}).format(remainder<0n?-remainder:remainder);
+ return formatter.formatToParts(signedWhole).map(part=>part.type==="fraction"?fraction:part.value).join("");
 }
