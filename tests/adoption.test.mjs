@@ -40,3 +40,21 @@ test("unknown regions use the configured app currency without geolocation",()=>{
  assert.equal(choice.currencySource,"app-default");
  assert.equal(choice.region,null);
 });
+
+test("saved regional preference uses a compatible reviewed bundle, never a different script",()=>{
+ const e=createAdoptionEngine({supportedLocales:["en","fr","zh-Hans"],plannedLocales:["zh-Hant","fr-CH"]});
+ const regional=e.resolve({userPreferences:{locale:"fr-CA"}});
+ assert.equal(regional.locale,"fr");
+ assert.equal(regional.preferredLocale,"fr-CA");
+ assert.equal(regional.localeStatus,"available");
+ for(const locale of ["zh-Hant","zh-TW","fr-CH"]){
+  const c=e.resolve({userPreferences:{locale}});
+  assert.equal(c.locale,"en");
+  assert.equal(c.preferredLocale,locale);
+  assert.equal(c.localeStatus,"saved-preference-fallback");
+ }
+});
+test("browser-derived regional currency respects accepted language quality",()=>{
+ assert.equal(engine.resolve({acceptLanguage:"en-US;q=0.1,fr-FR;q=0.9"}).currency,"EUR");
+ assert.equal(engine.resolve({acceptLanguage:"en-GB;q=0,en-US;q=0.8"}).currency,"USD");
+});

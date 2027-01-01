@@ -1,12 +1,11 @@
+import {matchSupportedLocale} from "./locales.mjs";
+
 function localeSelection(value,allowed){
  if(typeof value!=="string"||!value.trim())throw new TypeError("Locale preference must be a supported or planned language tag");
  let canonical;
  try{canonical=Intl.getCanonicalLocales(value.trim())[0]}catch{throw new TypeError("Invalid BCP 47 locale preference")}
- const exact=allowed.find(tag=>tag.toLowerCase()===canonical.toLowerCase());
- if(exact)return exact;
- const language=new Intl.Locale(canonical).language;
- const base=allowed.find(tag=>new Intl.Locale(tag).language===language);
- if(base)return base;
+ const matched=matchSupportedLocale(canonical,allowed);
+ if(matched)return matched;
  throw new RangeError("Locale preference is not enabled for this app");
 }
 

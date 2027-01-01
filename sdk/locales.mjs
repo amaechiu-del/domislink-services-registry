@@ -23,17 +23,22 @@ export function parseAcceptLanguage(header){
   return {locale,q,index};
  }).filter(x=>x.locale&&Number.isFinite(x.q)&&x.q>0&&x.q<=1).sort((a,b)=>b.q-a.q||a.index-b.index).map(x=>x.locale);
 }
-function matchSupported(candidate,supported){
+/** Match reviewed/planned language variants without changing writing systems. */
+export function matchSupportedLocale(candidate,supported){
  const exact=canonicalLocale(candidate);if(!exact)return null;
  if(supported.includes(exact))return exact;
- const base=new Intl.Locale(exact).language;
- return supported.find(tag=>new Intl.Locale(tag).language===base)||null;
+ const requested=new Intl.Locale(exact).maximize();
+ const compatible=supported.filter(tag=>{
+  const normalized=new Intl.Locale(tag).maximize();
+  return normalized.language===requested.language&&normalized.script===requested.script;
+ });
+ return compatible.find(tag=>tag===requested.language)||compatible.find(tag=>tag===`${requested.language}-${requested.script}`)||compatible[0]||null;
 }
 export function resolveLocale({preferredLocale,routeLocale,acceptLanguage,supportedLocales=["en"],defaultLocale="en"}={}){
  const supported=uniqueLocales(supportedLocales),fallback=canonicalLocale(defaultLocale);
  if(!fallback||!supported.includes(fallback))throw new TypeError("Default locale must be supported");
  const candidates=[preferredLocale,routeLocale,...parseAcceptLanguage(acceptLanguage)];
- for(const candidate of candidates){const match=matchSupported(candidate,supported);if(match)return match}
+ for(const candidate of candidates){const match=matchSupportedLocale(candidate,supported);if(match)return match}
  return fallback;
 }
 export function localeDirection(locale){

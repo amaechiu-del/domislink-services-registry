@@ -95,3 +95,13 @@ test("invalid context or mutation does not call the write adapter",async()=>{
  await assert.rejects(c.set({locale:"xx"}),/not enabled/);
  assert.equal(writes,0);
 });
+
+test("preference persistence preserves script, and unsupported scripts fail without writes",async()=>{
+ let saved={};const e=createAdoptionEngine({supportedLocales:["en","zh-Hans","sr-Cyrl"],plannedLocales:["zh-Hant"]});
+ const c=createPreferenceController({adoptionEngine:e,readPreferences:async()=>saved,writePreferences:async next=>{saved=next}});
+ const result=await c.set({locale:"zh-TW"});
+ assert.equal(saved.locale,"zh-Hant");assert.equal(result.locale,"en");
+ assert.equal(result.localeStatus,"saved-preference-fallback");
+ await assert.rejects(c.set({locale:"sr-Latn"}),/not enabled/);
+ assert.equal(saved.locale,"zh-Hant");
+});

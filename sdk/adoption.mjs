@@ -1,4 +1,4 @@
-import {resolveLocale,localeDirection,formatCurrencyMinor} from "./locales.mjs";
+import {resolveLocale,localeDirection,formatCurrencyMinor,matchSupportedLocale,parseAcceptLanguage} from "./locales.mjs";
 
 function localeRegion(value){
  if(typeof value!=="string")return null;
@@ -57,7 +57,11 @@ export function createAdoptionEngine({
   resolve({userPreferences={},tenantSettings={},appSettings={},routeLocale,acceptLanguage,region}={}){
    const explicitLocale=userPreferences.locale||tenantSettings.locale||appSettings.locale;
    const savedLocale=userPreferences.locale?localeTag(userPreferences.locale):null;
-   const savedLocaleIsReviewed=savedLocale?locales.some(tag=>tag.toLowerCase()===savedLocale.toLowerCase()):false;
+   // Exact planned-only selections stay visibly unavailable. Imported regional
+   // preferences may use a reviewed bundle in the same writing system.
+   const savedLocaleIsReviewed=savedLocale
+    ? locales.includes(savedLocale)||(!plans.includes(savedLocale)&&Boolean(matchSupportedLocale(savedLocale,locales)))
+    : false;
    const locale=savedLocale&&!savedLocaleIsReviewed
     ? normalizedDefault
     : resolveLocale({preferredLocale:explicitLocale,routeLocale,acceptLanguage,supportedLocales:locales,defaultLocale:normalizedDefault});
@@ -70,7 +74,7 @@ export function createAdoptionEngine({
     selectedCurrency=code;
     source=userPreferences.currency?"user":tenantSettings.currency?"tenant":"app";
    }else{
-    const candidateRegion=(typeof region==="string"?region.toUpperCase():null)||localeRegion(explicitLocale)||localeRegion(routeLocale)||localeRegion(parseFirstLanguage(acceptLanguage));
+    const candidateRegion=(typeof region==="string"?region.toUpperCase():null)||localeRegion(explicitLocale)||localeRegion(routeLocale)||localeRegion(parseAcceptLanguage(acceptLanguage)[0]);
     if(candidateRegion&&regional[candidateRegion]){
      selectedRegion=candidateRegion;selectedCurrency=regional[candidateRegion];source="region-policy";
     }else{
@@ -83,12 +87,4 @@ export function createAdoptionEngine({
    return formatCurrencyMinor(amountMinor,{currency:selection.currency,locale:selection.locale});
   }
  });
-}
-function parseFirstLanguage(header){
- if(typeof header!=="string")return null;
- for(const item of header.split(",").slice(0,40)){
-  const tag=item.trim().split(";")[0];
-  try{if(tag&&tag!=="*")return new Intl.Locale(tag).toString()}catch{}
- }
- return null;
 }

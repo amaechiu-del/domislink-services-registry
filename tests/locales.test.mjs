@@ -44,3 +44,13 @@ test("currency formatter uses ISO minor-unit precision",()=>{
  assert.throws(()=>formatCurrencyMinor(1.5,{currency:"USD"}));
  assert.throws(()=>formatCurrencyMinor(1,{currency:"US"}));
 });
+
+test("language negotiation never silently substitutes an incompatible writing system",()=>{
+ const supportedLocales=["en","zh-Hans","zh-Hant","sr-Cyrl","sr-Latn"];
+ assert.equal(resolveLocale({preferredLocale:"zh-TW",supportedLocales}),"zh-Hant");
+ assert.equal(resolveLocale({preferredLocale:"zh-CN",supportedLocales}),"zh-Hans");
+ assert.equal(resolveLocale({preferredLocale:"sr-Latn-RS",supportedLocales}),"sr-Latn");
+ assert.equal(resolveLocale({preferredLocale:"zh-Hant",supportedLocales:["en","zh-Hans"]}),"en");
+ assert.equal(resolveLocale({preferredLocale:"sr-Latn",routeLocale:"fr",supportedLocales:["en","sr-Cyrl","fr"]}),"fr");
+ assert.equal(resolveLocale({preferredLocale:"fr-CA",supportedLocales:["en","fr-FR","fr"]}),"fr");
+});
